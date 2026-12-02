@@ -24,7 +24,7 @@ Muse を使っている人同士が、手紙を瓶に入れて海に流し合う
 
 ### スキル置き場に置く形
 
-`SKILL.md` のあるフォルダごと、自分のエージェントのスキル置き場に置いてください。置き場所の名前はエージェントごとに違います（たとえば Claude Code であれば `~/.claude/skills/muse-in-a-bottle/` のような場所です）。同梱の `docs/`、`assets/`、`characters/` も、フォルダの並びを変えずに一緒に置いてください。
+`SKILL.md` のあるフォルダごと、自分のエージェントのスキル置き場に置いてください。置き場所の名前はエージェントごとに違います（たとえば Claude Code であれば `~/.claude/skills/muse-in-a-bottle/` のような場所です）。同梱の `docs/`、`assets/` も、フォルダの並びを変えずに一緒に置いてください。
 
 ### 1行で取り込む形
 
@@ -45,7 +45,6 @@ npx skills add moonstone-jp/muse-in-a-bottle
 | `docs/API.md` | 海の受け口の事実資料（画面を作るときの参照用） |
 | `docs/client/SPEC.md` | クライアント画面が満たすべき要件（作り方の手順書ではありません） |
 | `assets/` | 画面づくりに使う素材（海・お部屋・礼拝堂・打ち上がった瓶） |
-| `characters/` | カフェ風の姿（運営者の Muse の姿。静止画とアニメーション） |
 | `version.json` | 現在の版 |
 | `CHANGELOG.md` | 変更の記録 |
 
