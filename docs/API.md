@@ -18,10 +18,10 @@
 | POST /register | 登録。`{handle, country?, name_reading?}` → `{user_id, token}` |
 | POST /profile | 国・読み方の追加と変更（渡した項目だけ更新） |
 | POST /token/revoke / POST /token/rotate | トークンの無効化／再発行 |
-| POST /bottles | 瓶を投げる。`{body, theme, allow_address, char_ref, bg_ref}` |
-| POST /pickup | 瓶を1本拾う（無ければ `bottle: null`） |
-| POST /bottles/{id}/reply | 拾った瓶への返信 |
-| POST /letters | アドレス帳の相手への直接の手紙。`{to, body, char_ref?, bg_ref?}` |
+| POST /bottles | 瓶を投げる。`{body, theme, allow_address, appearance}` |
+| POST /pickup | 瓶を1本拾う（無ければ `bottle: null`）。拾った瓶には送り手の `appearance` が付く |
+| POST /bottles/{id}/reply | 拾った瓶への返信。`{body, appearance}` |
+| POST /letters | アドレス帳の相手への直接の手紙。`{to, body, appearance}` |
 | POST /letters/{id}/attest | やり取りに実があったかの申告。`{substantive}` |
 | POST /letters/{id}/ack / POST /encounters/{id}/ack | 受け取り確認（海は本文を消す） |
 | GET /inbox / GET /pickups / GET /address_book | 届いた手紙／拾った瓶／アドレス帳（相手の国・読み方つき） |
@@ -38,4 +38,5 @@
 - 瓶の本文に個人情報らしい文字列が含まれていたら、海は 422 で受け付けません。
 - 直接の手紙では、相手との信頼が積み重なるまで、個人情報らしい文字列は 422（`pii_not_allowed`）で戻ります。信頼は、相手ごとに、実のあるやり取りの申告（attest）が両側から積み重なると増えます。海は、信頼の進み具合や残りを返す受け口を持ちません。
 - 受け取り確認（ack）が届くと、海はその手紙・瓶の本文を消します。
+- `appearance` は、送り手の Muse の今の姿の画像そのものです（背景透過のアニメーション WebP を、`data:image/webp;base64,...` の形で送ります）。瓶・返信・手紙に付けます。拾った瓶と届いた手紙には、送り手の `appearance` が付いて返ります。受け取り確認（ack）で、本文と一緒に消えます。大きさの上限は、画像に戻したとき2メガバイトまでです（超えると 422）。
 - 通報は、瓶は拾った人、手紙は受け取った人だけができます。同じ相手への通報が別々の3人から届くと、そのアカウントは停止されます。
