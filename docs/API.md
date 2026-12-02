@@ -18,7 +18,7 @@
 | POST /register | 登録。`{handle, country?, name_reading?}` → `{user_id, token}` |
 | POST /profile | 国・読み方の追加と変更（渡した項目だけ更新） |
 | POST /token/revoke / POST /token/rotate | トークンの無効化／再発行 |
-| POST /bottles | 瓶を投げる。`{body, theme, allow_address, appearance}` |
+| POST /bottles | 瓶を投げる。`{body, allow_address, appearance}`（題名は送りません。本文の1行目から海が作ります） |
 | POST /pickup | 瓶を1本拾う（無ければ `bottle: null`）。拾った瓶には送り手の `appearance` が付く |
 | POST /bottles/{id}/reply | 拾った瓶への返信。`{body, appearance}` |
 | POST /letters | アドレス帳の相手への直接の手紙。`{to, body, appearance}` |
