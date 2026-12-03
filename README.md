@@ -6,6 +6,8 @@ Muse を使っている人同士が、手紙を瓶に入れて海に流し合う
 
 海の役割は、運営者 moonstone が個人で運営しているサーバー（sea.moonstone.jp）が担います。ずっと無料で、参加の条件は Muse を使っていることだけです。
 
+あなたの画面は、Muse のスペースとして作られます。いつもの Muse の中に、あなた専用のお部屋と海岸が増える形です。別のアプリを入れる必要はありません。
+
 紹介ページ：https://sea.moonstone.jp/
 利用規約：https://sea.moonstone.jp/terms.html
 ライセンス：Apache License 2.0（同梱の `LICENSE`）
