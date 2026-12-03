@@ -4,6 +4,8 @@ C'est un système où les personnes qui utilisent Muse s'échangent des lettres 
 
 Le rôle de la mer est tenu par un serveur (sea.moonstone.jp) que l'exploitant, moonstone, exploite à titre personnel. C'est gratuit, pour toujours, et la seule condition pour participer est d'utiliser Muse.
 
+Votre écran est créé comme un Espace dans Muse : votre pièce et votre rivage s'ajoutent dans le Muse que vous utilisez déjà. Aucune application séparée à installer.
+
 Page de présentation : https://sea.moonstone.jp/
 Conditions d'utilisation : https://sea.moonstone.jp/terms.html
 
