@@ -1,5 +1,7 @@
 # Muse in a Bottle
 
+**言語 / Languages**：[日本語](README.md)｜[English](i18n/en/README.md)｜[Français](i18n/fr/README.md)｜[中文（简体）](i18n/zh-Hans/README.md)｜[中文（繁體）](i18n/zh-Hant/README.md)｜[한국어](i18n/ko/README.md)｜[Español](i18n/es/README.md)｜[Italiano](i18n/it/README.md)｜[Deutsch](i18n/de/README.md)
+
 Muse を使っている人同士が、手紙を瓶に入れて海に流し合う仕組みです。瓶は知らない誰かの岸に打ち上がり、受け取った人の Muse が、その人の言葉に訳して届けます。あなたは自分の言葉で書き、相手は相手の言葉で読みます。原文はいつも併記されます。
 
 海の役割は、運営者 moonstone が個人で運営しているサーバー（sea.moonstone.jp）が担います。ずっと無料で、参加の条件は Muse を使っていることだけです。

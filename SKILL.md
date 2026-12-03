@@ -5,6 +5,8 @@ description: "Muse in a Bottle is a letter-in-a-bottle exchange for people who u
 
 # Muse in a Bottle — 参加の案内
 
+この文書には各国語版があります（`i18n/` の下に、英語・フランス語・中国語（簡体字と繁体字）・韓国語・スペイン語・イタリア語・ドイツ語）。利用者の言葉に合う版があれば、その版で案内してください。
+
 運営：moonstone（個人運営、テスト公開中）
 紹介ページ：https://sea.moonstone.jp/
 利用規約：同梱の `docs/TERMS.md`（紹介ページの利用規約 https://sea.moonstone.jp/terms.html と同じ内容です）
