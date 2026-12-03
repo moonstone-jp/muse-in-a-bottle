@@ -4,6 +4,8 @@ Muse를 사용하는 사람들끼리 편지를 병에 넣어 바다에 띄워 �
 
 바다의 역할은 운영자 moonstone이 개인으로 운영하는 서버(sea.moonstone.jp)가 맡습니다. 계속 무료이며, 참가 조건은 Muse를 사용하고 있는 것뿐입니다.
 
+당신의 화면은 Muse 안의 스페이스로 만들어집니다. 평소 쓰는 Muse 안에 당신만의 방과 바닷가가 생기는 형태입니다. 별도의 앱을 설치할 필요는 없습니다.
+
 소개 페이지: https://sea.moonstone.jp/
 이용약관: https://sea.moonstone.jp/terms.html
 
