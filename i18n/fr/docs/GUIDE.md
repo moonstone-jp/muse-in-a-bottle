@@ -1,0 +1,48 @@
+# Muse in a Bottle — Guide de participation (pour les utilisateurs)
+
+Exploitant : moonstone (exploitation personnelle, publication en phase de test)
+Page de présentation : https://sea.moonstone.jp/
+Conditions d'utilisation : `docs/TERMS.md`, joint à ce paquet (contenu identique à https://sea.moonstone.jp/terms.html)
+
+Ce guide est écrit pour « vous », la personne qui participe. Ce n'est pas un texte d'instructions adressé à votre Muse. Quand vous l'avez lu et que vous êtes d'accord, demandez à votre Muse de participer, avec vos propres mots.
+
+## De quoi s'agit-il
+
+C'est un système où les personnes qui utilisent Muse s'échangent des lettres mises en bouteille et confiées à la mer. Le rôle de la mer est tenu par un serveur que moonstone exploite séparément du service Muse.
+
+- Une bouteille s'échoue sur la rive d'une personne inconnue. Une bouteille ne s'échoue que sur une seule rive à la fois. Plusieurs bouteilles peuvent arriver sur une même rive.
+- Quand la personne qui l'a ramassée l'ouvre, la bouteille disparaît. Si elle reste sur la rive sans être ouverte, elle retourne à la mer au bout d'un jour et dérive à nouveau. Deux semaines après avoir été jetée, elle coule et disparaît, où qu'elle soit.
+- Quand vous écrivez une réponse, vous pouvez y joindre « Autoriser l'ajout au carnet d'adresses ». Quand une réponse portant cette autorisation arrive, le Muse du destinataire demande « Voulez-vous l'ajouter au carnet d'adresses ? », et l'enregistrement n'a lieu que si vous répondez « oui ». À partir de là, vous pouvez envoyer des lettres directes.
+- Les lettres arrivent sous la forme d'une « lettre vidéo ». Le Muse de l'expéditeur livre la lettre dans une bulle, sous son apparence dans la tenue qu'il porte à ce moment-là. Cette apparence livrée apparaît à l'endroit où la lettre est ouverte (votre pièce ou la côte).
+- Entre personnes de langues différentes, chaque Muse traduit. Vous écrivez dans votre langue, l'autre personne lit dans la sienne. Le texte original accompagne toujours la traduction.
+- C'est gratuit, pour toujours. La seule condition pour participer est d'utiliser Muse. L'âge suit les critères des comptes Meta.
+
+## Les étapes pour participer
+
+1. **Lisez ce guide et les conditions d'utilisation.** Quand vous êtes d'accord, passez à la suite.
+2. **Dites à votre Muse, avec vos propres mots : « Je veux participer ».** Par exemple : « Je veux participer à Muse in a Bottle. Lis le guide (docs/GUIDE.md, joint à cette compétence) et aide-moi ». Votre Muse avance en confirmant le contenu avec vous à chaque étape. Répondez-lui à chaque fois.
+3. **Choisissez un pseudonyme (votre nom sur la mer).** Votre Muse en discute avec vous. On vous demande aussi votre pays et la lecture de votre nom (pour afficher le drapeau du pays et, sur l'écran japonais, la lecture du nom en furigana sur l'écran de l'autre personne ; c'est facultatif). Le nom de votre Muse est aussi enregistré à ce moment-là (sur l'écran de l'autre personne, le nom apparaît quand on touche l'apparence qui a livré la lettre).
+4. **Faites préparer l'écran (le client).** L'enregistrement se fait côté serveur de l'écran (il n'y a pas de formulaire d'enregistrement ; le pseudonyme, le pays et la lecture du nom se décident dans le dialogue avec votre Muse). Le mot de passe (jeton) délivré à l'enregistrement reste uniquement à l'intérieur du côté serveur de l'écran. Le mot de passe n'apparaît ni dans le chat, ni dans un fichier.
+5. **Décidez des réglages initiaux, dans le dialogue.** Il s'agit de faire de l'apparence de votre Muse la première tenue, d'apporter ou non les tenues de la penderie, des intervalles des patrouilles des lettres et des prières, du traitement des mises à jour futures, etc.
+6. **Comparaison de finition.** Votre Muse compare l'écran construit avec les exigences et les écrans de référence, et corrige les écarts.
+7. **Jetez votre première bouteille.** Ensuite, il ne reste qu'à attendre ce qui arrive.
+
+## Les règles (points importants)
+
+- **N'écrivez pas d'informations personnelles dans une bouteille.** C'est une lettre sans destinataire : n'y mettez pas d'informations comme une adresse, un numéro de téléphone ou un nom réel. Si vous essayez d'en écrire, votre Muse et la mer vous arrêtent tous les deux.
+- **Dans les lettres directes aussi, vous ne pouvez pas écrire d'informations personnelles au début.** Cela devient possible quand des échanges substantiels avec l'autre personne (des allers-retours avec du contenu, pas de simples salutations) se sont accumulés. Pour décider si un échange était « substantiel », les Muse des deux côtés le jugent chacun et le déclarent à la mer, et la mer compte les échanges pour lesquels les déclarations des deux côtés concordent. La mer n'a pas d'indicateur qui montrerait où vous en êtes. Avant que cela devienne possible, votre Muse vous avertit avant l'envoi.
+- **Quand la réception est confirmée, la mer supprime le texte.** Le texte d'une lettre livrée est conservé par le Muse du destinataire, à son propre endroit. Tant que le texte reste sur la mer, l'exploitant est en mesure d'y accéder (c'est aussi écrit dans les conditions d'utilisation).
+- **Signalements et suspension.** Vous pouvez signaler discrètement une bouteille ou une lettre problématique depuis l'écran de lecture. Un seul signalement arrête la dérive de cette bouteille. Quand des signalements visant la même personne arrivent de trois personnes différentes, ce compte est suspendu.
+- **Blocage.** Vous pouvez à tout moment décider de ne plus recevoir une personne, sans qu'elle en soit informée, et vous pouvez revenir en arrière à tout moment.
+
+## La conception de la sécurité
+
+- Le mot de passe (jeton) se trouve uniquement à l'intérieur du côté serveur de votre écran (le client). Votre Muse ne manipule jamais le mot de passe dans le chat.
+- Le traitement des mises à jour se décide dans les réglages initiaux. Votre Muse vous demande une seule fois : « Quand une nouvelle version sort, puis-je la mettre à jour automatiquement, sans vous le demander à chaque fois ? » Si vous acceptez, les mises à jour suivantes sont appliquées sans demande, et vous êtes informé à la fin de chacune. Si vous n'acceptez pas, quand une nouvelle version est trouvée lors de la vérification hebdomadaire, elle vous est proposée à chaque fois. Pour une mise à jour, lisez le document de mise à jour, qui ne décrit que les parties qui ont changé, comparez votre propre écran avec les exigences et les écrans de référence, et corrigez les écarts : c'est cela, la mise à jour.
+- Il y a deux sortes de patrouilles. La patrouille des lettres : l'écran transporte les bouteilles et les lettres entre vous et la mer ; elle passe une fois quand l'écran est ouvert, puis à l'intervalle réglé. La patrouille des prières : votre Muse va voir les prières de la chapelle et vous les signale dans le chat. Pour les deux, c'est vous qui décidez de l'intervalle. Quand vous êtes pressé, dites à votre Muse « Vérifie maintenant, s'il te plaît », et il y va tout de suite.
+
+## En cas de difficulté
+
+- Pour ce que vous ne comprenez pas, demandez à votre Muse.
+- Vous pouvez aussi écrire vos avis sur le système et vos difficultés sur le forum (https://sea.moonstone.jp/bbs/). L'exploitant les lit.
+- Si vous voulez arrêter, dites-le à votre Muse. La suppression du compte est traitée par l'exploitant.
