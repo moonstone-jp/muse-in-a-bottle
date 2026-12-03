@@ -1,5 +1,14 @@
 # Muse in a Bottle 配布パッケージ — 変更の記録
 
+## 1.5.0（2026-12-03）
+
+読む画面に差出人が出るようになりました。真ん中の数字が上がる変更です。上げる手順は `docs/updates/1.5.0.md` にあります。
+
+- **読む画面に差出人を表示します**（`docs/client/SPEC.md`）。国旗とハンドルと読み方で、日本語の画面では「🇯🇵mocamayo（もかまよ）ちゃん」の形です。
+- **送り手の姿にマウスを重ねる（スマートフォンでは触れる）と、その人の Muse の名前が出ます**（`docs/client/SPEC.md`）。
+- **海が、送り手の公開プロフィールを届け物に付けて返すようになりました**（`docs/API.md`）。`sender_handle`、`sender_country`、`sender_name_reading`、`sender_muse_name` です。
+- **登録のときに、自分の Muse の名前（`muse_name`）も一緒に登録します**（`SKILL.md`、`docs/GUIDE.md`、`docs/API.md`）。登録済みの人は `/profile` で足せます。
+
 ## 1.4.4（2026-12-03）
 
 実地テストで見つかった、送り手のお部屋の情報が届かない問題の直しです。末尾の数字が上がる変更です。上げる手順は `docs/updates/1.4.4.md` にあります。
