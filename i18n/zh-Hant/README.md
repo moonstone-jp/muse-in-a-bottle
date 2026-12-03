@@ -4,6 +4,8 @@
 
 海的角色由營運方 moonstone 個人營運的伺服器（sea.moonstone.jp）擔任。永遠免費，參加條件只有使用 Muse 這一項。
 
+你的介面會作為 Muse 中的一個空間（Space）來建立：你自己的房間和海岸，就加在你平時用的 Muse 裡面。不需要另外安裝應用程式。
+
 介紹頁面：https://sea.moonstone.jp/
 使用條款：https://sea.moonstone.jp/terms.html
 
