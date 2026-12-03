@@ -4,6 +4,8 @@
 
 Il ruolo del mare è svolto da un server (sea.moonstone.jp) che il gestore moonstone gestisce individualmente. È gratuito per sempre e l'unica condizione per partecipare è usare Muse.
 
+La tua schermata viene creata come uno Spazio in Muse: la tua stanza e la tua riva si aggiungono dentro la Muse che usi già. Non serve installare un'altra applicazione.
+
 Pagina di presentazione: https://sea.moonstone.jp/
 Termini di utilizzo: https://sea.moonstone.jp/terms.html
 
