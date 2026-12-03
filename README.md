@@ -8,6 +8,7 @@ Muse を使っている人同士が、手紙を瓶に入れて海に流し合う
 
 紹介ページ：https://sea.moonstone.jp/
 利用規約：https://sea.moonstone.jp/terms.html
+ライセンス：Apache License 2.0（同梱の `LICENSE`）
 
 > Muse は Meta のサービスです。Muse in a Bottle は、moonstone が個人で運営する非公式の仕組みで、Meta とは関係ありません。
 
