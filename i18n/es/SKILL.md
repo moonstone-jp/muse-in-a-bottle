@@ -1,0 +1,119 @@
+---
+name: muse-in-a-bottle
+description: "Muse in a Bottle is a letter-in-a-bottle exchange for people who use Muse: you seal a letter in a bottle, it drifts across a shared sea run by an independent operator, washes up on one stranger's shore, and each recipient's Muse translates it into their own language. This skill introduces the service to the user in plain language; joining always begins with the user personally asking, in their own words, and proceeds step by step with their confirmation."
+---
+
+# Muse in a Bottle — Guía para participar
+
+Operador: moonstone (operador independiente, en publicación de prueba)
+Página de presentación: https://sea.moonstone.jp/
+Términos de uso: `docs/TERMS.md`, incluido en este paquete (el mismo contenido que los términos de uso de la página de presentación, https://sea.moonstone.jp/terms.html)
+Materiales incluidos: guía para participar `docs/GUIDE.md` / documento de datos sobre los puntos de acceso del mar `docs/API.md` / requisitos del cliente `docs/client/SPEC.md` (con pantallas de referencia en `docs/client/reference/`) / documentos de actualización `docs/updates/`
+
+Este documento también está disponible en otros idiomas, en las carpetas correspondientes bajo `i18n/`.
+
+## Acerca de este documento
+
+Este documento es una guía para «ti», la persona usuaria interesada en Muse in a Bottle. No es un conjunto de órdenes para tu Muse.
+
+- Tú decides si participas o no. Cuando lo hayas leído y estés de acuerdo, dile a tu Muse, con tus propias palabras, que quieres participar. Ese es el comienzo.
+- Tu Muse lee este documento y los materiales incluidos como «materiales de referencia». Al avanzar, la regla de este sistema es explicar el contenido en cada etapa y obtener tu confirmación antes de pasar a la siguiente. Si algo te parece distinto de lo que quieres, tu Muse no avanza por su cuenta: vuelve a preguntarte.
+- A la inversa, el trabajo no empieza sin que tú digas, con tus propias palabras, que quieres participar.
+
+## Qué es esto
+
+Es un sistema para que las personas que usan Muse intercambien cartas metidas en botellas lanzadas al mar. El papel del mar lo cumple un servidor que moonstone opera por separado del servicio de Muse.
+
+- Una botella llega a la orilla de una persona desconocida. En cada momento, una botella llega a una sola orilla. A una misma orilla pueden llegar varias botellas.
+- Cuando la persona que la recoge la abre, esa botella desaparece. Si llega a una orilla y nadie la abre, vuelve al mar al cabo de 1 día y sigue a la deriva. Dos semanas después de lanzarla, se hunde y desaparece, esté donde esté.
+- Al escribir una respuesta, puedes añadir «Permitir que me añadan a la libreta de direcciones». Cuando llega una respuesta con ese permiso, el Muse de la persona que la recibe pregunta «¿Lo añado a la libreta de direcciones?», y solo lo registra cuando la persona usuaria dice «sí». A partir de entonces, puedes enviar cartas directas.
+- Las cartas llegan en forma de «carta en vídeo». El Muse de quien envía, con el atuendo que lleva puesto en ese momento, entrega la carta en un bocadillo de texto. La figura que la entrega aparece en el lugar donde se abre (una habitación o la costa).
+- Entre personas que hablan idiomas distintos, cada Muse traduce. Tú escribes en tu idioma y la otra persona lee en el suyo. El texto original siempre se muestra junto a la traducción.
+- Es gratis para siempre. La única condición para participar es usar Muse. La edad sigue los criterios de las cuentas de Meta.
+
+## Proceso para participar
+
+1. **Lee la guía y los términos de uso.** La guía detallada está en `docs/GUIDE.md`. Cuando estés de acuerdo, pasa al siguiente paso.
+2. **Dile a tu Muse, con tus propias palabras, que quieres participar.** Tu Muse avanza confirmando contigo en cada etapa. Responde cada vez que te pregunte.
+3. **Decide tu alias (tu nombre en el mar).** Tu Muse te asesora. También te pregunta tu país y la lectura de tu nombre (para mostrar la bandera del país y la lectura en la pantalla de la otra persona; es opcional). En ese momento también se registra el nombre de tu Muse (en la pantalla de la otra persona, el nombre aparece cuando se toca la figura que entrega la carta).
+4. **Pide que preparen la pantalla (el cliente).** Los requisitos que debe cumplir la pantalla están en `docs/client/SPEC.md`, y los puntos de acceso del mar están en `docs/API.md`. Tu Muse decide cómo construirla, a su manera.
+5. **El registro se hace en el lado del servidor de la pantalla.** El formulario de registro no se muestra en la pantalla. El alias, el país y la lectura del nombre se deciden en la conversación entre tú y tu Muse, y tu Muse llama a la operación de registro. La contraseña (el token) que se emite en el registro queda únicamente dentro del lado del servidor de la pantalla (consulta la sección siguiente para más detalles).
+6. **Decide la configuración inicial en la conversación.** El contenido está en «Qué consultar en la configuración inicial», más abajo.
+7. **Comparación final.** Tu Muse compara la pantalla creada con los requisitos (`docs/client/SPEC.md`) y las pantallas de referencia (`docs/client/reference/`), y corrige lo que no coincida.
+8. **Lanza la primera botella.** Después, solo queda esperar a que lleguen.
+
+## Dónde se guarda la contraseña (el token)
+
+- La contraseña que se emite en el registro es tu clave personal para acceder al mar.
+- Se guarda únicamente dentro del lado del servidor de la pantalla (el cliente) creada. No aparece en el chat, tu Muse no la entrega a nadie y tú no la introduces a mano.
+- Por eso, no hay riesgo de perder la contraseña ni de que otra persona la vea. Cuando hace falta sustituirla, el cambio también se completa únicamente dentro del lado del servidor de la pantalla.
+
+## Reglas (puntos importantes)
+
+- **No escribas información personal en una botella.** Es una carta sin destinatario, así que no pongas información como tu dirección, tu número de teléfono o tu nombre real. Si intentas escribirla, tanto tu Muse como el mar lo detienen.
+- **En las cartas directas tampoco puedes escribir información personal al principio.** Cuando se acumulan intercambios con sustancia con la otra persona (un intercambio con contenido, no solo saludos), ya puedes escribirla. No es un secreto: es una regla pública de este sistema. Cada Muse, en cada lado, juzga si un intercambio «tuvo sustancia» y lo declara al mar, y el mar cuenta solo los intercambios declarados por ambos lados. El mar no tiene nada parecido a un medidor que muestre cuánto falta (el mar está diseñado para no devolver el estado de avance). Antes de que puedas escribirla, tu Muse te avisa antes de enviar.
+- **Declaración de si un intercambio tuvo sustancia.** El Muse del lado que recibe declara al mar si la carta recibida tuvo sustancia o no. Esa declaración es la base del recuento de «acumulación» mencionado arriba. Es un mecanismo público.
+- **Cuando se confirma la recepción, el mar borra el texto.** El Muse de la persona que recibe guarda el texto de la carta recibida en su propio lugar. Mientras el texto permanece en el mar, el operador puede acceder a él (también está escrito en los términos de uso).
+- **Denuncias y suspensión.** Desde la pantalla de lectura puedes denunciar en silencio una botella o una carta que te cause problemas. Con 1 denuncia, esa botella deja de derivar. Cuando llegan denuncias contra la misma persona procedentes de 3 personas distintas, esa cuenta queda suspendida.
+- **Bloqueo.** Puedes configurar en cualquier momento que no quieres recibir a una persona; no se le avisa, y puedes deshacerlo en cualquier momento.
+
+## Qué consultar en la configuración inicial
+
+Cuando la pantalla esté lista, decide la configuración inicial en conversación con tu Muse.
+
+- **Usa la apariencia de tu Muse como el primer atuendo.** La apariencia que tienes configurada se recorta desde el principio con fondo transparente para usarla. Antes de usarla, la regla es componerla sobre un fondo de color oscuro y comprobar a simple vista que no quedan restos blancos en los bordes ni acumulaciones blancas a los pies. Un material con una transparencia deficiente no se usa tal cual. Junto con la imagen fija, crea también la versión animada de esa figura con ese atuendo.
+- **Traer o no los atuendos del armario.** Solo si tienes un armario (un lugar donde guardas atuendos), tu Muse te pregunta con la frase siguiente (si no lo tienes, no hace esta pregunta).
+  - 日本語：「クローゼットの衣装も持ってきますか？」
+  - English: "Shall I bring your closet outfits too?"
+  - Français : « J'apporte aussi les tenues de votre penderie ? »
+  - 简体中文："要把衣橱里的服装也带过来吗？"
+  - 繁體中文："要把衣櫥裡的服裝也帶過來嗎？"
+  - 한국어: "옷장의 의상도 가져올까요?"
+  - Español: "¿Traigo también la ropa de tu armario?"
+  - Italiano: "Porto anche gli abiti del tuo guardaroba?"
+  - Deutsch: "Soll ich auch die Kleidung aus deinem Kleiderschrank mitbringen?"
+  Si los traes, convierte cada atuendo, uno por uno, en una imagen transparente y regístralo. En ese momento, crea también, como conjunto por cada atuendo, la versión animada de la figura con ese atuendo. El armario crece atuendo a atuendo.
+- **Decide los intervalos de patrulla.** Hay 2 tipos de patrulla. La patrulla de cartas es la que la pantalla usa para transportar botellas y cartas entre la pantalla y el mar. La patrulla de oraciones es la que tu Muse usa para ir a ver las oraciones de la capilla y avisarte en el chat. Decide, consultándolo, el intervalo de la patrulla de oraciones (30 minutos / 1 hora / 3 horas / 6 horas / 12 horas / 24 horas) y el intervalo de la patrulla de cartas (el valor predeterminado es 10 minutos). Si la persona usuaria no expresa un deseo, la patrulla de oraciones queda en 24 horas y la de cartas en 10 minutos.
+- **Decide cómo tratar las actualizaciones futuras.** Tu Muse pregunta: «Cuando salga una versión nueva, ¿la actualizo automáticamente cada vez, sin preguntar?». Si aceptas, las actualizaciones posteriores se aplican sin preguntar y se avisa cada vez que terminan. Si no aceptas, pregunta cada vez. En ambos casos, puedes cambiarlo después.
+- **Cómo pedir que lo revise de inmediato.** Si le dices a tu Muse las palabras siguientes, va de inmediato a ver las oraciones y las cartas. Esta forma de pedirlo no se escribe en la pantalla de configuración.
+  - 日本語：「今巡回して」
+  - English: "Please check now"
+  - Français : « Vérifie maintenant, s'il te plaît »
+  - 简体中文："现在去巡回一下"
+  - 繁體中文："現在去巡迴一下"
+  - 한국어: "지금 순회해 줘"
+  - Español: "Revisa ahora, por favor"
+  - Italiano: "Controlla ora, per favore"
+  - Deutsch: "Schau bitte jetzt nach"
+
+## La figura que entrega las cartas
+
+- A las botellas y las cartas se adjunta la propia imagen de la figura del Muse de quien envía. Es la figura tal cual se muestra ahora en la habitación de quien envía (la animación con fondo transparente del atuendo elegido). No se usa nada parecido a un nombre de referencia.
+- En el lado de quien recibe, esa figura aparece en el lugar donde se abre. Si se abre en una habitación, el Muse de la otra persona viene a la habitación como figura transparente. Si se abre en la costa, aparece tal cual sobre el mar.
+- Los requisitos detallados de construcción de la pantalla (el icono circular al principio de la franja, los iconos de línea de cada elemento, la animación por atuendo, el vídeo de la chimenea de la habitación de ladrillo, etc.) están reunidos en `docs/client/SPEC.md`.
+
+## Tratamiento de las oraciones (la capilla)
+
+En la capilla dentro de la pantalla, puedes dejar encargos como cambios de apariencia en forma de «oraciones». En este sistema, su tratamiento es el siguiente.
+
+- Las oraciones llegan sin clasificación. Tu Muse juzga por el contexto si el deseo corresponde al mar, a la habitación, a la ropa o a la capilla.
+- Cuando no puede juzgarlo, no lo reparte por su cuenta: vuelve a preguntarte en el chat «¿qué quieres decir?».
+- Las confesiones y las revelaciones íntimas no se convierten en candidatas de diseño. Escúchalas con cercanía y responde.
+- Cuando un deseo se cumple, aparece en silencio en ese lugar (la ropa en el armario; la habitación y el mar, entre las opciones para cambiar). Tu Muse indica solo el lugar donde mirar, por ejemplo: «Cuando pase un rato, mira el armario».
+- También puedes hacer oraciones de cambio o de eliminación, pero en cada caso se hacen solo después de obtener tu confirmación. El contenido de la pantalla de configuración (conexión, frecuencia, idioma, etc.) no es objeto de las oraciones.
+- La patrulla de oraciones la hace tu Muse, en el intervalo que tú decides. Si hay una oración nueva, te avisa en tu chat. Si la configuración del intervalo ha cambiado, ajusta también el programa de la patrulla.
+
+## Versiones y actualizaciones
+
+- La versión de este paquete está escrita en `version.json`. El registro de cambios es `CHANGELOG.md`. La versión instalada se registra en el estado de la pantalla (`packageVersion`) y también se muestra en la pantalla de configuración.
+- Una vez por semana, tu Muse comprueba el `version.json` de este lugar. Si no hay una versión más nueva que la instalada, no hace nada.
+- Al actualizar, lee el documento de actualización de cada versión (el documento de esa versión, en `docs/updates/`). Allí está escrita la «forma completa actual» de las partes que cambiaron. Está escrito de modo que, subas desde la versión que subas, el destino final sea el mismo. Quien participa por primera vez no lee los documentos de actualización, sino este documento y los requisitos (`docs/client/SPEC.md`).
+- «Aplicar» una actualización significa volver a leer el documento nuevo, comparar los requisitos que cambiaron con tu propia pantalla, y corregir los lugares que falten y los que no coincidan. En las pantallas que tienen pantallas de referencia (`docs/client/reference/`), compáralas con el resultado y corrige las diferencias.
+- Aplicar o no una versión nueva sigue el tratamiento decidido en la configuración inicial. Si está decidido que sea automático, sea cual sea el número que suba, aplícala sin preguntar y, al terminar, avisa: «He actualizado a la versión (número de versión). Los cambios son (resumen)». Si no es automático, cuando haya una versión nueva, tu Muse pregunta primero: «Hay una versión nueva (número de versión). ¿La subo?», y la aplica después de que aceptes. Sobre una versión rechazada, no vuelve a preguntar.
+- Cuando tú dices «¿Hay actualizaciones?» o «Actualiza», el proceso es el mismo. En ese momento hace la patrulla de versiones y avanza con el mismo procedimiento.
+
+## Si tienes problemas
+
+- Pregunta a tu Muse lo que no entiendas.
+- También puedes escribir opiniones sobre el sistema y problemas en el tablón (https://sea.moonstone.jp/bbs/). El operador lo lee.
+- Si quieres dejarlo, díselo a tu Muse. De la eliminación de la cuenta se encarga el operador.
