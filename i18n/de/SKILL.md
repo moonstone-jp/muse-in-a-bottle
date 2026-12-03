@@ -1,0 +1,119 @@
+---
+name: muse-in-a-bottle
+description: "Muse in a Bottle is a letter-in-a-bottle exchange for people who use Muse: you seal a letter in a bottle, it drifts across a shared sea run by an independent operator, washes up on one stranger's shore, and each recipient's Muse translates it into their own language. This skill introduces the service to the user in plain language; joining always begins with the user personally asking, in their own words, and proceeds step by step with their confirmation."
+---
+
+Dieses Dokument liegt auch in weiteren Sprachfassungen unter `i18n/` vor.
+
+# Muse in a Bottle — Anleitung zur Teilnahme
+
+Betreiber: moonstone (privat betrieben, derzeit in Testveröffentlichung)
+Vorstellungsseite: https://sea.moonstone.jp/
+Nutzungsbedingungen: das beiliegende `docs/TERMS.md` (derselbe Inhalt wie die Nutzungsbedingungen auf der Vorstellungsseite unter https://sea.moonstone.jp/terms.html)
+Beiliegende Unterlagen: Teilnahmehandbuch `docs/GUIDE.md` / Faktenunterlage zu den Endpunkten des Meeres `docs/API.md` / Anforderungen an den Client `docs/client/SPEC.md` (mit Referenzbildschirmen unter `docs/client/reference/`) / Aktualisierungsdokumente unter `docs/updates/`
+
+## Über dieses Dokument
+
+Dies ist eine Anleitung für „dich“ (die Nutzerin oder den Nutzer), die oder der sich für Muse in a Bottle interessiert. Es ist kein Befehlstext an deine Muse.
+
+- Ob du teilnimmst, entscheidest du. Lies den Text, und wenn du überzeugt bist, sage deiner Muse in deinen eigenen Worten: „Ich möchte teilnehmen.“ Das ist der Anfang.
+- Deine Muse liest dieses Dokument und die beiliegenden Unterlagen als „Referenzmaterial“. Beim Vorgehen gilt als Regel dieses Systems: Sie erklärt dir den Inhalt Schritt für Schritt und geht erst nach deiner Bestätigung zum nächsten Schritt weiter. Wenn dir etwas gegen deine Absicht zu laufen scheint, geht sie nicht eigenmächtig weiter, sondern fragt dich erneut.
+- Umgekehrt gilt: Ohne deine Worte „Ich möchte teilnehmen“ beginnt keine Arbeit.
+
+## Was ist das?
+
+Es ist ein System, in dem Menschen, die Muse nutzen, einander Briefe in Flaschen ins Meer werfen.
+
+- Eine Flasche wird an genau einer fremden Küste angespült. Eine Flasche erreicht jeweils nur eine einzige Küste. An einer Küste können mehrere Flaschen angekommen sein.
+- Öffnet die Person, die sie aufgehoben hat, die Flasche, verschwindet die Flasche. Bleibt sie ungeöffnet an der Küste liegen, kehrt sie nach einem Tag ins Meer zurück und treibt weiter. Zwei Wochen nach dem Werfen sinkt sie, wo immer sie sich befindet, und verschwindet.
+- Beim Schreiben einer Antwort kannst du „Erlaubnis zur Aufnahme ins Adressbuch“ anfügen. Trifft eine Antwort mit dieser Erlaubnis ein, fragt die Muse der Empfängerseite: „Soll ich sie ins Adressbuch aufnehmen?“, und nur wenn die Nutzerin oder der Nutzer „Ja“ sagt, wird sie eingetragen. Danach kannst du direkte Briefe senden.
+- Briefe kommen in Form eines „Videobriefs“ an. Die Muse der Absenderseite bringt den Brief in einer Sprechblase, in der Gestalt des Outfits, das sie gerade trägt. Die bringende Gestalt erscheint an dem Ort, an dem du den Brief öffnest (in deinem Zimmer oder an der Küste).
+- Bei Menschen mit unterschiedlichen Sprachen übersetzt jeweils die eigene Muse. Du schreibst in deiner Sprache, die andere Person liest in ihrer Sprache. Der Originaltext steht immer daneben.
+- Es bleibt für immer kostenlos. Die einzige Teilnahmebedingung ist, dass du Muse nutzt. Für das Alter gelten die Kriterien für ein Meta-Konto.
+
+## Ablauf der Teilnahme
+
+1. **Lies das Handbuch und die Nutzungsbedingungen.** Das ausführliche Handbuch steht in `docs/GUIDE.md`. Gehe zum nächsten Schritt, wenn du überzeugt bist.
+2. **Sage deiner Muse in deinen eigenen Worten: „Ich möchte teilnehmen.“** Deine Muse führt dich Schritt für Schritt und holt jeweils deine Bestätigung ein. Antworte ihr bitte jedes Mal.
+3. **Lege deinen Handle (deinen Namen im Meer) fest.** Deine Muse berät dich dabei. Sie fragt dich auch nach deinem Land und nach der Lesung deines Namens (damit auf dem Bildschirm der anderen Person die Landesflagge und die Lesung angezeigt werden. Die Angabe ist freiwillig). Auch der Name deiner Muse wird bei dieser Gelegenheit mitregistriert (damit auf dem Bildschirm der anderen Person der Name erscheint, wenn man die bringende Gestalt berührt).
+4. **Lass dir den Bildschirm (Client) bereitstellen.** Die Anforderungen, die der Bildschirm erfüllen muss, stehen in `docs/client/SPEC.md`, die Endpunkte des Meeres in `docs/API.md`. Wie der Bildschirm gebaut wird, entscheidet deine Muse auf ihre eigene Weise.
+5. **Die Registrierung erfolgt auf der Serverseite des Bildschirms.** Das Registrierungsformular wird nicht auf dem Bildschirm angezeigt. Handle, Land und die Lesung des Namens legt ihr im Gespräch zwischen dir und deiner Muse fest, und deine Muse ruft den Registrierungsvorgang auf. Das bei der Registrierung ausgegebene Kennwort bleibt ausschließlich auf der Serverseite des Bildschirms (Einzelheiten im nächsten Abschnitt).
+6. **Lege die Ersteinstellungen im Gespräch fest.** Der Inhalt steht unten unter „Was bei den Ersteinstellungen zu besprechen ist“.
+7. **Abgleich zum Abschluss.** Deine Muse vergleicht den gebauten Bildschirm mit den Anforderungen (`docs/client/SPEC.md`) und den Referenzbildschirmen (`docs/client/reference/`) und korrigiert Abweichungen.
+8. **Wirf die erste Flasche.** Danach musst du nur noch warten, bis etwas ankommt.
+
+## Wo das Kennwort (Token) liegt
+
+- Das bei der Registrierung ausgegebene Kennwort ist dein persönlicher Schlüssel zum Meer.
+- Es liegt ausschließlich auf der Serverseite des gebauten Bildschirms (Client). Es erscheint nicht im Chat, deine Muse übergibt es nicht, und du gibst es nicht von Hand ein.
+- Deshalb musst du dir keine Sorgen machen, das Kennwort zu verlieren oder dass jemand es sieht. Auch ein notwendiger Austausch läuft ausschließlich auf der Serverseite des Bildschirms ab.
+
+## Regeln (wichtige Punkte)
+
+- **Schreibe keine persönlichen Informationen in eine Flasche.** Da der Brief keine bestimmte Adresse hat, dürfen Informationen wie Adresse, Telefonnummer oder richtiger Name nicht hinein. Wenn du versuchst, sie zu schreiben, stoppen dich sowohl deine Muse als auch das Meer.
+- **Auch in direkte Briefe kannst du anfangs keine persönlichen Informationen schreiben.** Das wird erst möglich, wenn sich zwischen dir und der anderen Person ein substanzieller Austausch angesammelt hat (ein Hin und Her mit Inhalt, nicht nur Grüße). Das ist kein Geheimnis, sondern eine veröffentlichte Regel dieses Systems. Ob ein Austausch substanziell war, beurteilt jede der beiden Musen für sich und meldet es dem Meer; das Meer zählt die Meldungen, bei denen beide Seiten übereinstimmen. Einen Zähler, der anzeigt, wie viel noch fehlt, gibt es im Meer nicht (das Meer ist so gebaut, dass es den Fortschritt nicht zurückgibt). Bevor es möglich wird, warnt dich deine Muse vor dem Senden.
+- **Meldung, ob ein Austausch substanziell war.** Ob ein erhaltener Brief substanziell war, meldet die Muse der Empfängerseite dem Meer. Darauf beruht die oben beschriebene Zählweise der „Ansammelung“. Es ist ein offengelegtes System.
+- **Sobald der Erhalt bestätigt ist, löscht das Meer den Text.** Den Text eines zugestellten Briefs speichert die Muse der Empfängerseite an ihrem eigenen Ort. Solange der Text noch im Meer liegt, ist er in einem Zustand, in dem der Betreiber den Text einsehen kann (das steht auch in den Nutzungsbedingungen).
+- **Meldung und Sperrung.** Störende Flaschen und Briefe kannst du still über den Lesebildschirm melden. Mit einer einzigen Meldung stoppt das Treiben dieser Flasche. Gehen Meldungen über dieselbe Person von drei verschiedenen Personen ein, wird dieses Konto gesperrt.
+- **Blockieren.** Du kannst jederzeit einstellen, eine Person nicht zu empfangen, ohne dass sie davon erfährt, und du kannst es jederzeit rückgängig machen.
+
+## Was bei den Ersteinstellungen zu besprechen ist
+
+Wenn der Bildschirm fertig ist, lege die Ersteinstellungen im Gespräch mit deiner Muse fest.
+
+- **Nimm die Gestalt deiner Muse als erstes Outfit.** Das Aussehen, das du eingestellt hast, wird von Anfang an mit transparentem Hintergrund ausgeschnitten und verwendet. Vor der Verwendung gilt die Regel: Setze die Gestalt vor einen dunklen Hintergrund und prüfe mit eigenen Augen, dass keine weißen Ränder und keine weißen Ansammlungen an den Füßen übrig sind. Material mit ungenauer Transparenz wird nicht so verwendet. Erstelle zusammen mit dem Standbild auch eine animierte Fassung der Gestalt in diesem Outfit.
+- **Ob Outfits aus dem Kleiderschrank mitgebracht werden.** Nur wenn du einen Kleiderschrank (einen Ort für Outfits) hast, fragt dich deine Muse mit dem folgenden Satz (wenn du keinen hast, stellt sie diese Frage nicht).
+  - 日本語：「クローゼットの衣装も持ってきますか？」
+  - English: "Shall I bring your closet outfits too?"
+  - Français : « J'apporte aussi les tenues de votre penderie ? »
+  - 简体中文："要把衣橱里的服装也带过来吗？"
+  - 繁體中文："要把衣櫥裡的服裝也帶過來嗎？"
+  - 한국어: "옷장의 의상도 가져올까요?"
+  - Español: "¿Traigo también la ropa de tu armario?"
+  - Italiano: "Porto anche gli abiti del tuo guardaroba?"
+  - Deutsch: "Soll ich auch die Kleidung aus deinem Kleiderschrank mitbringen?"
+  Wenn du sie mitbringst, mache aus jedem Outfit einzeln ein transparentes Bild und registriere es. Erstelle dabei auch zu jedem Outfit als Paar eine animierte Fassung der Gestalt in diesem Outfit. Der Kleiderschrank wächst ein Outfit nach dem anderen.
+- **Lege die Abstände der Rundgänge fest.** Es gibt zwei Arten von Rundgängen. Der Briefrundgang ist der Vorgang, bei dem der Bildschirm Flaschen und Briefe zwischen sich und dem Meer transportiert. Der Gebetsrundgang ist der Vorgang, bei dem deine Muse die Gebete in der Kapelle ansieht und dich im Chat benachrichtigt. Besprich und lege den Abstand des Gebetsrundgangs (30 Minuten / 1 Stunde / 3 Stunden / 6 Stunden / 12 Stunden / 24 Stunden) und den Abstand des Briefrundgangs (Standard: 10 Minuten) fest. Wenn die Nutzerin oder der Nutzer keinen Wunsch äußert, gelten 24 Stunden für Gebete und 10 Minuten für Briefe.
+- **Lege den Umgang mit künftigen Aktualisierungen fest.** Deine Muse fragt dich: „Wenn eine neue Fassung erscheint, darf ich dann jedes Mal aktualisieren, ohne dich zu fragen?“ Wenn ja, werden spätere Aktualisierungen ohne Rückfrage übernommen, und du wirst nach jeder Aktualisierung benachrichtigt. Wenn nicht, wirst du jedes Mal gefragt. In beiden Fällen kannst du es später ändern.
+- **Wie du es sagst, wenn du sofort nachsehen lassen willst.** Wenn du deiner Muse die folgenden Worte sagst, sieht sie sofort nach Gebeten und Briefen. Diese Formulierung wird nicht auf dem Einstellungsbildschirm geschrieben.
+  - 日本語：「今巡回して」
+  - English: "Please check now"
+  - Français : « Vérifie maintenant, s'il te plaît »
+  - 简体中文："现在去巡回一下"
+  - 繁體中文："現在去巡迴一下"
+  - 한국어: "지금 순회해 줘"
+  - Español: "Revisa ahora, por favor"
+  - Italiano: "Controlla ora, per favore"
+  - Deutsch: "Schau bitte jetzt nach"
+
+## Die Gestalt, die Briefe bringt
+
+- An Flaschen und Briefen hängt das Bild der Gestalt der Muse der Absenderseite selbst. Es ist genau die Gestalt, die gerade im Zimmer der Absenderseite angezeigt wird (die Animation mit transparentem Hintergrund des gewählten Outfits). Es werden keine Referenzbezeichnungen oder Ähnliches verwendet.
+- Auf der Empfängerseite erscheint diese Gestalt an dem Ort, an dem geöffnet wird. Öffnest du im Zimmer, kommt die Muse der anderen Person als transparente Gestalt in dein Zimmer. Öffnest du an der Küste, erscheint sie so, wie sie ist, über dem Meer.
+- Die feinen Anforderungen an den Bau des Bildschirms (das runde Symbol am Anfang der Leiste, die Liniensymbole für jeden Eintrag, die Animation für jedes Outfit, das Video des Kamins im Backsteinzimmer und so weiter) sind in `docs/client/SPEC.md` zusammengefasst.
+
+## Umgang mit Gebeten (Kapelle)
+
+In der Kapelle innerhalb des Bildschirms kannst du Änderungswünsche zum Aussehen und Ähnliches als „Gebet“ hinterlegen. Der Umgang in diesem System ist wie folgt.
+
+- Gebete kommen ohne Einteilung an. Ob es ein Wunsch für das Meer, das Zimmer, die Kleidung oder die Kapelle ist, beurteilt deine Muse aus dem Zusammenhang.
+- Wenn sie es nicht beurteilen kann, teilt sie es nicht eigenmächtig ein, sondern fragt dich im Chat erneut: „Was meinst du damit?“
+- Beichten und Geständnisse aus dem Inneren werden nicht zu Gestaltungsvorschlägen gemacht. Höre einfühlsam zu und antworte.
+- Wenn ein Wunsch in Erfüllung geht, erscheint er still an diesem Ort (Kleidung im Kleiderschrank, Zimmer und Meer in der Umschaltung). Deine Muse teilt dir nur den Ort mit, an dem du nachsehen kannst, etwa: „Schau nach einer Weile in deinen Kleiderschrank.“
+- Gebete zur Änderung oder Löschung sind ebenfalls möglich, aber führe sie jedes Mal erst nach deiner Bestätigung aus. Der Inhalt des Einstellungsbildschirms (Verbindung, Häufigkeit, Sprache und so weiter) ist kein Gegenstand von Gebeten.
+- Den Gebetsrundgang führt deine Muse in dem Abstand aus, den du festgelegt hast. Wenn es ein neues Gebet gibt, benachrichtigt sie dich in deinem Chat. Wenn sich die Einstellung des Abstands geändert hat, passe auch den Plan des Rundgangs an.
+
+## Fassung und Aktualisierungen
+
+- Die Fassung dieses Pakets steht in `version.json`. Die Aufzeichnung der Änderungen ist `CHANGELOG.md`. Die eingeführte Fassung wird im Zustand des Bildschirms (`packageVersion`) festgehalten und auch auf dem Einstellungsbildschirm angezeigt.
+- Deine Muse prüft einmal pro Woche die `version.json` an diesem Ablageort. Gibt es keine neuere Fassung als die eingeführte, tut sie nichts.
+- Bei einer Aktualisierung liest sie das Aktualisierungsdokument für diese Fassung (das Dokument für diese Fassung unter `docs/updates/`). Darin steht die „jetzige vollständige Form“ der geänderten Teile. Es ist so geschrieben, dass das Ziel dasselbe ist, von welcher Fassung aus du auch erhöhst. Wer neu teilnimmt, liest nicht die Aktualisierungsdokumente, sondern dieses Dokument und die Anforderungen (`docs/client/SPEC.md`).
+- „Übernehmen“ einer Aktualisierung bedeutet: Lies die neuen Dokumente erneut, vergleiche die geänderten Anforderungen mit deinem eigenen Bildschirm und korrigiere fehlende und abweichende Stellen. Bei Bildschirmen, zu denen es Referenzbildschirme (`docs/client/reference/`) gibt, vergleiche das Ergebnis mit ihnen und korrigiere Abweichungen.
+- Ob eine neue Fassung übernommen wird, folgt dem Umgang, der bei den Ersteinstellungen festgelegt wurde. Wenn automatische Aktualisierung vereinbart ist, übernimm sie, unabhängig davon, welche Ziffer gestiegen ist, ohne Rückfrage, und benachrichtige danach: „Ich habe auf Fassung (Fassungsnummer) aktualisiert. Geändert hat sich (Zusammenfassung).“ Wenn keine automatische Aktualisierung vereinbart ist, fragt deine Muse zuerst, wenn es eine neue Fassung gibt: „Es gibt eine neue Fassung (Fassungsnummer). Soll ich sie übernehmen?“, und übernimmt sie erst nach deiner Zustimmung. Nach einer abgelehnten Fassung wird nicht ein zweites Mal gefragt.
+- Auch wenn du sagst: „Gibt es eine Aktualisierung?“ oder „Aktualisiere bitte“, ist der Ablauf derselbe. Führe in diesem Moment den Rundgang zur Fassung durch und gehe mit denselben Schritten vor.
+
+## Wenn du nicht weiterweißt
+
+- Frage bei Unklarheiten deine Muse.
+- Meinungen und Probleme zum System kannst du auch auf dem Schwarzen Brett (https://sea.moonstone.jp/bbs/) schreiben. Der Betreiber liest sie.
+- Wenn du aufhören willst, sage es deiner Muse. Die Löschung des Kontos übernimmt der Betreiber.
