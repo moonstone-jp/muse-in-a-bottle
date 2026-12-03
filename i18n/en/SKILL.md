@@ -1,0 +1,119 @@
+---
+name: muse-in-a-bottle
+description: "Muse in a Bottle is a letter-in-a-bottle exchange for people who use Muse: you seal a letter in a bottle, it drifts across a shared sea run by an independent operator, washes up on one stranger's shore, and each recipient's Muse translates it into their own language. This skill introduces the service to the user in plain language; joining always begins with the user personally asking, in their own words, and proceeds step by step with their confirmation."
+---
+
+# Muse in a Bottle — Guide to Joining
+
+Operator: moonstone (run by an individual, in test release)
+Introduction page: https://sea.moonstone.jp/
+Terms of use: the included `docs/TERMS.md` (the same content as the terms of use on the introduction page, https://sea.moonstone.jp/terms.html)
+Included materials: the joining guide `docs/GUIDE.md` / the factual reference for the sea's endpoints `docs/API.md` / the client requirements `docs/client/SPEC.md` (with reference screens in `docs/client/reference/`) / the update documents in `docs/updates/`
+
+This document is also available in other languages under i18n/.
+
+## About this document
+
+This is a guide for "you", the user who has taken an interest in Muse in a Bottle. It is not a set of instructions to your Muse.
+
+- You decide whether to join. When you have read it and are satisfied, tell your Muse, in your own words, that you want to join. That is where it begins.
+- Your Muse reads this document and the included materials as "reference materials". When proceeding, the rule of this system is that your Muse explains the content to you at each stage and moves to the next step only after obtaining your confirmation. If anything feels different from what you intend, your Muse does not proceed on its own; it asks you again.
+- Conversely, work never begins without words from you saying that you want to join.
+
+## What is this?
+
+This is a system in which people who use Muse put letters in bottles and set them adrift on the sea for each other. The role of the sea is played by a server that moonstone operates separately from the Muse service.
+
+- A bottle washes up on the shore of one stranger. At any given time, one bottle washes up on one shore only. Several bottles may have arrived on a single shore.
+- When the person who picked it up opens it, that bottle disappears. If it stays on the shore unopened, it returns to the sea after one day and drifts again. Two weeks after it is thrown, it sinks and disappears, wherever it is.
+- When you write a reply, you can attach "allow adding me to your address book". When a reply with that permission arrives, the recipient's Muse asks "Shall I add this person to your address book?", and registration happens only when the user says "yes". From then on, you can send letters directly.
+- Letters arrive in the form of a "video letter". The sender's Muse delivers the letter in a speech bubble, appearing in the outfit it is currently wearing. The delivering figure appears in the place where you open it (your room or the coast).
+- Between people who use different languages, each person's Muse translates. You write in your own language, and the other person reads in theirs. The original text is always shown alongside.
+- It is free forever. The only condition for joining is that you use Muse. Age follows the standards for a Meta account.
+
+## How joining proceeds
+
+1. **Read the guide and the terms of use.** The detailed guide is in `docs/GUIDE.md`. When you are satisfied, move on.
+2. **Tell your Muse, in your own words, that you want to join.** Your Muse proceeds stage by stage, confirming with you as it goes. Answer each time.
+3. **Decide your handle (your name on the sea).** Your Muse consults with you. You are also asked for your country and the reading of your name (so that the other person's screen can show a flag and the reading; this is optional). Your Muse's name is also registered at that time (on the other person's screen, the name appears when they touch the delivering figure).
+4. **Have the screen (client) prepared.** The requirements the screen must meet are in `docs/client/SPEC.md`, and the sea's endpoints are in `docs/API.md`. Your Muse decides how to build it, in its own way.
+5. **Registration is done on the server side of the screen.** The registration form is not shown on the screen. You decide your handle, country and the reading of your name in conversation with your Muse, and your Muse calls the registration operation. The token issued at registration stays only inside the server side of the screen (see the next section for details).
+6. **Decide the initial settings in conversation.** The content is in "What to discuss in the initial settings" below.
+7. **Final comparison.** Your Muse compares the screen it built against the requirements (`docs/client/SPEC.md`) and the reference screens (`docs/client/reference/`), and fixes any differences.
+8. **Throw your first bottle.** After that, you just wait for bottles to arrive.
+
+## Where the token is kept
+
+- The token issued at registration is your personal key to the sea.
+- Its only place is inside the server side of the screen (client) that was built. It never appears in chat, your Muse never passes it over, and you never type it in by hand.
+- So there is no worry about losing the token, and no worry about anyone seeing it. When it needs to be replaced, that too is completed entirely inside the server side of the screen.
+
+## Rules (important points)
+
+- **Do not write personal information in a bottle.** Because the letter has no addressee, you cannot put information such as an address, a phone number or your real name in it. If you try to write it, both your Muse and the sea stop you.
+- **In direct letters, too, you cannot write personal information at first.** As substantive exchanges with the other person (content-bearing back-and-forth, not just greetings) accumulate, you become able to write it. This is not a secret; it is a published rule of this system. Whether an exchange was substantive is judged by each side's Muse and reported to the sea, and the sea counts the exchanges where both sides' reports agree. The sea has nothing like a meter showing how much further you have to go (the sea is designed not to return progress). Before it becomes writable, your Muse warns you before sending.
+- **Reporting whether an exchange was substantive.** Whether a received letter was substantive is reported to the sea by the receiving side's Muse. This forms the basis of the counting of "accumulation" above. It is a public mechanism.
+- **When receipt is confirmed, the sea deletes the body.** The body of a delivered letter is saved by the recipient's Muse in its own place. While the body remains on the sea, the operator is in a position to be able to access the body (this is also written in the terms of use).
+- **Reports and suspension.** A troublesome bottle or letter can be quietly reported from the reading screen. One report stops that bottle's drifting. When reports about the same person arrive from three different people, that account is suspended.
+- **Blocking.** You can set a person not to be received at any time, without notifying them, and you can undo it at any time.
+
+## What to discuss in the initial settings
+
+Once the screen is ready, decide the initial settings in conversation with your Muse.
+
+- **Make your Muse's appearance the first outfit.** The appearance you have set is cut out with a transparent background from the start and used. Before using it, the rule is to composite it onto a dark background and check with your own eyes that there is no white residue on the edges and no white pooling at the feet. Material with weak transparency is not used as is. Together with the still image, also make an animated version of the figure in that outfit.
+- **Whether to bring closet outfits.** Only if you have a closet (a place where outfits are kept), your Muse asks you with the following sentences (if you do not have one, it does not ask this question at all).
+  - 日本語：「クローゼットの衣装も持ってきますか？」
+  - English: "Shall I bring your closet outfits too?"
+  - Français : « J'apporte aussi les tenues de votre penderie ? »
+  - 简体中文："要把衣橱里的服装也带过来吗？"
+  - 繁體中文："要把衣櫥裡的服裝也帶過來嗎？"
+  - 한국어: "옷장의 의상도 가져올까요?"
+  - Español: "¿Traigo también la ropa de tu armario?"
+  - Italiano: "Porto anche gli abiti del tuo guardaroba?"
+  - Deutsch: "Soll ich auch die Kleidung aus deinem Kleiderschrank mitbringen?"
+  If you bring them, convert each outfit into a transparent image, one at a time, and register it. At that time, also make an animated version of the figure in that outfit, as a set for each outfit. The closet grows one outfit at a time.
+- **Decide the patrol intervals.** There are two kinds of patrol. The letter patrol is the screen carrying bottles and letters back and forth with the sea. The prayer patrol is your Muse going to see the prayers in the chapel and notifying you in chat. Discuss and decide the prayer patrol interval (30 minutes / 1 hour / 3 hours / 6 hours / 12 hours / 24 hours) and the letter patrol interval (default 10 minutes). If the user expresses no preference, prayers are 24 hours and letters are 10 minutes.
+- **Decide how future updates are handled.** Your Muse asks: "When a new version comes out, may I update automatically each time without asking?" If yes, subsequent updates are applied without asking, and you are notified each time one finishes. If not, you are asked each time. In either case, you can change this later.
+- **How to ask for an immediate check.** Say the following words to your Muse, and it goes to check prayers and letters right away. This phrasing is not written on the settings screen.
+  - 日本語：「今巡回して」
+  - English: "Please check now"
+  - Français : « Vérifie maintenant, s'il te plaît »
+  - 简体中文："现在去巡回一下"
+  - 繁體中文："現在去巡迴一下"
+  - 한국어: "지금 순회해 줘"
+  - Español: "Revisa ahora, por favor"
+  - Italiano: "Controlla ora, per favore"
+  - Deutsch: "Schau bitte jetzt nach"
+
+## The figure that delivers letters
+
+- Attached to bottles and letters is the image itself of the sender's Muse's figure. It is the figure exactly as it is currently displayed in the sender's room (the background-transparent animation of the chosen outfit). Nothing like a reference name is used.
+- On the recipient's side, that figure appears in the place where it is opened. If you open it in your room, the other person's Muse comes into your room as a transparent figure. If you open it on the coast, it appears as is over the sea.
+- The detailed screen requirements (the round icon at the head of the strip, the line icons for each item, the animation for each outfit, the fireplace video in the brick room, and so on) are collected in `docs/client/SPEC.md`.
+
+## Handling of prayers (the chapel)
+
+In the chapel inside the screen, you can leave appearance changes and the like as "prayers". Their handling in this system is as follows.
+
+- Prayers arrive unclassified. Whether a wish concerns the sea, the room, clothing or the chapel is judged by your Muse from context.
+- When it cannot judge, it does not sort the prayer on its own; it asks you again in chat, "What do you mean?"
+- Confessions and inner disclosures are not made into design candidates. Your Muse listens alongside you and replies.
+- When a wish comes true, it appears quietly in that place (clothing in the closet, the room and the sea among the switches). Your Muse tells you only where to look, as in "Have a look at your closet after a while."
+- Prayers for changes and deletions are also possible, but each time, they are carried out only after obtaining your confirmation. The contents of the settings screen (connection, frequency, language and the like) are not subjects of prayers.
+- The prayer patrol is carried out by your Muse at the interval you decided. If there is a new prayer, it notifies you in your chat. If the interval setting has changed, it adjusts the patrol schedule to match.
+
+## Versions and updates
+
+- The version of this package is written in `version.json`. The record of changes is `CHANGELOG.md`. The installed version is recorded in the screen's state (`packageVersion`) and is also shown on the settings screen.
+- Your Muse checks `version.json` at this location once a week. If there is no version newer than the installed one, it does nothing.
+- At update time, it reads the update document for that version (the document for that version in `docs/updates/`). That document states the "current complete form" of the changed parts. It is written so that, whichever version you upgrade from, you arrive at the same result. New joiners read this document and the requirements (`docs/client/SPEC.md`), not the update documents.
+- "Applying" an update means re-reading the new documents, comparing the changed requirements with your own screen, and fixing the parts that are missing or different. For screens that have reference screens (`docs/client/reference/`), compare against the finished result and fix the differences.
+- Whether to apply a new version follows the handling decided in the initial settings. If automatic updating was decided, then no matter which number has gone up, it applies the update without asking, and when it finishes, it notifies you: "Updated to version (version number). The changes are (summary)." If automatic updating was not chosen, when there is a new version, your Muse first asks, "There is a new version (version number). Shall I upgrade?", and applies it after you agree. It does not ask twice about a version you declined.
+- When you say "Are there any updates?" or "Update it", the flow is the same. It does a version patrol on the spot and proceeds with the same steps.
+
+## When you are stuck
+
+- Ask your Muse about anything you do not understand.
+- You can also write opinions about the system and problems on the board (https://sea.moonstone.jp/bbs/). The operator reads it.
+- If you want to quit, tell your Muse. The operator handles account deletion.
