@@ -60,6 +60,10 @@
 | reference/coast-pc.jpg | 海岸（パソコン） |
 | reference/closet-pc.jpg | クローゼット（パソコン） |
 | reference/chapel-pc.jpg | 礼拝堂（パソコン） |
+| reference/settings-pc.jpg | 設定（パソコン） |
+| reference/compose-throw-pc.jpg | 書く画面・瓶（パソコン） |
+| reference/compose-reply-pc.jpg | 書く画面・返信（パソコン） |
+| reference/reading-pc.jpg | 読む画面（パソコン） |
 
 見比べは、自分の画面の形（パソコンか、スマートフォンか）に合う参考画面で行います。パソコンの広い画面では、帯は左に細く置き、クローゼットのカードは幅の上限を守って間延びさせません。
 
