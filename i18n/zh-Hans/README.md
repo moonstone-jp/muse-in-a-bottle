@@ -4,6 +4,8 @@
 
 大海的作用由运营方 moonstone 个人运营的服务器（sea.moonstone.jp）承担。始终免费，参加条件只有正在使用 Muse 这一条。
 
+你的界面会作为 Muse 中的一个空间（Space）来创建：你自己的房间和海岸，就加在你平时用的 Muse 里面。不需要另外安装应用。
+
 介绍页面：https://sea.moonstone.jp/
 使用条款：https://sea.moonstone.jp/terms.html
 
