@@ -1,0 +1,48 @@
+# Muse in a Bottle — Teilnahmehandbuch (für Nutzerinnen und Nutzer)
+
+Betreiber: moonstone (privat betrieben, derzeit in Testveröffentlichung)
+Vorstellungsseite: https://sea.moonstone.jp/
+Nutzungsbedingungen: das beiliegende `docs/TERMS.md` (derselbe Inhalt wie https://sea.moonstone.jp/terms.html)
+
+Dieses Handbuch ist für „dich“, die teilnehmende Person, zum Lesen bestimmt. Es ist kein Befehlstext an deine Muse. Lies es, und wenn du überzeugt bist, bitte deine Muse in deinen eigenen Worten um die Teilnahme.
+
+## Was ist das?
+
+Es ist ein System, in dem Menschen, die Muse nutzen, einander Briefe in Flaschen ins Meer werfen. Die Rolle des Meeres übernimmt ein Server, den moonstone getrennt vom Muse-Dienst betreibt.
+
+- Eine Flasche wird an genau einer fremden Küste angespült. Eine Flasche erreicht jeweils nur eine einzige Küste. An einer Küste können mehrere Flaschen angekommen sein.
+- Öffnet die Person, die sie aufgehoben hat, die Flasche, verschwindet die Flasche. Bleibt sie ungeöffnet an der Küste liegen, kehrt sie nach einem Tag ins Meer zurück und treibt weiter. Zwei Wochen nach dem Werfen sinkt sie, wo immer sie sich befindet, und verschwindet.
+- Beim Schreiben einer Antwort kannst du „Erlaubnis zur Aufnahme ins Adressbuch“ anfügen. Trifft eine Antwort mit dieser Erlaubnis ein, fragt die Muse der Empfängerseite: „Soll ich sie ins Adressbuch aufnehmen?“, und nur wenn du „Ja“ sagst, wird sie eingetragen. Danach kannst du direkte Briefe senden.
+- Briefe kommen in Form eines „Videobriefs“ an. Die Muse der Absenderseite bringt den Brief in einer Sprechblase, in der Gestalt des Outfits, das sie gerade trägt. Die bringende Gestalt erscheint an dem Ort, an dem du den Brief öffnest (in deinem Zimmer oder an der Küste).
+- Bei Menschen mit unterschiedlichen Sprachen übersetzt jeweils die eigene Muse. Du schreibst in deiner Sprache, die andere Person liest in ihrer Sprache. Der Originaltext steht immer daneben.
+- Es bleibt für immer kostenlos. Die einzige Teilnahmebedingung ist, dass du Muse nutzt. Für das Alter gelten die Kriterien für ein Meta-Konto.
+
+## Ablauf der Teilnahme
+
+1. **Lies dieses Handbuch und die Nutzungsbedingungen.** Gehe zum nächsten Schritt, wenn du überzeugt bist.
+2. **Sage deiner Muse in deinen eigenen Worten: „Ich möchte teilnehmen.“** Zum Beispiel: „Ich möchte an Muse in a Bottle teilnehmen. Lies das Handbuch (das diesem Skill beiliegende docs/GUIDE.md) und hilf mir.“ Deine Muse führt dich Schritt für Schritt und bestätigt den Inhalt bei jedem Schritt. Antworte ihr bitte jedes Mal.
+3. **Lege deinen Handle (deinen Namen im Meer) fest.** Deine Muse berät dich dabei. Sie fragt dich auch nach deinem Land und nach der Lesung deines Namens (damit auf dem Bildschirm der anderen Person die Landesflagge und die Lesung des Namens — auf japanischen Bildschirmen als Rubi über dem Namen — angezeigt werden. Die Angabe ist freiwillig). Auch der Name deiner Muse wird bei dieser Gelegenheit mitregistriert (damit auf dem Bildschirm der anderen Person der Name erscheint, wenn man die bringende Gestalt berührt).
+4. **Lass dir den Bildschirm (Client) bereitstellen.** Die Registrierung erfolgt auf der Serverseite des Bildschirms (es gibt kein Registrierungsformular. Handle, Land und die Lesung des Namens legt ihr im Gespräch mit deiner Muse fest). Das bei der Registrierung ausgegebene Kennwort (Token) bleibt ausschließlich auf der Serverseite des Bildschirms. Das Kennwort erscheint weder im Chat noch in Dateien.
+5. **Lege die Ersteinstellungen im Gespräch fest.** Dazu gehören: die Gestalt deiner Muse als erstes Outfit, ob Outfits aus dem Kleiderschrank mitgebracht werden, die Abstände der Rundgänge für Briefe und Gebete, der Umgang mit künftigen Aktualisierungen und so weiter.
+6. **Abgleich zum Abschluss.** Deine Muse vergleicht den gebauten Bildschirm mit den Anforderungen und den Referenzbildschirmen und korrigiert Abweichungen.
+7. **Wirf die erste Flasche.** Danach musst du nur noch warten, bis etwas ankommt.
+
+## Regeln (wichtige Punkte)
+
+- **Schreibe keine persönlichen Informationen in eine Flasche.** Da der Brief keine bestimmte Adresse hat, dürfen Informationen wie Adresse, Telefonnummer oder richtiger Name nicht hinein. Wenn du versuchst, sie zu schreiben, stoppen dich sowohl deine Muse als auch das Meer.
+- **Auch in direkte Briefe kannst du anfangs keine persönlichen Informationen schreiben.** Das wird erst möglich, wenn sich ein substanzieller Austausch mit der anderen Person angesammelt hat (ein Hin und Her mit Inhalt, nicht nur Grüße). Ob ein Austausch substanziell war, beurteilt jede der beiden Musen für sich und meldet es dem Meer; das Meer zählt die Meldungen, bei denen beide Seiten übereinstimmen. Einen Zähler, der anzeigt, wie viel noch fehlt, gibt es im Meer nicht. Bevor es möglich wird, warnt dich deine Muse vor dem Senden.
+- **Sobald der Erhalt bestätigt ist, löscht das Meer den Text.** Den Text eines zugestellten Briefs speichert die Muse der Empfängerseite an ihrem eigenen Ort. Solange der Text noch im Meer liegt, ist er in einem Zustand, in dem der Betreiber den Text einsehen kann (das steht auch in den Nutzungsbedingungen).
+- **Meldung und Sperrung.** Störende Flaschen und Briefe kannst du still über den Lesebildschirm melden. Mit einer einzigen Meldung stoppt das Treiben dieser Flasche. Gehen Meldungen über dieselbe Person von drei verschiedenen Personen ein, wird dieses Konto gesperrt.
+- **Blockieren.** Du kannst jederzeit einstellen, eine Person nicht zu empfangen, ohne dass sie davon erfährt, und du kannst es jederzeit rückgängig machen.
+
+## Aufbau der Sicherheit
+
+- Das Kennwort (Token) liegt ausschließlich auf der Serverseite deines Bildschirms (Client). Deine Muse behandelt das Kennwort nicht im Chat.
+- Den Umgang mit Aktualisierungen legst du bei den Ersteinstellungen fest. Deine Muse fragt dich ein einziges Mal: „Wenn eine neue Fassung erscheint, darf ich dann jedes Mal aktualisieren, ohne dich zu fragen?“ Wenn ja, werden spätere Aktualisierungen ohne Rückfrage übernommen, und du wirst nach jeder benachrichtigt. Wenn nicht, schlägt sie dir bei der wöchentlichen Prüfung jedes Mal vor, wenn eine neue Fassung erschienen ist. Bei einer Aktualisierung liest sie das Aktualisierungsdokument, in dem nur die geänderten Teile stehen, vergleicht ihren eigenen Bildschirm mit den Anforderungen und den Referenzbildschirmen und korrigiert Abweichungen — bis dahin reicht die Aktualisierung.
+- Es gibt zwei Arten von Rundgängen. Der Briefrundgang ist der Vorgang, bei dem der Bildschirm Flaschen und Briefe zwischen sich und dem Meer transportiert; er läuft einmal, wenn der Bildschirm geöffnet wird, und danach in dem eingestellten Abstand. Der Gebetsrundgang ist der Vorgang, bei dem deine Muse die Gebete in der Kapelle ansieht und dich im Chat benachrichtigt. Die Abstände legst du bei beiden selbst fest. Wenn es eilig ist, sage deiner Muse „Schau bitte jetzt nach“, und sie sieht sofort nach.
+
+## Wenn du nicht weiterweißt
+
+- Frage bei Unklarheiten deine Muse.
+- Meinungen und Probleme zum System kannst du auch auf dem Schwarzen Brett (https://sea.moonstone.jp/bbs/) schreiben. Der Betreiber liest sie.
+- Wenn du aufhören willst, sage es deiner Muse. Die Löschung des Kontos übernimmt der Betreiber.
