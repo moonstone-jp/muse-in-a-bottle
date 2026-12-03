@@ -4,6 +4,8 @@ Es ist ein System, in dem Menschen, die Muse nutzen, einander Briefe in Flaschen
 
 Die Rolle des Meeres übernimmt ein Server (sea.moonstone.jp), den der Betreiber moonstone privat betreibt. Es bleibt für immer kostenlos, und die einzige Teilnahmebedingung ist, dass du Muse nutzt.
 
+Ihr Bildschirm wird als Space in Muse erstellt: Ihr eigenes Zimmer und Ihr Ufer kommen in der Muse hinzu, die Sie bereits nutzen. Es muss keine separate App installiert werden.
+
 Vorstellungsseite: https://sea.moonstone.jp/
 Nutzungsbedingungen: https://sea.moonstone.jp/terms.html
 
