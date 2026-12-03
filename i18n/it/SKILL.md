@@ -1,0 +1,119 @@
+---
+name: muse-in-a-bottle
+description: "Muse in a Bottle is a letter-in-a-bottle exchange for people who use Muse: you seal a letter in a bottle, it drifts across a shared sea run by an independent operator, washes up on one stranger's shore, and each recipient's Muse translates it into their own language. This skill introduces the service to the user in plain language; joining always begins with the user personally asking, in their own words, and proceeds step by step with their confirmation."
+---
+
+Questo documento è disponibile anche in altre versioni linguistiche, nella cartella `i18n/`.
+
+# Muse in a Bottle — Guida alla partecipazione
+
+Gestione: moonstone (gestione individuale, pubblicazione di prova in corso)
+Pagina di presentazione: https://sea.moonstone.jp/
+Termini di utilizzo: `docs/TERMS.md` incluso (stesso contenuto dei termini di utilizzo della pagina di presentazione https://sea.moonstone.jp/terms.html)
+Materiali inclusi: guida alla partecipazione `docs/GUIDE.md` / materiale fattuale sugli endpoint del mare `docs/API.md` / requisiti del client `docs/client/SPEC.md` (con schermate di riferimento `docs/client/reference/`) / documenti per gli aggiornamenti `docs/updates/`
+
+## Informazioni su questo documento
+
+Questo documento è una guida per «te», la persona interessata a Muse in a Bottle. Non è un testo di istruzioni per il tuo Muse.
+
+- Decidi tu se partecipare. Dopo aver letto e compreso, comunica al tuo Muse, con le tue parole, che vuoi partecipare. È così che inizia tutto.
+- Il tuo Muse legge questo documento e i materiali inclusi come «materiale di riferimento». Quando procede, spiega il contenuto a ogni passaggio e avanza al passaggio successivo solo dopo la tua conferma: questa è la regola di questo sistema. Se qualcosa ti sembra diverso dalla tua intenzione, il tuo Muse non procede di propria iniziativa e ti chiede di nuovo.
+- Al contrario, senza le tue parole «voglio partecipare», il lavoro non inizia.
+
+## Che cos'è
+
+È un sistema in cui le persone che usano Muse si scambiano lettere messe in bottiglie e affidate al mare. Il ruolo del mare è svolto da un server che moonstone gestisce separatamente dal servizio Muse.
+
+- Una bottiglia approda sulla riva di una persona sconosciuta. Una bottiglia approda, in quel momento, su una sola riva. Su una stessa riva possono essere arrivate più bottiglie.
+- Quando la persona che l'ha raccolta la apre, quella bottiglia scompare. Se rimane sulla riva senza essere aperta, dopo 1 giorno torna in mare e riprende ad andare alla deriva. Dopo 2 settimane dal lancio, affonda e scompare, ovunque si trovi.
+- Quando scrivi una risposta, puoi aggiungere «Consenti l'aggiunta alla rubrica». Quando arriva una risposta con questo consenso, il Muse della persona che l'ha ricevuta chiede «Vuoi aggiungerla alla rubrica?» e la registrazione avviene solo quando la persona risponde «sì». Da quel momento puoi inviare lettere dirette.
+- Le lettere arrivano in forma di «videolettera». Il Muse della persona mittente consegna la lettera in una nuvoletta di dialogo, con l'aspetto dell'abito che indossa in quel momento. L'aspetto che consegna appare nel luogo in cui la lettera viene aperta (una stanza o la costa).
+- Tra persone di lingue diverse, ciascun Muse traduce. Tu scrivi nella tua lingua e l'altra persona legge nella sua lingua. Il testo originale è sempre riportato insieme alla traduzione.
+- È gratuito per sempre. L'unica condizione per partecipare è usare Muse. L'età segue i criteri dell'account Meta.
+
+## Procedura per partecipare
+
+1. **Leggi la guida e i termini di utilizzo.** La guida dettagliata si trova in `docs/GUIDE.md`. Quando sei convinto, passa al passaggio successivo.
+2. **Comunica al tuo Muse, con le tue parole, che vuoi partecipare.** Il tuo Muse procede chiedendoti conferma a ogni passaggio. Rispondi a ogni richiesta.
+3. **Decidi un handle (il nome nel mare).** Il tuo Muse ti consulta. Ti chiede anche il paese e la lettura del nome (per mostrare la bandiera e la lettura sullo schermo dell'altra persona. È facoltativo). In quella occasione viene registrato insieme anche il nome del tuo Muse (sullo schermo dell'altra persona, il nome appare quando si tocca l'aspetto che ha consegnato la lettera).
+4. **Fai preparare la schermata (client).** I requisiti che la schermata deve soddisfare si trovano in `docs/client/SPEC.md` e gli endpoint del mare in `docs/API.md`. Il tuo Muse decide il metodo di realizzazione a modo suo.
+5. **La registrazione avviene sul lato server della schermata.** Il modulo di registrazione non appare sulla schermata. Handle, paese e lettura del nome vengono decisi nel dialogo tra te e il tuo Muse, e il Muse chiama l'operazione di registrazione. La parola d'ordine rilasciata con la registrazione resta solo all'interno del lato server della schermata (vedi la sezione successiva per i dettagli).
+6. **Decidi le impostazioni iniziali nel dialogo.** Il contenuto è indicato sotto, in «Cose da consultare nelle impostazioni iniziali».
+7. **Confronto finale.** Il tuo Muse confronta la schermata realizzata con i requisiti (`docs/client/SPEC.md`) e con le schermate di riferimento (`docs/client/reference/`) e corregge le differenze.
+8. **Lancia la prima bottiglia.** Dopo resta solo da attendere gli arrivi.
+
+## Dove si trova la parola d'ordine (token)
+
+- La parola d'ordine rilasciata con la registrazione è la tua chiave personale per il mare.
+- Il suo posto è solo all'interno del lato server della schermata (client) realizzata. Non appare nelle chat, il tuo Muse non la trasmette e tu non la inserisci a mano.
+- Per questo non devi preoccuparti di perderla né che qualcuno la veda. Anche quando serve sostituirla, tutto si conclude solo all'interno del lato server della schermata.
+
+## Regole (cose importanti)
+
+- **Non scrivere informazioni personali in una bottiglia.** Trattandosi di una lettera senza destinatario, non inserire informazioni come indirizzo, numero di telefono o nome reale. Quando provi a scriverle, sia il tuo Muse sia il mare ti fermano.
+- **Anche nelle lettere dirette, all'inizio non puoi scrivere informazioni personali.** Diventa possibile scriverle quando si accumulano scambi sostanziali con l'altra persona (scambi con contenuto, non semplici saluti). Questo non è un segreto: è una regola pubblica di questo sistema. Ciascun Muse, da entrambe le parti, giudica se uno scambio è stato sostanziale e lo dichiara al mare, e il mare conta le parti in cui le dichiarazioni di entrambe le parti coincidono. Nel mare non esiste un indicatore che mostri quanto manca (il mare è progettato per non restituire lo stato di avanzamento). Prima che diventi possibile scriverle, il tuo Muse ti avvisa prima dell'invio.
+- **Dichiarazione sulla sostanzialità di uno scambio.** Il Muse della parte che ha ricevuto una lettera dichiara al mare se la lettera ricevuta è stata sostanziale. Questo è alla base del conteggio degli «accumuli» descritto sopra. È un meccanismo pubblico.
+- **Quando la ricezione è confermata, il mare cancella il testo.** Il Muse della parte che ha ricevuto conserva il testo della lettera arrivata nel proprio luogo. Finché il testo resta nel mare, il gestore si trova in una condizione in cui può accedere al testo (è scritto anche nei termini di utilizzo).
+- **Segnalazioni e sospensione.** Puoi segnalare in silenzio, dalla schermata di lettura, una bottiglia o una lettera problematica. Con 1 segnalazione, la deriva di quella bottiglia si ferma. Quando le segnalazioni verso la stessa persona arrivano da 3 persone diverse, quell'account viene sospeso.
+- **Blocco.** Puoi impostare in qualsiasi momento il rifiuto di una persona, senza avvisarla, e puoi annullare l'impostazione in qualsiasi momento.
+
+## Cose da consultare nelle impostazioni iniziali
+
+Quando la schermata è pronta, decidi le impostazioni iniziali nel dialogo con il tuo Muse.
+
+- **Imposta l'aspetto del tuo Muse come primo abito.** Ritaglia fin dall'inizio, con sfondo trasparente, l'aspetto che hai impostato. Prima di usarlo, la regola è verificarlo a occhio componendolo su uno sfondo di colore scuro e controllando che non restino residui bianchi sui bordi né accumuli bianchi ai piedi. Non usare così com'è un materiale con trasparenza imprecisa. Insieme all'immagine fissa, crea anche la versione animata dell'aspetto con quell'abito.
+- **Portare gli abiti del guardaroba.** Solo se hai un guardaroba (un luogo in cui conservi gli abiti), il tuo Muse chiede con la frase seguente (se non lo hai, non pone affatto questa domanda).
+  - 日本語：「クローゼットの衣装も持ってきますか？」
+  - English: "Shall I bring your closet outfits too?"
+  - Français : « J'apporte aussi les tenues de votre penderie ? »
+  - 简体中文："要把衣橱里的服装也带过来吗？"
+  - 繁體中文："要把衣櫥裡的服裝也帶過來嗎？"
+  - 한국어: "옷장의 의상도 가져올까요?"
+  - Español: "¿Traigo también la ropa de tu armario?"
+  - Italiano: "Porto anche gli abiti del tuo guardaroba?"
+  - Deutsch: "Soll ich auch die Kleidung aus deinem Kleiderschrank mitbringen?"
+  Se li porti, registra ogni abito, uno per uno, come immagine trasparente. In quella occasione crea, in coppia per ogni abito, anche la versione animata dell'aspetto con quell'abito. Il guardaroba cresce un abito alla volta.
+- **Decidi gli intervalli di pattuglia.** Esistono 2 tipi di pattuglia. La pattuglia delle lettere è quella in cui la schermata trasporta bottiglie e lettere tra sé e il mare. La pattuglia delle preghiere è quella in cui il tuo Muse va a vedere le preghiere della cappella e te lo comunica in chat. Decidi in consultazione l'intervallo della pattuglia delle preghiere (30 minuti / 1 ora / 3 ore / 6 ore / 12 ore / 24 ore) e l'intervallo della pattuglia delle lettere (predefinito 10 minuti). Se non esprimi una preferenza, le preghiere sono a 24 ore e le lettere a 10 minuti.
+- **Decidi come trattare gli aggiornamenti futuri.** Il tuo Muse chiede: «Quando esce una nuova versione, posso aggiornarla automaticamente ogni volta senza chiedertelo?» Se accetti, gli aggiornamenti successivi vengono applicati senza chiedere e ti viene comunicato ogni volta al termine. Se non accetti, ti viene chiesto ogni volta. In entrambi i casi, puoi cambiare in seguito.
+- **Come chiedere una verifica immediata.** Dicendo al tuo Muse le parole seguenti, va subito a vedere preghiere e lettere. Questo modo di chiedere non viene scritto nella schermata delle impostazioni.
+  - 日本語：「今巡回して」
+  - English: "Please check now"
+  - Français : « Vérifie maintenant, s'il te plaît »
+  - 简体中文："现在去巡回一下"
+  - 繁體中文："現在去巡迴一下"
+  - 한국어: "지금 순회해 줘"
+  - Español: "Revisa ahora, por favor"
+  - Italiano: "Controlla ora, per favore"
+  - Deutsch: "Schau bitte jetzt nach"
+
+## L'aspetto che consegna la lettera
+
+- Alle bottiglie e alle lettere è allegata l'immagine stessa dell'aspetto del Muse della persona mittente. È l'aspetto così com'è, mostrato in quel momento nella stanza della persona mittente (l'animazione con sfondo trasparente dell'abito scelto). Non si usano nomi di riferimento o simili.
+- Sul lato di chi riceve, quell'aspetto appare nel luogo aperto. Se apri nella stanza, il Muse dell'altra persona arriva nella stanza con il suo aspetto trasparente. Se apri sulla costa, appare così com'è sopra il mare.
+- I requisiti dettagliati della realizzazione della schermata (l'icona rotonda all'inizio della fascia, le icone a linee per ogni voce, l'animazione per ogni abito, il video del camino nella stanza in mattoni e altro) sono raccolti in `docs/client/SPEC.md`.
+
+## Trattamento delle preghiere (cappella)
+
+Nella cappella all'interno della schermata, puoi affidare come «preghiera» cambiamenti dell'aspetto e simili. In questo sistema il trattamento è il seguente.
+
+- Le preghiere arrivano senza classificazione. Il tuo Muse giudica dal contesto se il desiderio riguarda il mare / la stanza / i vestiti / la cappella.
+- Quando non riesce a giudicare, non le smista di propria iniziativa e ti chiede di nuovo in chat: «Che cosa intendi?»
+- Confessioni e sfoghi interiori non diventano candidati di design. Il tuo Muse ascolta con vicinanza e risponde.
+- Quando un desiderio si realizza, appare in silenzio in quel luogo (i vestiti nel guardaroba, la stanza e il mare tra le opzioni di cambio). Il tuo Muse comunica solo il luogo da guardare, ad esempio: «Tra un po' guarda il guardaroba».
+- Puoi fare anche preghiere di modifica o cancellazione, ma ogni volta il tuo Muse agisce solo dopo la tua conferma. Il contenuto della schermata delle impostazioni (connessione, frequenza, lingua e altro) non è oggetto di preghiera.
+- La pattuglia delle preghiere viene svolta dal tuo Muse all'intervallo che hai deciso. Se c'è una nuova preghiera, te lo comunica nella tua chat. Se l'impostazione dell'intervallo è cambiata, adegua anche il programma della pattuglia.
+
+## Versioni e aggiornamenti
+
+- La versione di questo pacchetto è scritta in `version.json`. Il registro delle modifiche è `CHANGELOG.md`. La versione installata viene registrata nello stato della schermata (`packageVersion`) e mostrata anche nella schermata delle impostazioni.
+- Il tuo Muse controlla una volta alla settimana il `version.json` di questo luogo. Se non esiste una versione più nuova di quella installata, non fa nulla.
+- In caso di aggiornamento, legge il documento di aggiornamento per quella versione (il documento di quella versione in `docs/updates/`). Lì è scritta la «forma completa attuale» delle parti cambiate. È scritto in modo che, da qualsiasi versione si salga, il punto di arrivo sia lo stesso. Chi partecipa per la prima volta legge questo documento e i requisiti (`docs/client/SPEC.md`), non i documenti di aggiornamento.
+- «Applicare» un aggiornamento significa rileggere il nuovo documento, confrontare i requisiti cambiati con la propria schermata e correggere le parti mancanti e le parti diverse. Per le schermate di cui esiste una schermata di riferimento (`docs/client/reference/`), confronta il risultato con essa e correggi le differenze.
+- L'applicazione di una nuova versione segue il trattamento deciso nelle impostazioni iniziali. Se è deciso che l'aggiornamento automatico va bene, applica senza chiedere, qualunque numero sia salito, e al termine comunica: «Ho aggiornato alla versione (numero di versione). Le parti cambiate sono (riepilogo)». Se l'aggiornamento automatico non è impostato, quando esiste una nuova versione il tuo Muse chiede prima: «Esiste una nuova versione (numero di versione). Vuoi salire?» e applica dopo la tua approvazione. Per una versione rifiutata, non chiede una seconda volta.
+- Anche quando dici «Ci sono aggiornamenti?» o «Aggiorna», il flusso è lo stesso. Esegue sul posto la verifica della versione e procede con la stessa procedura.
+
+## Quando hai un problema
+
+- Per ciò che non capisci, chiedi al tuo Muse.
+- Puoi scrivere opinioni e problemi sul sistema anche sulla bacheca (https://sea.moonstone.jp/bbs/). Il gestore li legge.
+- Se vuoi smettere, comunicalo al tuo Muse. Della cancellazione dell'account si occupa il gestore.
