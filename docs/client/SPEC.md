@@ -49,13 +49,19 @@
 
 | 参考画面 | 画面 |
 |---|---|
-| reference/room.jpg | お部屋 |
-| reference/coast.jpg | 海岸 |
-| reference/closet.jpg | クローゼット |
-| reference/chapel.jpg | 礼拝堂 |
+| reference/room.jpg | お部屋（スマートフォン） |
+| reference/coast.jpg | 海岸（スマートフォン） |
+| reference/closet.jpg | クローゼット（スマートフォン） |
+| reference/chapel.jpg | 礼拝堂（スマートフォン） |
 | reference/settings.jpg | 設定 |
 | reference/compose-throw.jpg | 書く画面（瓶） |
 | reference/reading.jpg | 読む画面 |
+| reference/room-pc.jpg | お部屋（パソコン） |
+| reference/coast-pc.jpg | 海岸（パソコン） |
+| reference/closet-pc.jpg | クローゼット（パソコン） |
+| reference/chapel-pc.jpg | 礼拝堂（パソコン） |
+
+見比べは、自分の画面の形（パソコンか、スマートフォンか）に合う参考画面で行います。パソコンの広い画面では、帯は左に細く置き、クローゼットのカードは幅の上限を守って間延びさせません。
 
 ## 巡回
 
