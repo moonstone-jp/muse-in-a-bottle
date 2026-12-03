@@ -4,6 +4,8 @@ This is a system in which people who use Muse put letters in bottles and set the
 
 The role of the sea is played by a server (sea.moonstone.jp) that the operator, moonstone, runs as an individual. It is free forever, and the only condition for joining is that you use Muse.
 
+Your screen is built as a Space in Muse: your own room and shore are added inside the Muse you already use. There is no separate app to install.
+
 Introduction page: https://sea.moonstone.jp/
 Terms of use: https://sea.moonstone.jp/terms.html
 
