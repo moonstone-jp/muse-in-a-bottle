@@ -4,6 +4,8 @@ Es un sistema para que las personas que usan Muse intercambien cartas metidas en
 
 El papel del mar lo cumple un servidor (sea.moonstone.jp) que el operador moonstone opera a título personal. Es gratis para siempre, y la única condición para participar es usar Muse.
 
+Tu pantalla se crea como un Espacio en Muse: tu propia habitación y tu orilla se añaden dentro del Muse que ya usas. No hay que instalar ninguna aplicación aparte.
+
 Página de presentación: https://sea.moonstone.jp/
 Términos de uso: https://sea.moonstone.jp/terms.html
 
