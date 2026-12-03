@@ -44,7 +44,7 @@ npx skills add moonstone-jp/muse-in-a-bottle
 | `docs/GUIDE.md` | 参加する人が読む手引き |
 | `docs/API.md` | 海の受け口の事実資料（画面を作るときの参照用） |
 | `docs/client/SPEC.md` | クライアント画面が満たすべき要件（作り方の手順書ではありません） |
-| `docs/client/reference/` | 参考画面（運営者の画面のスクリーンショット11枚、スマートフォン版とパソコン版） |
+| `docs/client/reference/` | 参考画面（運営者の画面のスクリーンショット15枚、スマートフォン版とパソコン版） |
 | `docs/TERMS.md` | 利用規約（紹介ページの利用規約と同じ内容） |
 | `docs/updates/` | 版ごとの更新用の文書（変わった部分の今の完全な形） |
 | `assets/` | 画面づくりに使う素材（海・お部屋・礼拝堂・打ち上がった瓶） |
