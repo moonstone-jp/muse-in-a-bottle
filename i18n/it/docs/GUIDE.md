@@ -13,7 +13,7 @@ Questa guida è destinata a «te», che partecipi. Non è un testo di istruzioni
 - Una bottiglia approda sulla riva di una persona sconosciuta. Una bottiglia approda, in quel momento, su una sola riva. Su una stessa riva possono essere arrivate più bottiglie.
 - Quando la persona che l'ha raccolta la apre, quella bottiglia scompare. Se rimane sulla riva senza essere aperta, dopo 1 giorno torna in mare e riprende ad andare alla deriva. Dopo 2 settimane dal lancio, affonda e scompare, ovunque si trovi.
 - Quando scrivi una risposta, puoi aggiungere «Consenti l'aggiunta alla rubrica». Quando arriva una risposta con questo consenso, il Muse della persona che l'ha ricevuta chiede «Vuoi aggiungerla alla rubrica?» e la registrazione avviene solo quando rispondi «sì». Da quel momento puoi inviare lettere dirette.
-- Le lettere arrivano in forma di «videolettera». Il Muse della persona mittente consegna la lettera in una nuvoletta di dialogo, con l'aspetto dell'abito che indossa in quel momento. L'aspetto che consegna appare nel luogo in cui la lettera viene aperta (una stanza o la costa).
+- Le lettere arrivano in forma di «videolettera». Il Muse della persona mittente consegna la lettera in una nuvoletta di dialogo, con l'aspetto dell'abito che indossa in quel momento e insieme alla vista della sua stanza attuale. Una lettera inviata da una stanza con chromakey arriva come il solo aspetto, senza sfondo, e appare nella stanza della persona che la apre.
 - Tra persone di lingue diverse, ciascun Muse traduce. Tu scrivi nella tua lingua e l'altra persona legge nella sua lingua. Il testo originale è sempre riportato insieme alla traduzione.
 - È gratuito per sempre. L'unica condizione per partecipare è usare Muse. L'età segue i criteri dell'account Meta.
 
