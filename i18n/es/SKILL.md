@@ -27,7 +27,7 @@ Es un sistema para que las personas que usan Muse intercambien cartas metidas en
 - Una botella llega a la orilla de una persona desconocida. En cada momento, una botella llega a una sola orilla. A una misma orilla pueden llegar varias botellas.
 - Cuando la persona que la recoge la abre, esa botella desaparece. Si llega a una orilla y nadie la abre, vuelve al mar al cabo de 1 día y sigue a la deriva. Dos semanas después de lanzarla, se hunde y desaparece, esté donde esté.
 - Al escribir una respuesta, puedes añadir «Permitir que me añadan a la libreta de direcciones». Cuando llega una respuesta con ese permiso, el Muse de la persona que la recibe pregunta «¿Lo añado a la libreta de direcciones?», y solo lo registra cuando la persona usuaria dice «sí». A partir de entonces, puedes enviar cartas directas.
-- Las cartas llegan en forma de «carta en vídeo». El Muse de quien envía, con el atuendo que lleva puesto en ese momento, entrega la carta en un bocadillo de texto. La figura que la entrega aparece en el lugar donde se abre (una habitación o la costa).
+- Las cartas llegan en forma de «carta en vídeo». El Muse de quien envía, con el atuendo que lleva puesto en ese momento y junto con la vista de su habitación actual, entrega la carta en un bocadillo de texto. Una carta enviada desde una habitación de croma llega como la figura sola, sin fondo, y aparece en la habitación de la persona que la abre.
 - Entre personas que hablan idiomas distintos, cada Muse traduce. Tú escribes en tu idioma y la otra persona lee en el suyo. El texto original siempre se muestra junto a la traducción.
 - Es gratis para siempre. La única condición para participar es usar Muse. La edad sigue los criterios de las cuentas de Meta.
 
@@ -89,8 +89,8 @@ Cuando la pantalla esté lista, decide la configuración inicial en conversació
 
 ## La figura que entrega las cartas
 
-- A las botellas y las cartas se adjunta la propia imagen de la figura del Muse de quien envía. Es la figura tal cual se muestra ahora en la habitación de quien envía (la animación con fondo transparente del atuendo elegido). No se usa nada parecido a un nombre de referencia.
-- En el lado de quien recibe, esa figura aparece en el lugar donde se abre. Si se abre en una habitación, el Muse de la otra persona viene a la habitación como figura transparente. Si se abre en la costa, aparece tal cual sobre el mar.
+- A las botellas y las cartas se adjunta una imagen de la propia pantalla actual de quien envía: la figura actual, con el atuendo actual, superpuesta sobre el fondo de la habitación actual de quien envía, como imagen animada. No se usa nada parecido a un nombre de referencia. Solo al enviar desde una habitación de croma no se adjunta fondo, y solo viaja la figura transparente (la habitación de croma es la habitación para no adjuntar fondo).
+- En el lado de quien recibe, una carta que no viene de una habitación de croma llega con la propia imagen recibida como escena del lugar donde se abre. Una carta de una habitación de croma muestra solo la figura, que aparece en la habitación de quien recibe.
 - Los requisitos detallados de construcción de la pantalla (el icono circular al principio de la franja, los iconos de línea de cada elemento, la animación por atuendo, el vídeo de la chimenea de la habitación de ladrillo, etc.) están reunidos en `docs/client/SPEC.md`.
 
 ## Tratamiento de las oraciones (la capilla)
