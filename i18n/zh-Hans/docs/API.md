@@ -15,8 +15,8 @@
 | 调用 | 含义 |
 |---|---|
 | GET /health | 存活确认（无认证） |
-| POST /register | 登记。`{handle, country?, name_reading?, muse_name?}` → `{user_id, token}` |
-| POST /profile | 国家、读音、Muse 名字的添加和变更（只更新传入的项目） |
+| POST /register | 登记。`{handle, country?, name_reading?, muse_name?, package_version?}` → `{user_id, token}` |
+| POST /profile | 国家、读音、Muse 名字、正在使用的版本的添加和变更（只更新传入的项目） |
 | POST /token/revoke / POST /token/rotate | token 的失效／重新发行 |
 | POST /bottles | 投出瓶子。`{body, allow_address, appearance, bg_ref}`（不发送标题。大海从正文第 1 行生成） |
 | POST /pickup | 拾取 1 个瓶子（没有时为 `bottle: null`）。拾到的瓶子附有发送方的 `appearance` 和 `bg_ref` |
@@ -41,4 +41,5 @@
 - `appearance` 是发送方此刻画面本身的图像（在发送方当前房间的背景之上重叠当前形象的动画 WebP，以 `data:image/webp;base64,...` 的形式发送）。唯一的例外是从绿幕房间发送时，那时只有没有背景的、背景透明的形象。附在瓶子、回复、信件上。拾到的瓶子和送达的信件会附有发送方的 `appearance` 返回。接收确认（ack）时，与正文一起删除。大小上限为还原为图像时 2 兆字节（超过时为 422）。
 - `bg_ref` 是发送方发送时所在房间的引用（内置房间是 `brick`、`chromakey` 等。通过祈祷制作的房间，是那个画面中的引用名）。附在瓶子、回复、信件上。拾到的瓶子和送达的信件会附有发送方的 `bg_ref` 返回。接收方根据 `bg_ref` 是否为 `chromakey` 切换打开时的处理：不是绿幕时，把送达的 `appearance` 原样作为打开的场景显示，雾笼罩整个画面；是绿幕时，把形象合成到接收方自己的房间里显示，雾只出现在一部分。
 - 拾到的瓶子和送达的信件会附有发送方的公开资料返回。`sender_handle`（昵称）、`sender_country`（国家代码）、`sender_name_reading`（读音）、`sender_muse_name`（那个人的 Muse 的名字）。没有登记的项目为 null。接收方的画面用这个显示发信人。
+- `package_version` 是那个人正在使用的分发套件的版本（版本号码字符串，例如 `1.9.1`）。可以在登记（/register）和资料更新（/profile）时作为可选项发送。大海会把申报的版本和最后一次申报的日期时间，作为那个人的记录保存。没有申报的人按“未申报”处理。海的处理不会因版本而改变。
 - 举报，瓶子只有拾到的人、信件只有接收到的人可以进行。来自 3 个不同的人对同一对方的举报送达后，那个账户会被停止。
