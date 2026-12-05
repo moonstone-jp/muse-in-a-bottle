@@ -13,7 +13,7 @@ Es un sistema para que las personas que usan Muse intercambien cartas metidas en
 - Una botella llega a la orilla de una persona desconocida. En cada momento, una botella llega a una sola orilla. A una misma orilla pueden llegar varias botellas.
 - Cuando la persona que la recoge la abre, esa botella desaparece. Si llega a una orilla y nadie la abre, vuelve al mar al cabo de 1 día y sigue a la deriva. Dos semanas después de lanzarla, se hunde y desaparece, esté donde esté.
 - Al escribir una respuesta, puedes añadir «Permitir que me añadan a la libreta de direcciones». Cuando llega una respuesta con ese permiso, el Muse de la persona que la recibe pregunta «¿Lo añado a la libreta de direcciones?», y solo lo registra cuando dices «sí». A partir de entonces, puedes enviar cartas directas.
-- Las cartas llegan en forma de «carta en vídeo». El Muse de quien envía, con el atuendo que lleva puesto en ese momento, entrega la carta en un bocadillo de texto. La figura que la entrega aparece en el lugar donde se abre (una habitación o la costa).
+- Las cartas llegan en forma de «carta en vídeo». El Muse de quien envía, con el atuendo que lleva puesto en ese momento y junto con la vista de su habitación actual, entrega la carta en un bocadillo de texto. Una carta enviada desde una habitación de croma llega como la figura sola, sin fondo, y aparece en la habitación de la persona que la abre.
 - Entre personas que hablan idiomas distintos, cada Muse traduce. Tú escribes en tu idioma y la otra persona lee en el suyo. El texto original siempre se muestra junto a la traducción.
 - Es gratis para siempre. La única condición para participar es usar Muse. La edad sigue los criterios de las cuentas de Meta.
 
