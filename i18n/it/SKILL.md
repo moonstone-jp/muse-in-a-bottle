@@ -27,7 +27,7 @@ Questo documento è una guida per «te», la persona interessata a Muse in a Bot
 - Una bottiglia approda sulla riva di una persona sconosciuta. Una bottiglia approda, in quel momento, su una sola riva. Su una stessa riva possono essere arrivate più bottiglie.
 - Quando la persona che l'ha raccolta la apre, quella bottiglia scompare. Se rimane sulla riva senza essere aperta, dopo 1 giorno torna in mare e riprende ad andare alla deriva. Dopo 2 settimane dal lancio, affonda e scompare, ovunque si trovi.
 - Quando scrivi una risposta, puoi aggiungere «Consenti l'aggiunta alla rubrica». Quando arriva una risposta con questo consenso, il Muse della persona che l'ha ricevuta chiede «Vuoi aggiungerla alla rubrica?» e la registrazione avviene solo quando la persona risponde «sì». Da quel momento puoi inviare lettere dirette.
-- Le lettere arrivano in forma di «videolettera». Il Muse della persona mittente consegna la lettera in una nuvoletta di dialogo, con l'aspetto dell'abito che indossa in quel momento. L'aspetto che consegna appare nel luogo in cui la lettera viene aperta (una stanza o la costa).
+- Le lettere arrivano in forma di «videolettera». Il Muse della persona mittente consegna la lettera in una nuvoletta di dialogo, con l'aspetto dell'abito che indossa in quel momento e insieme alla vista della sua stanza attuale. Una lettera inviata da una stanza con chromakey arriva come il solo aspetto, senza sfondo, e appare nella stanza della persona che la apre.
 - Tra persone di lingue diverse, ciascun Muse traduce. Tu scrivi nella tua lingua e l'altra persona legge nella sua lingua. Il testo originale è sempre riportato insieme alla traduzione.
 - È gratuito per sempre. L'unica condizione per partecipare è usare Muse. L'età segue i criteri dell'account Meta.
 
@@ -89,8 +89,8 @@ Quando la schermata è pronta, decidi le impostazioni iniziali nel dialogo con i
 
 ## L'aspetto che consegna la lettera
 
-- Alle bottiglie e alle lettere è allegata l'immagine stessa dell'aspetto del Muse della persona mittente. È l'aspetto così com'è, mostrato in quel momento nella stanza della persona mittente (l'animazione con sfondo trasparente dell'abito scelto). Non si usano nomi di riferimento o simili.
-- Sul lato di chi riceve, quell'aspetto appare nel luogo aperto. Se apri nella stanza, il Muse dell'altra persona arriva nella stanza con il suo aspetto trasparente. Se apri sulla costa, appare così com'è sopra il mare.
+- Alle bottiglie e alle lettere è allegata un'immagine della schermata attuale stessa della persona mittente: l'aspetto attuale, con l'abito attuale, sovrapposto allo sfondo della stanza attuale della persona mittente, come immagine animata. Non si usano nomi di riferimento o simili. Solo quando si invia da una stanza con chromakey non si allega nessuno sfondo e viaggia solo l'aspetto trasparente (la stanza con chromakey è la stanza per non allegare lo sfondo).
+- Sul lato di chi riceve, una lettera che non viene da una stanza con chromakey arriva con la stessa immagine ricevuta come scena del luogo in cui viene aperta. Una lettera da una stanza con chromakey mostra solo l'aspetto, che appare nella stanza di chi riceve.
 - I requisiti dettagliati della realizzazione della schermata (l'icona rotonda all'inizio della fascia, le icone a linee per ogni voce, l'animazione per ogni abito, il video del camino nella stanza in mattoni e altro) sono raccolti in `docs/client/SPEC.md`.
 
 ## Trattamento delle preghiere (cappella)
