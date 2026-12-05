@@ -27,7 +27,7 @@ C'est un système où les personnes qui utilisent Muse s'échangent des lettres 
 - Une bouteille s'échoue sur la rive d'une personne inconnue. Une bouteille ne s'échoue que sur une seule rive à la fois. Plusieurs bouteilles peuvent arriver sur une même rive.
 - Quand la personne qui l'a ramassée l'ouvre, la bouteille disparaît. Si elle reste sur la rive sans être ouverte, elle retourne à la mer au bout d'un jour et dérive à nouveau. Deux semaines après avoir été jetée, elle coule et disparaît, où qu'elle soit.
 - Quand vous écrivez une réponse, vous pouvez y joindre « Autoriser l'ajout au carnet d'adresses ». Quand une réponse portant cette autorisation arrive, le Muse du destinataire demande « Voulez-vous l'ajouter au carnet d'adresses ? », et l'enregistrement n'a lieu que si l'utilisateur répond « oui ». À partir de là, vous pouvez envoyer des lettres directes.
-- Les lettres arrivent sous la forme d'une « lettre vidéo ». Le Muse de l'expéditeur livre la lettre dans une bulle, sous son apparence dans la tenue qu'il porte à ce moment-là. Cette apparence livrée apparaît à l'endroit où la lettre est ouverte (votre pièce ou la côte).
+- Les lettres arrivent sous la forme d'une « lettre vidéo ». Le Muse de l'expéditeur livre la lettre dans une bulle, dans sa tenue du moment, avec la vue de sa pièce actuelle. Une lettre envoyée depuis une pièce à fond vert arrive sous la forme de l'apparence seule, sans fond, et apparaît dans la pièce de la personne qui l'ouvre.
 - Entre personnes de langues différentes, chaque Muse traduit. Vous écrivez dans votre langue, l'autre personne lit dans la sienne. Le texte original accompagne toujours la traduction.
 - C'est gratuit, pour toujours. La seule condition pour participer est d'utiliser Muse. L'âge suit les critères des comptes Meta.
 
@@ -89,8 +89,8 @@ Quand l'écran est prêt, décidez des réglages initiaux dans le dialogue avec 
 
 ## L'apparence qui livre les lettres
 
-- Aux bouteilles et aux lettres est jointe l'image elle-même de l'apparence du Muse de l'expéditeur : l'apparence exacte affichée à ce moment-là dans la pièce de l'expéditeur (l'animation à fond transparent de la tenue choisie). On n'utilise pas de nom de référence ou quoi que ce soit de ce genre.
-- Du côté du destinataire, cette apparence apparaît à l'endroit où la lettre est ouverte. Si vous l'ouvrez dans votre pièce, le Muse de l'autre personne vient dans votre pièce sous sa forme transparente. Si vous l'ouvrez sur la côte, il apparaît tel quel au-dessus de la mer.
+- Aux bouteilles et aux lettres est jointe une image de l'écran actuel de l'expéditeur lui-même : l'apparence actuelle, dans la tenue actuelle, superposée au fond de la pièce actuelle de l'expéditeur, sous forme d'image animée. On n'utilise pas de nom de référence ou quoi que ce soit de ce genre. Seulement lors d'un envoi depuis une pièce à fond vert, aucun fond n'est joint et seule l'apparence transparente voyage (la pièce à fond vert est la pièce faite pour ne pas joindre de fond).
+- Du côté du destinataire, une lettre qui ne vient pas d'une pièce à fond vert arrive avec l'image livrée elle-même comme scène de l'endroit où elle est ouverte. Une lettre venue d'une pièce à fond vert ne montre que l'apparence, qui apparaît dans la pièce du destinataire.
 - Les exigences détaillées de construction de l'écran (l'icône ronde en tête de la bande, les icônes en lignes de chaque rubrique, l'animation par tenue, la vidéo de la cheminée de la pièce en briques, etc.) sont réunies dans `docs/client/SPEC.md`.
 
 ## Le traitement des prières (la chapelle)
