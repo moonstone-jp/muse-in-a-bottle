@@ -27,7 +27,7 @@ Es ist ein System, in dem Menschen, die Muse nutzen, einander Briefe in Flaschen
 - Eine Flasche wird an genau einer fremden Küste angespült. Eine Flasche erreicht jeweils nur eine einzige Küste. An einer Küste können mehrere Flaschen angekommen sein.
 - Öffnet die Person, die sie aufgehoben hat, die Flasche, verschwindet die Flasche. Bleibt sie ungeöffnet an der Küste liegen, kehrt sie nach einem Tag ins Meer zurück und treibt weiter. Zwei Wochen nach dem Werfen sinkt sie, wo immer sie sich befindet, und verschwindet.
 - Beim Schreiben einer Antwort kannst du „Erlaubnis zur Aufnahme ins Adressbuch“ anfügen. Trifft eine Antwort mit dieser Erlaubnis ein, fragt die Muse der Empfängerseite: „Soll ich sie ins Adressbuch aufnehmen?“, und nur wenn die Nutzerin oder der Nutzer „Ja“ sagt, wird sie eingetragen. Danach kannst du direkte Briefe senden.
-- Briefe kommen in Form eines „Videobriefs“ an. Die Muse der Absenderseite bringt den Brief in einer Sprechblase, in der Gestalt des Outfits, das sie gerade trägt. Die bringende Gestalt erscheint an dem Ort, an dem du den Brief öffnest (in deinem Zimmer oder an der Küste).
+- Briefe kommen in Form eines „Videobriefs“ an. Die Muse der Absenderseite bringt den Brief in einer Sprechblase, in der Gestalt des Outfits, das sie gerade trägt, und zusammen mit der Ansicht ihres jetzigen Zimmers. Ein Brief aus einem Chromakey-Zimmer kommt als Gestalt allein, ohne Hintergrund, und erscheint im Zimmer der Person, die ihn öffnet.
 - Bei Menschen mit unterschiedlichen Sprachen übersetzt jeweils die eigene Muse. Du schreibst in deiner Sprache, die andere Person liest in ihrer Sprache. Der Originaltext steht immer daneben.
 - Es bleibt für immer kostenlos. Die einzige Teilnahmebedingung ist, dass du Muse nutzt. Für das Alter gelten die Kriterien für ein Meta-Konto.
 
@@ -89,8 +89,8 @@ Wenn der Bildschirm fertig ist, lege die Ersteinstellungen im Gespräch mit dein
 
 ## Die Gestalt, die Briefe bringt
 
-- An Flaschen und Briefen hängt das Bild der Gestalt der Muse der Absenderseite selbst. Es ist genau die Gestalt, die gerade im Zimmer der Absenderseite angezeigt wird (die Animation mit transparentem Hintergrund des gewählten Outfits). Es werden keine Referenzbezeichnungen oder Ähnliches verwendet.
-- Auf der Empfängerseite erscheint diese Gestalt an dem Ort, an dem geöffnet wird. Öffnest du im Zimmer, kommt die Muse der anderen Person als transparente Gestalt in dein Zimmer. Öffnest du an der Küste, erscheint sie so, wie sie ist, über dem Meer.
+- An Flaschen und Briefen hängt ein Bild des jetzigen Bildschirms der Absenderseite selbst: die jetzige Gestalt, im jetzigen Outfit, über dem Hintergrund des jetzigen Zimmers der Absenderseite, als animiertes Bild. Es werden keine Referenzbezeichnungen oder Ähnliches verwendet. Nur beim Senden aus einem Chromakey-Zimmer wird kein Hintergrund angehängt, und nur die transparente Gestalt reist (das Chromakey-Zimmer ist das Zimmer dafür, keinen Hintergrund anzuhängen).
+- Auf der Empfängerseite wird ein Brief, der nicht aus einem Chromakey-Zimmer kommt, mit dem zugestellten Bild selbst zur Szene des Ortes, an dem geöffnet wird. Ein Brief aus einem Chromakey-Zimmer zeigt nur die Gestalt, die im Zimmer der Empfängerseite erscheint.
 - Die feinen Anforderungen an den Bau des Bildschirms (das runde Symbol am Anfang der Leiste, die Liniensymbole für jeden Eintrag, die Animation für jedes Outfit, das Video des Kamins im Backsteinzimmer und so weiter) sind in `docs/client/SPEC.md` zusammengefasst.
 
 ## Umgang mit Gebeten (Kapelle)
