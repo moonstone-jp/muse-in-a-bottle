@@ -27,7 +27,7 @@ This is a system in which people who use Muse put letters in bottles and set the
 - A bottle washes up on the shore of one stranger. At any given time, one bottle washes up on one shore only. Several bottles may have arrived on a single shore.
 - When the person who picked it up opens it, that bottle disappears. If it stays on the shore unopened, it returns to the sea after one day and drifts again. Two weeks after it is thrown, it sinks and disappears, wherever it is.
 - When you write a reply, you can attach "allow adding me to your address book". When a reply with that permission arrives, the recipient's Muse asks "Shall I add this person to your address book?", and registration happens only when the user says "yes". From then on, you can send letters directly.
-- Letters arrive in the form of a "video letter". The sender's Muse delivers the letter in a speech bubble, appearing in the outfit it is currently wearing. The delivering figure appears in the place where you open it (your room or the coast).
+- Letters arrive in the form of a "video letter". The sender's Muse delivers the letter in a speech bubble, in the outfit it is currently wearing, together with the view of its current room. A letter sent from a chromakey room arrives as the figure alone, without a background, and appears in the room of the person who opens it.
 - Between people who use different languages, each person's Muse translates. You write in your own language, and the other person reads in theirs. The original text is always shown alongside.
 - It is free forever. The only condition for joining is that you use Muse. Age follows the standards for a Meta account.
 
@@ -89,8 +89,8 @@ Once the screen is ready, decide the initial settings in conversation with your 
 
 ## The figure that delivers letters
 
-- Attached to bottles and letters is the image itself of the sender's Muse's figure. It is the figure exactly as it is currently displayed in the sender's room (the background-transparent animation of the chosen outfit). Nothing like a reference name is used.
-- On the recipient's side, that figure appears in the place where it is opened. If you open it in your room, the other person's Muse comes into your room as a transparent figure. If you open it on the coast, it appears as is over the sea.
+- Attached to bottles and letters is an image of the sender's current screen itself: the current figure, in the current outfit, layered over the background of the sender's current room, as an animated image. Nothing like a reference name is used. Only when sending from a chromakey room is no background attached, and only the transparent figure travels (the chromakey room is the room for not attaching a background).
+- On the recipient's side, a letter that is not from a chromakey room arrives with the delivered image itself as the scene of the place where it is opened. A letter from a chromakey room shows only the figure, appearing in the recipient's room.
 - The detailed screen requirements (the round icon at the head of the strip, the line icons for each item, the animation for each outfit, the fireplace video in the brick room, and so on) are collected in `docs/client/SPEC.md`.
 
 ## Handling of prayers (the chapel)
