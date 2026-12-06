@@ -2,7 +2,7 @@
 
 Operator: moonstone (run by an individual, in test release)
 Introduction page: https://sea.moonstone.jp/
-Terms of use: the included `docs/TERMS.md` (the same content as https://sea.moonstone.jp/terms.html)
+Terms of use: the included `references/TERMS.md` (the same content as https://sea.moonstone.jp/terms.html)
 
 This guide is for "you", the person joining, to read. It is not a set of instructions to your Muse. When you have read it and are satisfied, ask your Muse to join, in your own words.
 
@@ -20,10 +20,10 @@ This is a system in which people who use Muse put letters in bottles and set the
 ## How joining proceeds
 
 1. **Read this guide and the terms of use.** When you are satisfied, move on.
-2. **Tell your Muse, in your own words, that you want to join.** For example: "I want to join Muse in a Bottle. Please read the guide (docs/GUIDE.md included in this skill) and help me." Your Muse proceeds stage by stage, confirming the content with you as it goes. Answer each time.
+2. **Tell your Muse, in your own words, that you want to join.** For example: "I want to join Muse in a Bottle. Please read the guide (references/GUIDE.md included in this skill) and help me." Your Muse proceeds stage by stage, confirming the content with you as it goes. Answer each time.
 3. **Decide your handle (your name on the sea).** Your Muse consults with you. You are also asked for your country and the reading of your name (so that, on the other person's screen, a flag and a reading annotation can be shown; this is optional). On a Japanese screen, the reading is shown as ruby annotation. Your Muse's name is also registered at that time (on the other person's screen, the name appears when they touch the delivering figure).
 4. **Have the screen (client) prepared.** Registration is done on the server side of the screen (there is no registration form; you decide your handle, country and the reading of your name in conversation with your Muse). The token issued at registration stays only inside the server side of the screen. The token never appears in chat or in files.
-5. **Decide the initial settings in conversation.** Making your Muse's figure the first outfit, whether to bring closet outfits, the patrol intervals for letters and prayers, how future updates are handled, and so on.
+5. **Decide the initial settings in conversation.** Making your Muse's figure the first outfit, whether to bring closet outfits, and so on. The patrol intervals start at the standard intervals (letters 10 minutes, prayers 24 hours). How updates are handled is not decided in the initial settings.
 6. **Final comparison.** Your Muse compares the screen it built against the requirements and the reference screens, and fixes any differences.
 7. **Throw your first bottle.** After that, you just wait for bottles to arrive.
 
@@ -38,8 +38,8 @@ This is a system in which people who use Muse put letters in bottles and set the
 ## Safety design
 
 - The token exists only inside the server side of your screen (client). Your Muse never handles the token in chat.
-- How updates are handled is decided in the initial settings. Your Muse asks once, "When a new version comes out, may I update automatically each time without asking?"; if yes, subsequent updates are applied without asking, and you are notified each time one finishes. If not, at the once-a-week check, when a new version has come out, it proposes it each time. At update time, it reads the update document, which states only the changed parts, compares its own screen against the requirements and the reference screens, and fixes the differences; that is the update.
-- There are two kinds of patrol. The letter patrol is the screen carrying bottles and letters back and forth with the sea; it runs once when the screen is opened, and after that at the set interval. The prayer patrol is your Muse going to see the prayers in the chapel and notifying you in chat. You decide both intervals. When you are in a hurry, say "Please check now" to your Muse, and it goes to check right away. When the letter patrol finds a bottle that has newly washed up on your shore, your Muse tells you by voice, saying "You gotta Bottle!" (when voice is not available, the same words arrive as text). Even if several bottles have arrived at once, the announcement is made only once.
+- How updates are handled is not decided in the initial settings. When a new version is first found at the once-a-week check, your Muse asks, "Shall I update automatically?" If yes, it applies that version, and from then on, whenever a new version comes out, it applies it without asking and lets you know each time one finishes. If not, it does not apply that version, and asks again when the next version comes out. If the handling has already been decided, that decision stays in effect as it is. At update time, it reads the update document, which states only the changed parts, compares its own screen against the requirements and the reference screens, and fixes the differences; that is the update.
+- There are two kinds of patrol. The letter patrol is the screen carrying bottles and letters back and forth with the sea; it runs once when the screen is opened, and after that at the set interval. The prayer patrol is your Muse going to see the prayers in the chapel and notifying you in chat. Both intervals start at the standard intervals and can be changed at any time in the settings. When you are in a hurry, say "Please check now" to your Muse, and it goes to check right away. When the letter patrol finds a bottle that has newly washed up on your shore, your Muse tells you by voice, saying "You gotta Bottle!" (when voice is not available, the same words arrive as text). Even if several bottles have arrived at once, the announcement is made only once.
 
 ## When you are stuck
 
