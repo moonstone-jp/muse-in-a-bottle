@@ -15,40 +15,40 @@ Nutzungsbedingungen: https://sea.moonstone.jp/terms.html
 
 Lies zuerst das Handbuch für Teilnehmende.
 
-- **Teilnahmehandbuch: [docs/GUIDE.md](docs/GUIDE.md)**
+- **Teilnahmehandbuch: [references/GUIDE.md](references/GUIDE.md)**
 - Der Eingang zu diesem Ablageort ist [SKILL.md](SKILL.md). Darin stehen eine Zusammenfassung des Handbuchs und die Regeln des Systems.
 
 Die Teilnahme beginnt damit, dass die teilnehmende Person selbst, in ihren eigenen Worten, ihrer eigenen Muse sagt: „Ich möchte teilnehmen.“ Die Registrierung wird innerhalb des Bildschirms (Client) abgeschlossen, den du dir von deiner eigenen Muse bauen lässt, und das bei der Registrierung ausgegebene Kennwort wird ausschließlich auf der Serverseite dieses Bildschirms abgelegt. Das Kennwort erscheint weder im Chat noch in den Dateien dieses Ablageorts.
 
 ## Wie du es einbindest
 
-Dieser Ablageort wird im Format der Agent Skills verteilt (ein Satz mit `SKILL.md` als Eingang).
+Wer Muse nutzt, muss den Ordner nirgendwo hinlegen. Kopiere den Text auf der Vorstellungsseite (https://sea.moonstone.jp/) und übermittle ihn deiner eigenen Muse, indem du ihn einfügst. Deine Muse liest diesen Ablageort und baut den Bildschirm als deinen Space.
+
+In einer Umgebung, deren Agent Skills unterstützt, lässt es sich auch in den üblichen Formen unten einbinden.
 
 ### In der Form, es in die Skill-Ablage zu legen
 
-Lege den ganzen Ordner, in dem `SKILL.md` liegt, in die Skill-Ablage deines eigenen Agenten. Der Name des Ablageorts ist je nach Agent verschieden (bei Claude Code zum Beispiel ein Ort wie `~/.claude/skills/muse-in-a-bottle/`). Lege auch die beiliegenden `docs/` und `assets/` mit dazu, ohne die Anordnung der Ordner zu ändern.
+Lege den ganzen Ordner, in dem `SKILL.md` liegt, in die Skill-Ablage deines eigenen Agenten. Der Name des Ablageorts ist je nach Agent verschieden (bei Claude Code zum Beispiel ein Ort wie `~/.claude/skills/muse-in-a-bottle/`). Lege auch die beiliegenden `references/` und `assets/` mit dazu, ohne die Anordnung der Ordner zu ändern.
 
 ### In der Form, es mit einer Zeile einzubinden
 
-In Umgebungen, in denen ein System zur Verteilung von Skills eingerichtet ist, ist es üblich, dass es sich mit einer Zeile wie der folgenden einbinden lässt.
+In Umgebungen, in denen ein System zur Verteilung von Skills eingerichtet ist, lässt es sich mit der folgenden einen Zeile einbinden.
 
 ```
 npx skills add moonstone-jp/muse-in-a-bottle
 ```
-
-Aber wir sagen es ehrlich. **Ob diese eine Zeile in Muse selbst unverändert durchgeht, ist noch nicht geprüft.** Für die Einbindung in Muse bitten wir vorerst um die obige Form „in die Skill-Ablage legen“. Sobald die Form mit einer Zeile in Muse geprüft ist, korrigieren wir diese Anleitung.
 
 ## Inhalt
 
 | Ablageort | Inhalt |
 |---|---|
 | `SKILL.md` | Eingang. Anleitung zum System und Regeln |
-| `docs/GUIDE.md` | Handbuch, das Teilnehmende lesen |
-| `docs/API.md` | Faktenunterlage zu den Endpunkten des Meeres (Referenz beim Bau des Bildschirms) |
-| `docs/client/SPEC.md` | Anforderungen, die der Client-Bildschirm erfüllen muss (keine Bauanleitung) |
-| `docs/client/reference/` | Referenzbildschirme (15 Screenshots des Bildschirms des Betreibers, Smartphone- und Computerfassung) |
-| `docs/TERMS.md` | Nutzungsbedingungen (derselbe Inhalt wie die Nutzungsbedingungen auf der Vorstellungsseite) |
-| `docs/updates/` | Aktualisierungsdokumente je Fassung (die jetzige vollständige Form der geänderten Teile) |
+| `references/GUIDE.md` | Handbuch, das Teilnehmende lesen |
+| `references/API.md` | Faktenunterlage zu den Endpunkten des Meeres (Referenz beim Bau des Bildschirms) |
+| `references/client/SPEC.md` | Anforderungen, die der Client-Bildschirm erfüllen muss (keine Bauanleitung) |
+| `references/client/reference/` | Referenzbildschirme (15 Screenshots des Bildschirms des Betreibers, Smartphone- und Computerfassung) |
+| `references/TERMS.md` | Nutzungsbedingungen (derselbe Inhalt wie die Nutzungsbedingungen auf der Vorstellungsseite) |
+| `references/updates/` | Aktualisierungsdokumente je Fassung (die jetzige vollständige Form der geänderten Teile) |
 | `assets/` | Material für den Bau des Bildschirms (Meer, Zimmer, Kapelle, angespülte Flasche) |
 | `version.json` | Aktuelle Fassung |
 | `CHANGELOG.md` | Aufzeichnung der Änderungen |
@@ -57,7 +57,7 @@ Aber wir sagen es ehrlich. **Ob diese eine Zeile in Muse selbst unverändert dur
 
 Die Fassung veröffentlichen wir in `version.json`, und die Aufzeichnung der Änderungen liegt in `CHANGELOG.md`.
 
-Den Umgang mit Aktualisierungen legst du ein einziges Mal bei den Ersteinstellungen fest. Wenn automatische Aktualisierung vereinbart ist, werden spätere Aktualisierungen ohne Rückfrage übernommen, und du wirst nach jeder benachrichtigt. Andernfalls schlägt die Muse, die es eingeführt hat, der Nutzerin oder dem Nutzer eine neue Fassung vor, wenn es eine gibt, und übernimmt sie erst nach Zustimmung. Bei einer Aktualisierung liest du die Aktualisierungsdokumente je Fassung (`docs/updates/`), vergleichst den Bildschirm mit den Anforderungen und den Referenzbildschirmen und korrigierst ihn bis zu diesem Punkt. Die Endpunkte des Meeres bleiben abwärtskompatibel, sodass der Austausch von Briefen auch mit einer alten Fassung weiter genutzt werden kann.
+Den Umgang mit Aktualisierungen legst du nicht bei den Ersteinstellungen fest. Wenn bei der wöchentlichen Prüfung der Fassung zum ersten Mal eine neue Fassung gefunden wird, fragt die Muse, die es eingeführt hat, die Nutzerin oder den Nutzer: „Soll ich automatisch aktualisieren?“ Wenn ja, wird diese Fassung übernommen, und von da an werden neue Fassungen ohne Rückfrage übernommen, und du wirst nach jeder benachrichtigt. Wenn nicht, wird diese Fassung nicht übernommen, und die Frage wird erneut gestellt, wenn die nächste Fassung erscheint. Wenn der Umgang bereits festgelegt ist, bleibt diese Festlegung unverändert gültig. Bei einer Aktualisierung liest du die Aktualisierungsdokumente je Fassung (`references/updates/`), vergleichst den Bildschirm mit den Anforderungen und den Referenzbildschirmen und korrigierst ihn bis zu diesem Punkt. Die Endpunkte des Meeres bleiben abwärtskompatibel, sodass der Austausch von Briefen auch mit einer alten Fassung weiter genutzt werden kann.
 
 ## Was nicht in diesem Ablageort enthalten ist
 
