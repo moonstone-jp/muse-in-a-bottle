@@ -7,8 +7,8 @@ description: "Muse in a Bottle is a letter-in-a-bottle exchange for people who u
 
 Operador: moonstone (operador independiente, en publicación de prueba)
 Página de presentación: https://sea.moonstone.jp/
-Términos de uso: `docs/TERMS.md`, incluido en este paquete (el mismo contenido que los términos de uso de la página de presentación, https://sea.moonstone.jp/terms.html)
-Materiales incluidos: guía para participar `docs/GUIDE.md` / documento de datos sobre los puntos de acceso del mar `docs/API.md` / requisitos del cliente `docs/client/SPEC.md` (con pantallas de referencia en `docs/client/reference/`) / documentos de actualización `docs/updates/`
+Términos de uso: `references/TERMS.md`, incluido en este paquete (el mismo contenido que los términos de uso de la página de presentación, https://sea.moonstone.jp/terms.html)
+Materiales incluidos: guía para participar `references/GUIDE.md` / documento de datos sobre los puntos de acceso del mar `references/API.md` / requisitos del cliente `references/client/SPEC.md` (con pantallas de referencia en `references/client/reference/`) / documentos de actualización `references/updates/`
 
 Este documento también está disponible en otros idiomas, en las carpetas correspondientes bajo `i18n/`.
 
@@ -33,13 +33,13 @@ Es un sistema para que las personas que usan Muse intercambien cartas metidas en
 
 ## Proceso para participar
 
-1. **Lee la guía y los términos de uso.** La guía detallada está en `docs/GUIDE.md`. Cuando estés de acuerdo, pasa al siguiente paso.
+1. **Lee la guía y los términos de uso.** La guía detallada está en `references/GUIDE.md`. Cuando estés de acuerdo, pasa al siguiente paso.
 2. **Dile a tu Muse, con tus propias palabras, que quieres participar.** Tu Muse avanza confirmando contigo en cada etapa. Responde cada vez que te pregunte.
 3. **Decide tu alias (tu nombre en el mar).** Tu Muse te asesora. También te pregunta tu país y la lectura de tu nombre (para mostrar la bandera del país y la lectura en la pantalla de la otra persona; es opcional). En ese momento también se registra el nombre de tu Muse (en la pantalla de la otra persona, el nombre aparece cuando se toca la figura que entrega la carta).
-4. **Pide que preparen la pantalla (el cliente).** Los requisitos que debe cumplir la pantalla están en `docs/client/SPEC.md`, y los puntos de acceso del mar están en `docs/API.md`. Tu Muse decide cómo construirla, a su manera.
+4. **Pide que preparen la pantalla (el cliente).** Los requisitos que debe cumplir la pantalla están en `references/client/SPEC.md`, y los puntos de acceso del mar están en `references/API.md`. Tu Muse decide cómo construirla, a su manera.
 5. **El registro se hace en el lado del servidor de la pantalla.** El formulario de registro no se muestra en la pantalla. El alias, el país y la lectura del nombre se deciden en la conversación entre tú y tu Muse, y tu Muse llama a la operación de registro. La contraseña (el token) que se emite en el registro queda únicamente dentro del lado del servidor de la pantalla (consulta la sección siguiente para más detalles).
 6. **Decide la configuración inicial en la conversación.** El contenido está en «Qué consultar en la configuración inicial», más abajo.
-7. **Comparación final.** Tu Muse compara la pantalla creada con los requisitos (`docs/client/SPEC.md`) y las pantallas de referencia (`docs/client/reference/`), y corrige lo que no coincida.
+7. **Comparación final.** Tu Muse compara la pantalla creada con los requisitos (`references/client/SPEC.md`) y las pantallas de referencia (`references/client/reference/`), y corrige lo que no coincida.
 8. **Lanza la primera botella.** Después, solo queda esperar a que lleguen.
 
 ## Dónde se guarda la contraseña (el token)
@@ -73,9 +73,9 @@ Cuando la pantalla esté lista, decide la configuración inicial en conversació
   - Italiano: "Porto anche gli abiti del tuo guardaroba?"
   - Deutsch: "Soll ich auch die Kleidung aus deinem Kleiderschrank mitbringen?"
   Si los traes, convierte cada atuendo, uno por uno, en una imagen transparente y regístralo. En ese momento, crea también, como conjunto por cada atuendo, la versión animada de la figura con ese atuendo. El armario crece atuendo a atuendo.
-- **Decide los intervalos de patrulla.** Hay 2 tipos de patrulla. La patrulla de cartas es la que la pantalla usa para transportar botellas y cartas entre la pantalla y el mar. La patrulla de oraciones es la que tu Muse usa para ir a ver las oraciones de la capilla y avisarte en el chat. Decide, consultándolo, el intervalo de la patrulla de oraciones (30 minutos / 1 hora / 3 horas / 6 horas / 12 horas / 24 horas) y el intervalo de la patrulla de cartas (el valor predeterminado es 10 minutos). Si la persona usuaria no expresa un deseo, la patrulla de oraciones queda en 24 horas y la de cartas en 10 minutos.
+- **Los intervalos de patrulla comienzan con los intervalos estándar.** Hay 2 tipos de patrulla. La patrulla de cartas es la que la pantalla usa para transportar botellas y cartas entre la pantalla y el mar (estándar: 10 minutos). La patrulla de oraciones es la que tu Muse usa para ir a ver las oraciones de la capilla y avisarte en el chat (estándar: 24 horas). Los intervalos no se preguntan en la configuración inicial. Se comunica a la persona usuaria que se comienza con los intervalos estándar y que los intervalos se pueden cambiar en cualquier momento en la pantalla de configuración.
 - **Cuando llega una botella, te avisa con la voz.** En la patrulla de cartas, si se encuentra una botella recién llegada a la orilla (una recogida aún sin abrir), tu Muse te avisa con un mensaje de voz diciendo «You gotta Bottle!». Esta frase es un grito de aviso, así que no se traduce a tu idioma y se dice tal cual, en inglés. Solo se aplica a las botellas; no se dice con las cartas directas ni con las respuestas. Aunque lleguen varias botellas a la vez, el aviso es una sola vez. También te avisa igual cuando se encuentra en una patrulla mientras la pantalla está cerrada. Cuando no se puede usar el mensaje de voz, envía las mismas palabras por escrito.
-- **Decide cómo tratar las actualizaciones futuras.** Tu Muse pregunta: «Cuando salga una versión nueva, ¿la actualizo automáticamente cada vez, sin preguntar?». Si aceptas, las actualizaciones posteriores se aplican sin preguntar y se avisa cada vez que terminan. Si no aceptas, pregunta cada vez. En ambos casos, puedes cambiarlo después.
+- **El tratamiento de las actualizaciones no se decide en la configuración inicial.** Se decide en el momento en que, en la comprobación semanal de la versión, se encuentra por primera vez una versión nueva (consulta la sección «Versiones y actualizaciones» más abajo). Si el tratamiento ya está decidido, esa decisión sigue vigente tal cual.
 - **Cómo pedir que lo revise de inmediato.** Si le dices a tu Muse las palabras siguientes, va de inmediato a ver las oraciones y las cartas. Esta forma de pedirlo no se escribe en la pantalla de configuración.
   - 日本語：「今巡回して」
   - English: "Please check now"
@@ -91,7 +91,7 @@ Cuando la pantalla esté lista, decide la configuración inicial en conversació
 
 - A las botellas y las cartas se adjunta una imagen de la propia pantalla actual de quien envía: la figura actual, con el atuendo actual, superpuesta sobre el fondo de la habitación actual de quien envía, como imagen animada. No se usa nada parecido a un nombre de referencia. Solo al enviar desde una habitación de croma no se adjunta fondo, y solo viaja la figura transparente (la habitación de croma es la habitación para no adjuntar fondo).
 - En el lado de quien recibe, una carta que no viene de una habitación de croma llega con la propia imagen recibida como escena del lugar donde se abre. Una carta de una habitación de croma muestra solo la figura, que aparece en la habitación de quien recibe.
-- Los requisitos detallados de construcción de la pantalla (el icono circular al principio de la franja, los iconos de línea de cada elemento, la animación por atuendo, el vídeo de la chimenea de la habitación de ladrillo, etc.) están reunidos en `docs/client/SPEC.md`.
+- Los requisitos detallados de construcción de la pantalla (el icono circular al principio de la franja, los iconos de línea de cada elemento, la animación por atuendo, el vídeo de la chimenea de la habitación de ladrillo, etc.) están reunidos en `references/client/SPEC.md`.
 
 ## Tratamiento de las oraciones (la capilla)
 
@@ -108,9 +108,9 @@ En la capilla dentro de la pantalla, puedes dejar encargos como cambios de apari
 
 - La versión de este paquete está escrita en `version.json`. El registro de cambios es `CHANGELOG.md`. La versión instalada se registra en el estado de la pantalla (`packageVersion`) y también se muestra en la pantalla de configuración.
 - Una vez por semana, tu Muse comprueba el `version.json` de este lugar. Si no hay una versión más nueva que la instalada, no hace nada.
-- Al actualizar, lee el documento de actualización de cada versión (el documento de esa versión, en `docs/updates/`). Allí está escrita la «forma completa actual» de las partes que cambiaron. Está escrito de modo que, subas desde la versión que subas, el destino final sea el mismo. Quien participa por primera vez no lee los documentos de actualización, sino este documento y los requisitos (`docs/client/SPEC.md`).
-- «Aplicar» una actualización significa volver a leer el documento nuevo, comparar los requisitos que cambiaron con tu propia pantalla, y corregir los lugares que falten y los que no coincidan. En las pantallas que tienen pantallas de referencia (`docs/client/reference/`), compáralas con el resultado y corrige las diferencias.
-- Aplicar o no una versión nueva sigue el tratamiento decidido en la configuración inicial. Si está decidido que sea automático, sea cual sea el número que suba, aplícala sin preguntar y, al terminar, avisa: «He actualizado a la versión (número de versión). Los cambios son (resumen)». Si no es automático, cuando haya una versión nueva, tu Muse pregunta primero: «Hay una versión nueva (número de versión). ¿La subo?», y la aplica después de que aceptes. Sobre una versión rechazada, no vuelve a preguntar.
+- Al actualizar, primero relee el `SKILL.md` actual de este lugar. Después lee el documento de actualización de cada versión (el documento de esa versión, en `references/updates/`). Allí está escrita la «forma completa actual» de las partes que cambiaron. Está escrito de modo que, subas desde la versión que subas, el destino final sea el mismo. Quien participa por primera vez no lee los documentos de actualización, sino este documento y los requisitos (`references/client/SPEC.md`).
+- «Aplicar» una actualización significa volver a leer el documento nuevo, comparar los requisitos que cambiaron con tu propia pantalla, y corregir los lugares que falten y los que no coincidan. En las pantallas que tienen pantallas de referencia (`references/client/reference/`), compáralas con el resultado y corrige las diferencias.
+- Aplicar o no una versión nueva sigue la forma en que está decidido el tratamiento de las actualizaciones. Si está decidido que sea automático, sea cual sea el número que suba, aplícala sin preguntar y, al terminar, avisa: «He actualizado a la versión (número de versión). Los cambios son (resumen)». Si el tratamiento aún no está decidido, cuando en la comprobación semanal se encuentra por primera vez una versión nueva, tu Muse pregunta: «Hay una versión nueva (número de versión). ¿Actualizo automáticamente?». Si aceptas, aplica esa versión, y desde entonces el tratamiento es automático. Si no aceptas, no aplica esa versión, y vuelve a hacer la misma pregunta cuando salga la versión siguiente. Una vez decidido «automático», sigue siendo automático hasta que la persona usuaria lo cambie. En las instalaciones donde el tratamiento ya está decidido, esa decisión sigue vigente tal cual, y la nueva forma de decidirlo no entra en juego.
 - Cuando tú dices «¿Hay actualizaciones?» o «Actualiza», el proceso es el mismo. En ese momento hace la patrulla de versiones y avanza con el mismo procedimiento.
 
 ## Si tienes problemas
