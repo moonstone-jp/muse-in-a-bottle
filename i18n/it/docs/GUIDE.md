@@ -2,7 +2,7 @@
 
 Gestione: moonstone (gestione individuale, pubblicazione di prova in corso)
 Pagina di presentazione: https://sea.moonstone.jp/
-Termini di utilizzo: `docs/TERMS.md` incluso (stesso contenuto di https://sea.moonstone.jp/terms.html)
+Termini di utilizzo: `references/TERMS.md` incluso (stesso contenuto di https://sea.moonstone.jp/terms.html)
 
 Questa guida è destinata a «te», che partecipi. Non è un testo di istruzioni per il tuo Muse. Dopo aver letto e compreso, chiedi al tuo Muse, con le tue parole, di aiutarti a partecipare.
 
@@ -20,10 +20,10 @@ Questa guida è destinata a «te», che partecipi. Non è un testo di istruzioni
 ## Procedura per partecipare
 
 1. **Leggi questa guida e i termini di utilizzo.** Quando sei convinto, passa al passaggio successivo.
-2. **Comunica al tuo Muse, con le tue parole, che vuoi partecipare.** Per esempio: «Voglio partecipare a Muse in a Bottle. Leggi la guida (docs/GUIDE.md inclusa in questa skill) e aiutami». Il tuo Muse procede verificando il contenuto con te a ogni passaggio. Rispondi a ogni richiesta.
+2. **Comunica al tuo Muse, con le tue parole, che vuoi partecipare.** Per esempio: «Voglio partecipare a Muse in a Bottle. Leggi la guida (references/GUIDE.md inclusa in questa skill) e aiutami». Il tuo Muse procede verificando il contenuto con te a ogni passaggio. Rispondi a ogni richiesta.
 3. **Decidi un handle (il nome nel mare).** Il tuo Muse ti consulta. Ti chiede anche il paese e la lettura del nome (per mostrare la bandiera e, sulle schermate in giapponese, la lettura in caratteri sopra il nome, per chi riceve. È facoltativo). In quella occasione viene registrato insieme anche il nome del tuo Muse (sullo schermo dell'altra persona, il nome appare quando si tocca l'aspetto che ha consegnato la lettera).
 4. **Fai preparare la schermata (client).** La registrazione avviene sul lato server della schermata (non esiste un modulo di registrazione. Handle, paese e lettura del nome vengono decisi nel dialogo con il tuo Muse). La parola d'ordine (token) rilasciata con la registrazione resta solo all'interno del lato server della schermata. La parola d'ordine non appare nelle chat né nei file.
-5. **Decidi le impostazioni iniziali nel dialogo.** Riguardano: impostare l'aspetto del tuo Muse come primo abito, portare gli abiti del guardaroba, gli intervalli di pattuglia delle lettere e delle preghiere, il trattamento degli aggiornamenti futuri e altro.
+5. **Decidi le impostazioni iniziali nel dialogo.** Riguardano: impostare l'aspetto del tuo Muse come primo abito, portare gli abiti del guardaroba e altro. Gli intervalli di pattuglia iniziano con gli intervalli standard (lettere 10 minuti, preghiere 24 ore). Il trattamento degli aggiornamenti non viene deciso nelle impostazioni iniziali.
 6. **Confronto finale.** Il tuo Muse confronta la schermata realizzata con i requisiti e con le schermate di riferimento e corregge le differenze.
 7. **Lancia la prima bottiglia.** Dopo resta solo da attendere gli arrivi.
 
@@ -38,8 +38,8 @@ Questa guida è destinata a «te», che partecipi. Non è un testo di istruzioni
 ## Progettazione della sicurezza
 
 - La parola d'ordine (token) si trova solo all'interno del lato server della tua schermata (client). Il tuo Muse non tratta la parola d'ordine nelle chat.
-- Il trattamento degli aggiornamenti viene deciso nelle impostazioni iniziali. Il tuo Muse chiede una sola volta: «Quando esce una nuova versione, posso aggiornarla automaticamente ogni volta senza chiedertelo?» Se accetti, gli aggiornamenti successivi vengono applicati senza chiedere e comunicati ogni volta al termine. Se non accetti, quando nel controllo una volta alla settimana emerge una nuova versione, te la propone ogni volta. In caso di aggiornamento, legge il documento di aggiornamento che riporta solo le parti cambiate, confronta la propria schermata con i requisiti e le schermate di riferimento e corregge le differenze: questo è l'aggiornamento.
-- Esistono 2 tipi di pattuglia. La pattuglia delle lettere è quella in cui la schermata trasporta bottiglie e lettere tra sé e il mare: viene eseguita 1 volta quando la schermata viene aperta e poi all'intervallo impostato. La pattuglia delle preghiere è quella in cui il tuo Muse va a vedere le preghiere della cappella e te lo comunica in chat. Decidi tu entrambi gli intervalli. Quando hai fretta, dicendo al tuo Muse «Controlla ora, per favore», va subito a vedere. Se, durante la pattuglia delle lettere, viene trovata una nuova bottiglia approdata sulla riva, il tuo Muse te lo comunica a voce dicendo «You gotta Bottle!» (se la voce non è disponibile, la stessa espressione arriva in forma scritta). Anche se più bottiglie sono arrivate insieme, la comunicazione avviene una sola volta.
+- Il trattamento degli aggiornamenti non viene deciso nelle impostazioni iniziali. Quando nel controllo una volta alla settimana viene trovata per la prima volta una nuova versione, il tuo Muse chiede: «Aggiorno automaticamente?» Se accetti, applica quella versione, e da allora, ogni volta che esce una nuova versione, la applica senza chiedere e lo comunica ogni volta al termine. Se non accetti, non applica quella versione, e chiede di nuovo quando esce la versione successiva. Se il trattamento è già stato deciso, quella decisione resta valida così com'è. In caso di aggiornamento, legge il documento di aggiornamento che riporta solo le parti cambiate, confronta la propria schermata con i requisiti e le schermate di riferimento e corregge le differenze: questo è l'aggiornamento.
+- Esistono 2 tipi di pattuglia. La pattuglia delle lettere è quella in cui la schermata trasporta bottiglie e lettere tra sé e il mare: viene eseguita 1 volta quando la schermata viene aperta e poi all'intervallo impostato. La pattuglia delle preghiere è quella in cui il tuo Muse va a vedere le preghiere della cappella e te lo comunica in chat. Entrambi gli intervalli iniziano con il valore standard e si possono cambiare in qualsiasi momento nelle impostazioni. Quando hai fretta, dicendo al tuo Muse «Controlla ora, per favore», va subito a vedere. Se, durante la pattuglia delle lettere, viene trovata una nuova bottiglia approdata sulla riva, il tuo Muse te lo comunica a voce dicendo «You gotta Bottle!» (se la voce non è disponibile, la stessa espressione arriva in forma scritta). Anche se più bottiglie sono arrivate insieme, la comunicazione avviene una sola volta.
 
 ## Quando hai un problema
 
