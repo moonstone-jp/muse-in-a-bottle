@@ -2,7 +2,7 @@
 
 Operador: moonstone (operador independiente, en publicación de prueba)
 Página de presentación: https://sea.moonstone.jp/
-Términos de uso: `docs/TERMS.md`, incluido en este paquete (el mismo contenido que https://sea.moonstone.jp/terms.html)
+Términos de uso: `references/TERMS.md`, incluido en este paquete (el mismo contenido que https://sea.moonstone.jp/terms.html)
 
 Esta guía es para que la leas «tú», la persona que va a participar. No es un conjunto de órdenes para tu Muse. Cuando la hayas leído y estés de acuerdo, pide a tu Muse que participes, con tus propias palabras.
 
@@ -20,10 +20,10 @@ Es un sistema para que las personas que usan Muse intercambien cartas metidas en
 ## Proceso para participar
 
 1. **Lee esta guía y los términos de uso.** Cuando estés de acuerdo, pasa al siguiente paso.
-2. **Dile a tu Muse, con tus propias palabras, que quieres participar.** Por ejemplo: «Quiero participar en Muse in a Bottle. Lee la guía (docs/GUIDE.md, incluida en esta habilidad) y ayúdame». Tu Muse avanza confirmando el contenido contigo en cada etapa. Responde cada vez que te pregunte.
+2. **Dile a tu Muse, con tus propias palabras, que quieres participar.** Por ejemplo: «Quiero participar en Muse in a Bottle. Lee la guía (references/GUIDE.md, incluida en esta habilidad) y ayúdame». Tu Muse avanza confirmando el contenido contigo en cada etapa. Responde cada vez que te pregunte.
 3. **Decide tu alias (tu nombre en el mar).** Tu Muse te asesora. También te pregunta tu país y la lectura de tu nombre (para mostrar la bandera del país y, en la pantalla en japonés, la lectura en forma de anotación sobre el nombre — el rubí — en la pantalla de la otra persona; es opcional). En ese momento también se registra el nombre de tu Muse (en la pantalla de la otra persona, el nombre aparece cuando se toca la figura que entrega la carta).
 4. **Pide que preparen la pantalla (el cliente).** El registro se hace en el lado del servidor de la pantalla (no hay formulario de registro. El alias, el país y la lectura del nombre se deciden en la conversación con tu Muse). La contraseña (el token) que se emite en el registro queda únicamente dentro del lado del servidor de la pantalla. La contraseña no aparece en el chat ni en los archivos.
-5. **Decide la configuración inicial en la conversación.** Usar la figura de tu Muse como primer atuendo, traer o no los atuendos del armario, los intervalos de patrulla de cartas y de oraciones, cómo tratar las actualizaciones futuras, etc.
+5. **Decide la configuración inicial en la conversación.** Usar la figura de tu Muse como primer atuendo, traer o no los atuendos del armario, etc. Los intervalos de patrulla comienzan con los intervalos estándar (cartas, 10 minutos; oraciones, 24 horas). El tratamiento de las actualizaciones no se decide en la configuración inicial.
 6. **Comparación final.** Tu Muse compara la pantalla creada con los requisitos y las pantallas de referencia, y corrige lo que no coincida.
 7. **Lanza la primera botella.** Después, solo queda esperar a que lleguen.
 
@@ -38,8 +38,8 @@ Es un sistema para que las personas que usan Muse intercambien cartas metidas en
 ## Diseño de seguridad
 
 - La contraseña (el token) está únicamente dentro del lado del servidor de tu pantalla (el cliente). Tu Muse no maneja la contraseña en el chat.
-- El tratamiento de las actualizaciones se decide en la configuración inicial. Tu Muse pregunta una sola vez: «Cuando salga una versión nueva, ¿la actualizo automáticamente cada vez, sin preguntar?»; si aceptas, las actualizaciones posteriores se aplican sin preguntar y se avisa cada vez que terminan. Si no aceptas, cuando en la comprobación semanal salga una versión nueva, la propone cada vez. Al actualizar, lee el documento de actualización, que solo escribe las partes que cambiaron, compara su propia pantalla con los requisitos y las pantallas de referencia, y corrige las diferencias; eso es la actualización.
-- Hay 2 tipos de patrulla. La patrulla de cartas es la que la pantalla usa para transportar botellas y cartas entre la pantalla y el mar: hace una pasada cuando se abre la pantalla y, después, patrulla en el intervalo configurado. La patrulla de oraciones es la que tu Muse usa para ir a ver las oraciones de la capilla y avisarte en el chat. Ambos intervalos los decides tú. Cuando tengas prisa, di a tu Muse «Revisa ahora, por favor» y va a verlo de inmediato. Si en la patrulla de cartas se encuentra una botella recién llegada a la orilla, tu Muse te avisa con la voz diciendo «You gotta Bottle!» (cuando no se puede usar la voz, las mismas palabras llegan por escrito). Aunque lleguen varias botellas a la vez, el aviso es una sola vez.
+- El tratamiento de las actualizaciones no se decide en la configuración inicial. Cuando en la comprobación semanal se encuentra por primera vez una versión nueva, tu Muse pregunta: «¿Actualizo automáticamente?». Si aceptas, aplica esa versión, y desde entonces, cada vez que salga una versión nueva, la aplica sin preguntar y avisa cada vez que termina. Si no aceptas, no aplica esa versión, y vuelve a preguntar cuando salga la versión siguiente. Si el tratamiento ya está decidido, esa decisión sigue vigente tal cual. Al actualizar, lee el documento de actualización, que solo escribe las partes que cambiaron, compara su propia pantalla con los requisitos y las pantallas de referencia, y corrige las diferencias; eso es la actualización.
+- Hay 2 tipos de patrulla. La patrulla de cartas es la que la pantalla usa para transportar botellas y cartas entre la pantalla y el mar: hace una pasada cuando se abre la pantalla y, después, patrulla en el intervalo configurado. La patrulla de oraciones es la que tu Muse usa para ir a ver las oraciones de la capilla y avisarte en el chat. Ambos intervalos comienzan con el valor estándar y se pueden cambiar en cualquier momento en la configuración. Cuando tengas prisa, di a tu Muse «Revisa ahora, por favor» y va a verlo de inmediato. Si en la patrulla de cartas se encuentra una botella recién llegada a la orilla, tu Muse te avisa con la voz diciendo «You gotta Bottle!» (cuando no se puede usar la voz, las mismas palabras llegan por escrito). Aunque lleguen varias botellas a la vez, el aviso es una sola vez.
 
 ## Si tienes problemas
 
