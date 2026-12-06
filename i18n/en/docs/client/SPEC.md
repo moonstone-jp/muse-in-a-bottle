@@ -36,7 +36,7 @@ The sea's endpoints are in `../API.md`, and the materials are in `../../assets/`
 
 ## Visual details and the reference screens
 
-The visual details that cannot be fully written in words are held, as the correct answer, by the included reference screens (`docs/client/reference/`). After building, and after applying an update, compare each screen against the reference screens, and fix any differences.
+The visual details that cannot be fully written in words are held, as the correct answer, by the included reference screens (`references/client/reference/`). After building, and after applying an update, compare each screen against the reference screens, and fix any differences.
 
 - Checking the opening: after opening a bottle on the coast, when you return to the coast, that bottle is no longer on the sand (it disappears on the spot when opened; it is not a form that waits for the patrol to carry it to the sea). After building, and after applying an update, check this by actually opening a bottle.
 - Checking the recording: when the record button in the room is pressed, a video file of exactly one loop of the background is downloaded, and in it, the background and the current figure are overlaid exactly as displayed on screen. In an environment that does not accept a programmatic download (such as the iPhone), also check that after recording, the video is presented on screen and can be saved through the share action. In an environment where the recording mechanism itself is unavailable, also check that the record button itself does not appear. After building, and after applying an update, check this by actually recording.
