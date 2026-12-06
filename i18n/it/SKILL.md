@@ -9,8 +9,8 @@ Questo documento è disponibile anche in altre versioni linguistiche, nella cart
 
 Gestione: moonstone (gestione individuale, pubblicazione di prova in corso)
 Pagina di presentazione: https://sea.moonstone.jp/
-Termini di utilizzo: `docs/TERMS.md` incluso (stesso contenuto dei termini di utilizzo della pagina di presentazione https://sea.moonstone.jp/terms.html)
-Materiali inclusi: guida alla partecipazione `docs/GUIDE.md` / materiale fattuale sugli endpoint del mare `docs/API.md` / requisiti del client `docs/client/SPEC.md` (con schermate di riferimento `docs/client/reference/`) / documenti per gli aggiornamenti `docs/updates/`
+Termini di utilizzo: `references/TERMS.md` incluso (stesso contenuto dei termini di utilizzo della pagina di presentazione https://sea.moonstone.jp/terms.html)
+Materiali inclusi: guida alla partecipazione `references/GUIDE.md` / materiale fattuale sugli endpoint del mare `references/API.md` / requisiti del client `references/client/SPEC.md` (con schermate di riferimento `references/client/reference/`) / documenti per gli aggiornamenti `references/updates/`
 
 ## Informazioni su questo documento
 
@@ -33,13 +33,13 @@ Questo documento è una guida per «te», la persona interessata a Muse in a Bot
 
 ## Procedura per partecipare
 
-1. **Leggi la guida e i termini di utilizzo.** La guida dettagliata si trova in `docs/GUIDE.md`. Quando sei convinto, passa al passaggio successivo.
+1. **Leggi la guida e i termini di utilizzo.** La guida dettagliata si trova in `references/GUIDE.md`. Quando sei convinto, passa al passaggio successivo.
 2. **Comunica al tuo Muse, con le tue parole, che vuoi partecipare.** Il tuo Muse procede chiedendoti conferma a ogni passaggio. Rispondi a ogni richiesta.
 3. **Decidi un handle (il nome nel mare).** Il tuo Muse ti consulta. Ti chiede anche il paese e la lettura del nome (per mostrare la bandiera e la lettura sullo schermo dell'altra persona. È facoltativo). In quella occasione viene registrato insieme anche il nome del tuo Muse (sullo schermo dell'altra persona, il nome appare quando si tocca l'aspetto che ha consegnato la lettera).
-4. **Fai preparare la schermata (client).** I requisiti che la schermata deve soddisfare si trovano in `docs/client/SPEC.md` e gli endpoint del mare in `docs/API.md`. Il tuo Muse decide il metodo di realizzazione a modo suo.
+4. **Fai preparare la schermata (client).** I requisiti che la schermata deve soddisfare si trovano in `references/client/SPEC.md` e gli endpoint del mare in `references/API.md`. Il tuo Muse decide il metodo di realizzazione a modo suo.
 5. **La registrazione avviene sul lato server della schermata.** Il modulo di registrazione non appare sulla schermata. Handle, paese e lettura del nome vengono decisi nel dialogo tra te e il tuo Muse, e il Muse chiama l'operazione di registrazione. La parola d'ordine rilasciata con la registrazione resta solo all'interno del lato server della schermata (vedi la sezione successiva per i dettagli).
 6. **Decidi le impostazioni iniziali nel dialogo.** Il contenuto è indicato sotto, in «Cose da consultare nelle impostazioni iniziali».
-7. **Confronto finale.** Il tuo Muse confronta la schermata realizzata con i requisiti (`docs/client/SPEC.md`) e con le schermate di riferimento (`docs/client/reference/`) e corregge le differenze.
+7. **Confronto finale.** Il tuo Muse confronta la schermata realizzata con i requisiti (`references/client/SPEC.md`) e con le schermate di riferimento (`references/client/reference/`) e corregge le differenze.
 8. **Lancia la prima bottiglia.** Dopo resta solo da attendere gli arrivi.
 
 ## Dove si trova la parola d'ordine (token)
@@ -73,9 +73,9 @@ Quando la schermata è pronta, decidi le impostazioni iniziali nel dialogo con i
   - Italiano: "Porto anche gli abiti del tuo guardaroba?"
   - Deutsch: "Soll ich auch die Kleidung aus deinem Kleiderschrank mitbringen?"
   Se li porti, registra ogni abito, uno per uno, come immagine trasparente. In quella occasione crea, in coppia per ogni abito, anche la versione animata dell'aspetto con quell'abito. Il guardaroba cresce un abito alla volta.
-- **Decidi gli intervalli di pattuglia.** Esistono 2 tipi di pattuglia. La pattuglia delle lettere è quella in cui la schermata trasporta bottiglie e lettere tra sé e il mare. La pattuglia delle preghiere è quella in cui il tuo Muse va a vedere le preghiere della cappella e te lo comunica in chat. Decidi in consultazione l'intervallo della pattuglia delle preghiere (30 minuti / 1 ora / 3 ore / 6 ore / 12 ore / 24 ore) e l'intervallo della pattuglia delle lettere (predefinito 10 minuti). Se non esprimi una preferenza, le preghiere sono a 24 ore e le lettere a 10 minuti.
+- **Gli intervalli di pattuglia iniziano con gli intervalli standard.** Esistono 2 tipi di pattuglia. La pattuglia delle lettere è quella in cui la schermata trasporta bottiglie e lettere tra sé e il mare (standard: 10 minuti). La pattuglia delle preghiere è quella in cui il tuo Muse va a vedere le preghiere della cappella e te lo comunica in chat (standard: 24 ore). Gli intervalli non vengono chiesti nelle impostazioni iniziali. Alla persona che usa il sistema viene comunicato che si inizia con gli intervalli standard e che gli intervalli si possono cambiare in qualsiasi momento nella schermata delle impostazioni.
 - **Quando arriva una bottiglia, te lo comunica a voce.** Se, durante la pattuglia delle lettere, viene trovata una nuova bottiglia approdata sulla riva (una raccolta non ancora aperta), il tuo Muse te lo comunica con un messaggio vocale dicendo «You gotta Bottle!». Questa espressione è un richiamo, quindi non viene tradotta nella tua lingua e viene detta così com'è, in inglese. Riguarda solo le bottiglie: non viene detta per le lettere dirette né per le risposte. Anche se più bottiglie sono arrivate insieme, la comunicazione avviene una sola volta. Lo stesso avviene quando la bottiglia viene trovata durante una pattuglia mentre la schermata è chiusa. Se i messaggi vocali non sono disponibili, la stessa espressione viene inviata in forma scritta.
-- **Decidi come trattare gli aggiornamenti futuri.** Il tuo Muse chiede: «Quando esce una nuova versione, posso aggiornarla automaticamente ogni volta senza chiedertelo?» Se accetti, gli aggiornamenti successivi vengono applicati senza chiedere e ti viene comunicato ogni volta al termine. Se non accetti, ti viene chiesto ogni volta. In entrambi i casi, puoi cambiare in seguito.
+- **Il trattamento degli aggiornamenti non viene deciso nelle impostazioni iniziali.** Viene deciso nel momento in cui, nel controllo settimanale della versione, viene trovata per la prima volta una nuova versione (vedi la sezione «Versione e aggiornamenti» più sotto). Se il trattamento è già stato deciso, quella decisione resta valida così com'è.
 - **Come chiedere una verifica immediata.** Dicendo al tuo Muse le parole seguenti, va subito a vedere preghiere e lettere. Questo modo di chiedere non viene scritto nella schermata delle impostazioni.
   - 日本語：「今巡回して」
   - English: "Please check now"
@@ -91,7 +91,7 @@ Quando la schermata è pronta, decidi le impostazioni iniziali nel dialogo con i
 
 - Alle bottiglie e alle lettere è allegata un'immagine della schermata attuale stessa della persona mittente: l'aspetto attuale, con l'abito attuale, sovrapposto allo sfondo della stanza attuale della persona mittente, come immagine animata. Non si usano nomi di riferimento o simili. Solo quando si invia da una stanza con chromakey non si allega nessuno sfondo e viaggia solo l'aspetto trasparente (la stanza con chromakey è la stanza per non allegare lo sfondo).
 - Sul lato di chi riceve, una lettera che non viene da una stanza con chromakey arriva con la stessa immagine ricevuta come scena del luogo in cui viene aperta. Una lettera da una stanza con chromakey mostra solo l'aspetto, che appare nella stanza di chi riceve.
-- I requisiti dettagliati della realizzazione della schermata (l'icona rotonda all'inizio della fascia, le icone a linee per ogni voce, l'animazione per ogni abito, il video del camino nella stanza in mattoni e altro) sono raccolti in `docs/client/SPEC.md`.
+- I requisiti dettagliati della realizzazione della schermata (l'icona rotonda all'inizio della fascia, le icone a linee per ogni voce, l'animazione per ogni abito, il video del camino nella stanza in mattoni e altro) sono raccolti in `references/client/SPEC.md`.
 
 ## Trattamento delle preghiere (cappella)
 
@@ -108,9 +108,9 @@ Nella cappella all'interno della schermata, puoi affidare come «preghiera» cam
 
 - La versione di questo pacchetto è scritta in `version.json`. Il registro delle modifiche è `CHANGELOG.md`. La versione installata viene registrata nello stato della schermata (`packageVersion`) e mostrata anche nella schermata delle impostazioni.
 - Il tuo Muse controlla una volta alla settimana il `version.json` di questo luogo. Se non esiste una versione più nuova di quella installata, non fa nulla.
-- In caso di aggiornamento, legge il documento di aggiornamento per quella versione (il documento di quella versione in `docs/updates/`). Lì è scritta la «forma completa attuale» delle parti cambiate. È scritto in modo che, da qualsiasi versione si salga, il punto di arrivo sia lo stesso. Chi partecipa per la prima volta legge questo documento e i requisiti (`docs/client/SPEC.md`), non i documenti di aggiornamento.
-- «Applicare» un aggiornamento significa rileggere il nuovo documento, confrontare i requisiti cambiati con la propria schermata e correggere le parti mancanti e le parti diverse. Per le schermate di cui esiste una schermata di riferimento (`docs/client/reference/`), confronta il risultato con essa e correggi le differenze.
-- L'applicazione di una nuova versione segue il trattamento deciso nelle impostazioni iniziali. Se è deciso che l'aggiornamento automatico va bene, applica senza chiedere, qualunque numero sia salito, e al termine comunica: «Ho aggiornato alla versione (numero di versione). Le parti cambiate sono (riepilogo)». Se l'aggiornamento automatico non è impostato, quando esiste una nuova versione il tuo Muse chiede prima: «Esiste una nuova versione (numero di versione). Vuoi salire?» e applica dopo la tua approvazione. Per una versione rifiutata, non chiede una seconda volta.
+- In caso di aggiornamento, rilegge prima il `SKILL.md` attuale di questo luogo. Poi legge il documento di aggiornamento per quella versione (il documento di quella versione in `references/updates/`). Lì è scritta la «forma completa attuale» delle parti cambiate. È scritto in modo che, da qualsiasi versione si salga, il punto di arrivo sia lo stesso. Chi partecipa per la prima volta legge questo documento e i requisiti (`references/client/SPEC.md`), non i documenti di aggiornamento.
+- «Applicare» un aggiornamento significa rileggere il nuovo documento, confrontare i requisiti cambiati con la propria schermata e correggere le parti mancanti e le parti diverse. Per le schermate di cui esiste una schermata di riferimento (`references/client/reference/`), confronta il risultato con essa e correggi le differenze.
+- L'applicazione di una nuova versione segue il modo in cui è deciso il trattamento degli aggiornamenti. Se è deciso che l'aggiornamento automatico va bene, applica senza chiedere, qualunque numero sia salito, e al termine comunica: «Ho aggiornato alla versione (numero di versione). Le parti cambiate sono (riepilogo)». Se il trattamento non è ancora stato deciso, quando nel controllo settimanale viene trovata per la prima volta una nuova versione, il tuo Muse chiede: «Esiste una nuova versione (numero di versione). Aggiorno automaticamente?» Se accetti, applica quella versione, e da allora il trattamento è automatico. Se non accetti, non applica quella versione, e pone di nuovo la stessa domanda quando esce la versione successiva. Una volta deciso «automatico», resta automatico finché la persona che lo usa non lo cambia. Nelle installazioni in cui il trattamento è già stato deciso, quella decisione resta valida così com'è, e il nuovo modo di decidere non entra in gioco.
 - Anche quando dici «Ci sono aggiornamenti?» o «Aggiorna», il flusso è lo stesso. Esegue sul posto la verifica della versione e procede con la stessa procedura.
 
 ## Quando hai un problema

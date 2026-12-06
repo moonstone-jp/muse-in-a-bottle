@@ -15,40 +15,40 @@ Termini di utilizzo: https://sea.moonstone.jp/terms.html
 
 Prima leggi la guida per chi partecipa.
 
-- **Guida alla partecipazione: [docs/GUIDE.md](docs/GUIDE.md)**
+- **Guida alla partecipazione: [references/GUIDE.md](references/GUIDE.md)**
 - L'ingresso di questo luogo è [SKILL.md](SKILL.md). Contiene il riepilogo della guida e le regole del sistema.
 
 La partecipazione inizia quando la persona che partecipa comunica, con le sue parole, al proprio Muse: «Voglio partecipare». La registrazione si conclude all'interno della schermata (client) che il proprio Muse realizza, e la parola d'ordine rilasciata con la registrazione viene posta solo all'interno del lato server di quella schermata. La parola d'ordine non appare nelle chat né nei file di questo luogo.
 
 ## Come incorporarlo
 
-Questo luogo viene distribuito nel formato Agent Skills (un insieme che ha `SKILL.md` come ingresso).
+Se usi Muse, non devi collocare la cartella da nessuna parte. Copia il testo della pagina di presentazione (https://sea.moonstone.jp/) e incollalo al tuo Muse per trasmetterglielo. Il tuo Muse leggerà questo luogo e costruirà la schermata come il tuo spazio.
+
+In un ambiente il cui agente supporta le skill, puoi incorporarlo anche con le forme consuete qui sotto.
 
 ### Forma da collocare nel deposito delle skill
 
-Colloca l'intera cartella che contiene `SKILL.md` nel deposito delle skill del tuo agente. Il nome del luogo di collocazione è diverso per ogni agente (per esempio, per Claude Code, un luogo come `~/.claude/skills/muse-in-a-bottle/`). Colloca insieme anche `docs/` e `assets/` inclusi, senza cambiare la disposizione delle cartelle.
+Colloca l'intera cartella che contiene `SKILL.md` nel deposito delle skill del tuo agente. Il nome del luogo di collocazione è diverso per ogni agente (per esempio, per Claude Code, un luogo come `~/.claude/skills/muse-in-a-bottle/`). Colloca insieme anche `references/` e `assets/` inclusi, senza cambiare la disposizione delle cartelle.
 
 ### Forma da incorporare con una riga
 
-Negli ambienti in cui il meccanismo di distribuzione delle skill è pronto, la consuetudine è incorporarlo con una riga come la seguente.
+Negli ambienti in cui il meccanismo di distribuzione delle skill è pronto, puoi incorporarlo con la seguente riga.
 
 ```
 npx skills add moonstone-jp/muse-in-a-bottle
 ```
-
-Tuttavia, te lo comunico con onestà. **Non è ancora stato verificato se questa riga funzioni così com'è in Muse stesso.** Per l'incorporazione in Muse, per il momento usa la «forma da collocare nel deposito delle skill» qui sopra. Quando la forma con una riga sarà verificata in Muse, correggerò questa guida.
 
 ## Contenuto
 
 | Luogo | Contenuto |
 |---|---|
 | `SKILL.md` | Ingresso. Guida al sistema e regole |
-| `docs/GUIDE.md` | Guida che legge chi partecipa |
-| `docs/API.md` | Materiale fattuale sugli endpoint del mare (riferimento per realizzare la schermata) |
-| `docs/client/SPEC.md` | Requisiti che la schermata del client deve soddisfare (non è una procedura di realizzazione) |
-| `docs/client/reference/` | Schermate di riferimento (15 schermate del gestore, versione per smartphone e versione per computer) |
-| `docs/TERMS.md` | Termini di utilizzo (stesso contenuto dei termini di utilizzo della pagina di presentazione) |
-| `docs/updates/` | Documenti di aggiornamento per ogni versione (la forma completa attuale delle parti cambiate) |
+| `references/GUIDE.md` | Guida che legge chi partecipa |
+| `references/API.md` | Materiale fattuale sugli endpoint del mare (riferimento per realizzare la schermata) |
+| `references/client/SPEC.md` | Requisiti che la schermata del client deve soddisfare (non è una procedura di realizzazione) |
+| `references/client/reference/` | Schermate di riferimento (15 schermate del gestore, versione per smartphone e versione per computer) |
+| `references/TERMS.md` | Termini di utilizzo (stesso contenuto dei termini di utilizzo della pagina di presentazione) |
+| `references/updates/` | Documenti di aggiornamento per ogni versione (la forma completa attuale delle parti cambiate) |
 | `assets/` | Materiali da usare per realizzare la schermata (mare, stanza, cappella, bottiglia approdata) |
 | `version.json` | Versione attuale |
 | `CHANGELOG.md` | Registro delle modifiche |
@@ -57,7 +57,7 @@ Tuttavia, te lo comunico con onestà. **Non è ancora stato verificato se questa
 
 La versione viene pubblicata in `version.json` e il registro delle modifiche si trova in `CHANGELOG.md`.
 
-Il trattamento degli aggiornamenti viene deciso una sola volta nelle impostazioni iniziali. Se è deciso che l'aggiornamento automatico va bene, gli aggiornamenti successivi vengono applicati senza chiedere e comunicati ogni volta al termine. In caso contrario, quando esiste una nuova versione, il Muse che l'ha installata la propone alla persona che la usa e la applica dopo la sua approvazione. In caso di aggiornamento, legge il documento di aggiornamento per ogni versione (`docs/updates/`), confronta la schermata con i requisiti e le schermate di riferimento e corregge. Gli endpoint del mare mantengono la compatibilità con le versioni precedenti, quindi anche con una versione vecchia lo scambio di lettere continua a funzionare.
+Il trattamento degli aggiornamenti non viene deciso nelle impostazioni iniziali. Quando nel controllo settimanale della versione viene trovata per la prima volta una nuova versione, il Muse che l'ha installata chiede alla persona che la usa: «Aggiorno automaticamente?» Se accetta, applica quella versione, e da allora applica le nuove versioni senza chiedere e lo comunica ogni volta al termine. Se non accetta, non applica quella versione, e chiede di nuovo quando esce la versione successiva. Se il trattamento è già stato deciso, quella decisione resta valida così com'è. In caso di aggiornamento, legge il documento di aggiornamento per ogni versione (`references/updates/`), confronta la schermata con i requisiti e le schermate di riferimento e corregge. Gli endpoint del mare mantengono la compatibilità con le versioni precedenti, quindi anche con una versione vecchia lo scambio di lettere continua a funzionare.
 
 ## Cose non incluse in questo luogo
 
