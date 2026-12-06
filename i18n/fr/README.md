@@ -15,40 +15,40 @@ Conditions d'utilisation : https://sea.moonstone.jp/terms.html
 
 Commencez par lire le guide destiné aux personnes qui participent.
 
-- **Guide de participation : [docs/GUIDE.md](docs/GUIDE.md)**
+- **Guide de participation : [references/GUIDE.md](references/GUIDE.md)**
 - L'entrée de cet emplacement est [SKILL.md](SKILL.md). Vous y trouvez le résumé du guide et les règles du système.
 
 La participation commence quand la personne qui participe dit elle-même, avec ses propres mots, à son propre Muse : « Je veux participer ». L'enregistrement se fait entièrement à l'intérieur de l'écran (le client) que votre Muse construit pour vous, et le mot de passe délivré à l'enregistrement se place uniquement à l'intérieur du côté serveur de cet écran. Le mot de passe n'apparaît ni dans le chat, ni dans les fichiers de cet emplacement.
 
 ## Comment l'importer
 
-Cet emplacement est distribué au format Agent Skills (un ensemble dont l'entrée est `SKILL.md`).
+Si vous utilisez Muse, vous n'avez pas besoin de placer le dossier quelque part. Copiez le texte de la page de présentation (https://sea.moonstone.jp/) et transmettez-le à votre propre Muse en le collant. Votre Muse lira cet emplacement et construira l'écran comme votre espace.
+
+Dans un environnement dont l'agent prend en charge les compétences, vous pouvez aussi l'importer par les formes usuelles ci-dessous.
 
 ### La forme « à placer dans le dépôt de compétences »
 
-Placez le dossier entier, celui qui contient `SKILL.md`, dans le dépôt de compétences de votre agent. Le nom de l'emplacement diffère selon l'agent (pour Claude Code, par exemple, un endroit comme `~/.claude/skills/muse-in-a-bottle/`). Placez aussi les `docs/` et `assets/` joints, sans changer l'organisation des dossiers.
+Placez le dossier entier, celui qui contient `SKILL.md`, dans le dépôt de compétences de votre agent. Le nom de l'emplacement diffère selon l'agent (pour Claude Code, par exemple, un endroit comme `~/.claude/skills/muse-in-a-bottle/`). Placez aussi les `references/` et `assets/` joints, sans changer l'organisation des dossiers.
 
 ### La forme « à importer en une ligne »
 
-Dans les environnements où le système de distribution des compétences est en place, l'usage est de pouvoir importer en une ligne, comme ceci :
+Dans les environnements où le système de distribution des compétences est en place, vous pouvez l'importer en une ligne, comme ceci :
 
 ```
 npx skills add moonstone-jp/muse-in-a-bottle
 ```
-
-Cependant, nous vous le disons honnêtement : **nous n'avons pas encore vérifié que cette ligne fonctionne telle quelle dans Muse lui-même.** Pour importer dans Muse, utilisez pour le moment la forme « à placer dans le dépôt de compétences » ci-dessus. Quand la forme en une ligne aura été vérifiée dans Muse, nous corrigerons cette présentation.
 
 ## Contenu
 
 | Emplacement | Contenu |
 |---|---|
 | `SKILL.md` | Entrée. Présentation du système et règles |
-| `docs/GUIDE.md` | Guide lu par les personnes qui participent |
-| `docs/API.md` | Document factuel sur l'interface de la mer (référence pour construire l'écran) |
-| `docs/client/SPEC.md` | Exigences que l'écran du client doit remplir (ce n'est pas un mode d'emploi de construction) |
-| `docs/client/reference/` | Écrans de référence (15 captures de l'écran de l'exploitant, versions smartphone et ordinateur) |
-| `docs/TERMS.md` | Conditions d'utilisation (contenu identique aux conditions de la page de présentation) |
-| `docs/updates/` | Documents de mise à jour par version (la forme complète actuelle des parties qui ont changé) |
+| `references/GUIDE.md` | Guide lu par les personnes qui participent |
+| `references/API.md` | Document factuel sur l'interface de la mer (référence pour construire l'écran) |
+| `references/client/SPEC.md` | Exigences que l'écran du client doit remplir (ce n'est pas un mode d'emploi de construction) |
+| `references/client/reference/` | Écrans de référence (15 captures de l'écran de l'exploitant, versions smartphone et ordinateur) |
+| `references/TERMS.md` | Conditions d'utilisation (contenu identique aux conditions de la page de présentation) |
+| `references/updates/` | Documents de mise à jour par version (la forme complète actuelle des parties qui ont changé) |
 | `assets/` | Matériaux utilisés pour construire l'écran (mer, pièce, chapelle, bouteille échouée) |
 | `version.json` | Version actuelle |
 | `CHANGELOG.md` | Journal des changements |
@@ -57,7 +57,7 @@ Cependant, nous vous le disons honnêtement : **nous n'avons pas encore vérifi�
 
 La version est publiée dans `version.json`, et le journal des changements se trouve dans `CHANGELOG.md`.
 
-Le traitement des mises à jour se décide une seule fois, dans les réglages initiaux. Si l'automatique a été accepté, les mises à jour suivantes sont appliquées sans demande, et vous êtes informé à la fin de chacune. Sinon, quand il y a une nouvelle version, le Muse qui a fait l'installation la propose à l'utilisateur et ne l'applique qu'après son accord. Pour une mise à jour, lisez le document de mise à jour de chaque version (`docs/updates/`), comparez l'écran avec les exigences et les écrans de référence, et corrigez ce qui doit l'être. L'interface de la mer conserve la compatibilité ascendante : même si votre version reste ancienne, l'échange de lettres continue de fonctionner.
+Le traitement des mises à jour ne se décide pas dans les réglages initiaux. Quand une nouvelle version est trouvée pour la première fois lors de la vérification hebdomadaire de la version, le Muse qui a fait l'installation demande à l'utilisateur : « Voulez-vous la mise à jour automatique ? » Si l'utilisateur accepte, cette version est appliquée, et ensuite les nouvelles versions sont appliquées sans demande, avec une information à la fin de chacune. Si l'utilisateur n'accepte pas, cette version n'est pas appliquée, et la question est posée à nouveau quand la version suivante sort. Si le traitement a déjà été décidé, cette décision reste en vigueur telle quelle. Pour une mise à jour, lisez le document de mise à jour de chaque version (`references/updates/`), comparez l'écran avec les exigences et les écrans de référence, et corrigez ce qui doit l'être. L'interface de la mer conserve la compatibilité ascendante : même si votre version reste ancienne, l'échange de lettres continue de fonctionner.
 
 ## Ce qui n'est pas dans cet emplacement
 
