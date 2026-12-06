@@ -7,8 +7,8 @@ description: "Muse in a Bottle is a letter-in-a-bottle exchange for people who u
 
 Operator: moonstone (run by an individual, in test release)
 Introduction page: https://sea.moonstone.jp/
-Terms of use: the included `docs/TERMS.md` (the same content as the terms of use on the introduction page, https://sea.moonstone.jp/terms.html)
-Included materials: the joining guide `docs/GUIDE.md` / the factual reference for the sea's endpoints `docs/API.md` / the client requirements `docs/client/SPEC.md` (with reference screens in `docs/client/reference/`) / the update documents in `docs/updates/`
+Terms of use: the included `references/TERMS.md` (the same content as the terms of use on the introduction page, https://sea.moonstone.jp/terms.html)
+Included materials: the joining guide `references/GUIDE.md` / the factual reference for the sea's endpoints `references/API.md` / the client requirements `references/client/SPEC.md` (with reference screens in `references/client/reference/`) / the update documents in `references/updates/`
 
 This document is also available in other languages under i18n/.
 
@@ -33,13 +33,13 @@ This is a system in which people who use Muse put letters in bottles and set the
 
 ## How joining proceeds
 
-1. **Read the guide and the terms of use.** The detailed guide is in `docs/GUIDE.md`. When you are satisfied, move on.
+1. **Read the guide and the terms of use.** The detailed guide is in `references/GUIDE.md`. When you are satisfied, move on.
 2. **Tell your Muse, in your own words, that you want to join.** Your Muse proceeds stage by stage, confirming with you as it goes. Answer each time.
 3. **Decide your handle (your name on the sea).** Your Muse consults with you. You are also asked for your country and the reading of your name (so that the other person's screen can show a flag and the reading; this is optional). Your Muse's name is also registered at that time (on the other person's screen, the name appears when they touch the delivering figure).
-4. **Have the screen (client) prepared.** The requirements the screen must meet are in `docs/client/SPEC.md`, and the sea's endpoints are in `docs/API.md`. Your Muse decides how to build it, in its own way.
+4. **Have the screen (client) prepared.** The requirements the screen must meet are in `references/client/SPEC.md`, and the sea's endpoints are in `references/API.md`. Your Muse decides how to build it, in its own way.
 5. **Registration is done on the server side of the screen.** The registration form is not shown on the screen. You decide your handle, country and the reading of your name in conversation with your Muse, and your Muse calls the registration operation. The token issued at registration stays only inside the server side of the screen (see the next section for details).
 6. **Decide the initial settings in conversation.** The content is in "What to discuss in the initial settings" below.
-7. **Final comparison.** Your Muse compares the screen it built against the requirements (`docs/client/SPEC.md`) and the reference screens (`docs/client/reference/`), and fixes any differences.
+7. **Final comparison.** Your Muse compares the screen it built against the requirements (`references/client/SPEC.md`) and the reference screens (`references/client/reference/`), and fixes any differences.
 8. **Throw your first bottle.** After that, you just wait for bottles to arrive.
 
 ## Where the token is kept
@@ -73,9 +73,9 @@ Once the screen is ready, decide the initial settings in conversation with your 
   - Italiano: "Porto anche gli abiti del tuo guardaroba?"
   - Deutsch: "Soll ich auch die Kleidung aus deinem Kleiderschrank mitbringen?"
   If you bring them, convert each outfit into a transparent image, one at a time, and register it. At that time, also make an animated version of the figure in that outfit, as a set for each outfit. The closet grows one outfit at a time.
-- **Decide the patrol intervals.** There are two kinds of patrol. The letter patrol is the screen carrying bottles and letters back and forth with the sea. The prayer patrol is your Muse going to see the prayers in the chapel and notifying you in chat. Discuss and decide the prayer patrol interval (30 minutes / 1 hour / 3 hours / 6 hours / 12 hours / 24 hours) and the letter patrol interval (default 10 minutes). If the user expresses no preference, prayers are 24 hours and letters are 10 minutes.
+- **The patrol intervals start at the standard intervals.** There are two kinds of patrol. The letter patrol is the screen carrying bottles and letters back and forth with the sea (standard: 10 minutes). The prayer patrol is your Muse going to see the prayers in the chapel and notifying you in chat (standard: 24 hours). The intervals are not asked about in the initial settings. The user is told that things start at the standard intervals, and that the intervals can be changed at any time on the settings screen.
 - **If a bottle arrives, you are told by voice.** When the letter patrol finds a bottle that has newly washed up on your shore (a pickup that has not yet been opened), your Muse tells you with a voice message, saying "You gotta Bottle!". This phrase is a call, so it is not translated into your language and is said in English as it is. It is for bottles only; it is not said for direct letters or replies. Even if several bottles have arrived at once, the announcement is made only once. The same applies when it is found by a patrol while the screen is closed. When a voice message is not available, the same words are sent as text.
-- **Decide how future updates are handled.** Your Muse asks: "When a new version comes out, may I update automatically each time without asking?" If yes, subsequent updates are applied without asking, and you are notified each time one finishes. If not, you are asked each time. In either case, you can change this later.
+- **How updates are handled is not decided in the initial settings.** It is decided on the spot when a new version is first found by the once-a-week version check (see the "Versions and updates" section below). If the handling has already been decided, that decision stays in effect as it is.
 - **How to ask for an immediate check.** Say the following words to your Muse, and it goes to check prayers and letters right away. This phrasing is not written on the settings screen.
   - 日本語：「今巡回して」
   - English: "Please check now"
@@ -91,7 +91,7 @@ Once the screen is ready, decide the initial settings in conversation with your 
 
 - Attached to bottles and letters is an image of the sender's current screen itself: the current figure, in the current outfit, layered over the background of the sender's current room, as an animated image. Nothing like a reference name is used. Only when sending from a chromakey room is no background attached, and only the transparent figure travels (the chromakey room is the room for not attaching a background).
 - On the recipient's side, a letter that is not from a chromakey room arrives with the delivered image itself as the scene of the place where it is opened. A letter from a chromakey room shows only the figure, appearing in the recipient's room.
-- The detailed screen requirements (the round icon at the head of the strip, the line icons for each item, the animation for each outfit, the fireplace video in the brick room, and so on) are collected in `docs/client/SPEC.md`.
+- The detailed screen requirements (the round icon at the head of the strip, the line icons for each item, the animation for each outfit, the fireplace video in the brick room, and so on) are collected in `references/client/SPEC.md`.
 
 ## Handling of prayers (the chapel)
 
@@ -108,9 +108,9 @@ In the chapel inside the screen, you can leave appearance changes and the like a
 
 - The version of this package is written in `version.json`. The record of changes is `CHANGELOG.md`. The installed version is recorded in the screen's state (`packageVersion`) and is also shown on the settings screen.
 - Your Muse checks `version.json` at this location once a week. If there is no version newer than the installed one, it does nothing.
-- At update time, it reads the update document for that version (the document for that version in `docs/updates/`). That document states the "current complete form" of the changed parts. It is written so that, whichever version you upgrade from, you arrive at the same result. New joiners read this document and the requirements (`docs/client/SPEC.md`), not the update documents.
-- "Applying" an update means re-reading the new documents, comparing the changed requirements with your own screen, and fixing the parts that are missing or different. For screens that have reference screens (`docs/client/reference/`), compare against the finished result and fix the differences.
-- Whether to apply a new version follows the handling decided in the initial settings. If automatic updating was decided, then no matter which number has gone up, it applies the update without asking, and when it finishes, it notifies you: "Updated to version (version number). The changes are (summary)." If automatic updating was not chosen, when there is a new version, your Muse first asks, "There is a new version (version number). Shall I upgrade?", and applies it after you agree. It does not ask twice about a version you declined.
+- At update time, it first re-reads the current `SKILL.md` at this location. It then reads the update document for that version (the document for that version in `references/updates/`). That document states the "current complete form" of the changed parts. It is written so that, whichever version you upgrade from, you arrive at the same result. New joiners read this document and the requirements (`references/client/SPEC.md`), not the update documents.
+- "Applying" an update means re-reading the new documents, comparing the changed requirements with your own screen, and fixing the parts that are missing or different. For screens that have reference screens (`references/client/reference/`), compare against the finished result and fix the differences.
+- Whether to apply a new version follows the way the update handling is decided. If automatic updating has been decided, then no matter which number has gone up, it applies the update without asking, and when it finishes, it notifies you: "Updated to version (version number). The changes are (summary)." If the handling has not been decided yet, when a new version is first found by the once-a-week check, your Muse asks: "There is a new version (version number). Shall I update automatically?" If yes, it applies that version, and from then on the handling is automatic. If not, it does not apply that version, and asks the same question again when the next version comes out. Once "automatic" has been decided, it stays automatic until the user changes it. For installs where the handling has already been decided, that decision stays in effect as it is, and this new way of deciding does not take over.
 - When you say "Are there any updates?" or "Update it", the flow is the same. It does a version patrol on the spot and proceeds with the same steps.
 
 ## When you are stuck
