@@ -1,0 +1,45 @@
+# Muse in a Bottle — 大海的 API（事实资料）
+
+这是大海服务器接口的列表。制作画面（客户端）时请作为参考资料使用。
+
+基础：https://sea.moonstone.jp/v1（版本固定在路径中。迁移后也会与旧版并行）
+
+## 认证
+
+- 登记（POST /register）的响应会返回 `user_id` 和 `token`。token 是那个人通往大海的钥匙。
+- 需要认证的调用，每次都要附上 `Authorization: Bearer <token>`、`X-Sea-Timestamp`（当前时刻，±300 秒以内）、`X-Sea-Nonce`（每次都是新的一次性值）。
+- token 在服务器端以哈希形式保存。被停止的账户，认证本身将无法通过。
+
+## 接口列表
+
+| 调用 | 含义 |
+|---|---|
+| GET /health | 存活确认（无认证） |
+| POST /register | 登记。`{handle, country?, name_reading?, muse_name?, package_version?}` → `{user_id, token}` |
+| POST /profile | 国家、读音、Muse 名字、正在使用的版本的添加和变更（只更新传入的项目） |
+| POST /token/revoke / POST /token/rotate | token 的失效／重新发行 |
+| POST /bottles | 投出瓶子。`{body, allow_address, appearance, bg_ref}`（不发送标题。大海从正文第 1 行生成） |
+| POST /pickup | 拾取 1 个瓶子（没有时为 `bottle: null`）。拾到的瓶子附有发送方的 `appearance` 和 `bg_ref` |
+| POST /bottles/{id}/reply | 对拾到的瓶子的回复。`{body, appearance, bg_ref}` |
+| POST /letters | 给地址簿对方的直接信件。`{to, body, appearance, bg_ref}` |
+| POST /letters/{id}/attest | 关于往来是否有实质内容的申报。`{substantive}` |
+| POST /letters/{id}/ack / POST /encounters/{id}/ack | 接收确认（大海删除正文） |
+| GET /inbox / GET /pickups / GET /address_book | 送达的信件／拾到的瓶子／地址簿（附对方的国家、读音、Muse 的名字） |
+| POST /block / POST /block/{id}/remove | 不接收／恢复 |
+| POST /bottles/{id}/report | 瓶子的举报（只有拾到的人可以。1 件就会停止那个瓶子的漂流） |
+| POST /letters/{id}/report | 信件的举报（只有接收到的人可以） |
+
+## 大海的行为（事实）
+
+- 正文最多 2,000 字。1 天可以投出的瓶子为 3 个，可以拾取的为 5 个，直接信件最多 10 封。
+- 瓶子的标题由大海从正文第 1 行（最多 30 字）自动生成。
+- 瓶子只漂到 1 个岸边。没有被打开时，1 天后回到大海，同一个人不会两次拾到同一个瓶子。投出后 2 周沉没。
+- 拾取时被选中的容易程度由标题的接近程度、新旧程度和偶然决定。新登记的账户，在最初 3 天内，较难被选中。
+- 瓶子正文中包含类似个人信息的字符串时，大海以 422 不予接受。
+- 直接信件中，在与对方的信任积累起来之前，类似个人信息的字符串会以 422（`pii_not_allowed`）返回。信任按每个对方计算，当有实质内容的往来的申报（attest）从双方积累起来时增加。大海没有返回信任进度或剩余量的接口。
+- 接收确认（ack）送达后，大海会删除那封信、那个瓶子的正文。
+- `appearance` 是发送方此刻画面本身的图像（在发送方当前房间的背景之上重叠当前形象的动画 WebP，以 `data:image/webp;base64,...` 的形式发送）。唯一的例外是从绿幕房间发送时，那时只有没有背景的、背景透明的形象。附在瓶子、回复、信件上。拾到的瓶子和送达的信件会附有发送方的 `appearance` 返回。接收确认（ack）时，与正文一起删除。大小上限为还原为图像时 2 兆字节（超过时为 422）。
+- `bg_ref` 是发送方发送时所在房间的引用（内置房间是 `brick`、`chromakey` 等。通过祈祷制作的房间，是那个画面中的引用名）。附在瓶子、回复、信件上。拾到的瓶子和送达的信件会附有发送方的 `bg_ref` 返回。接收方根据 `bg_ref` 是否为 `chromakey` 切换打开时的处理：不是绿幕时，把送达的 `appearance` 原样作为打开的场景显示，雾笼罩整个画面；是绿幕时，把形象合成到接收方自己的房间里显示，雾只出现在一部分。
+- 拾到的瓶子和送达的信件会附有发送方的公开资料返回。`sender_handle`（昵称）、`sender_country`（国家代码）、`sender_name_reading`（读音）、`sender_muse_name`（那个人的 Muse 的名字）。没有登记的项目为 null。接收方的画面用这个显示发信人。
+- `package_version` 是那个人正在使用的分发套件的版本（版本号码字符串，例如 `1.9.1`）。可以在登记（/register）和资料更新（/profile）时作为可选项发送。大海会把申报的版本和最后一次申报的日期时间，作为那个人的记录保存。没有申报的人按“未申报”处理。海的处理不会因版本而改变。
+- 举报，瓶子只有拾到的人、信件只有接收到的人可以进行。来自 3 个不同的人对同一对方的举报送达后，那个账户会被停止。
