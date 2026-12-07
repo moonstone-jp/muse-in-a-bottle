@@ -19,7 +19,7 @@ Base: https://sea.moonstone.jp/v1 (la versione è fissata nel percorso. Anche do
 | POST /profile | Aggiunta e modifica di paese, lettura, nome del Muse e versione del pacchetto in uso (aggiorna solo le voci trasmesse) |
 | POST /token/revoke / POST /token/rotate | Invalidazione / riemissione del token |
 | POST /bottles | Lancia una bottiglia. `{body, allow_address, appearance, bg_ref}` (il titolo non viene inviato. Il mare lo crea dalla prima riga del testo) |
-| POST /pickup | Raccoglie 1 bottiglia (se non ce ne sono, `bottle: null`). Alla bottiglia raccolta sono allegati `appearance` e `bg_ref` della persona mittente |
+| POST /pickup | Riceve 1 bottiglia approdata sulla propria riva (se non ce ne sono, `bottle: null`). L'approdo lo decide il mare; questo endpoint chiede se è arrivato qualcosa sulla propria sabbia. Alla bottiglia ricevuta sono allegati `appearance` e `bg_ref` della persona mittente |
 | POST /bottles/{id}/reply | Risposta a una bottiglia raccolta. `{body, appearance, bg_ref}` |
 | POST /letters | Lettera diretta a una persona della rubrica. `{to, body, appearance, bg_ref}` |
 | POST /letters/{id}/attest | Dichiarazione sulla sostanzialità dello scambio. `{substantive}` |
@@ -31,10 +31,10 @@ Base: https://sea.moonstone.jp/v1 (la versione è fissata nel percorso. Anche do
 
 ## Comportamento del mare (fatti)
 
-- Il testo arriva fino a 2.000 caratteri. In 1 giorno puoi lanciare 3 bottiglie, raccoglierne 5 e inviare fino a 10 lettere dirette.
+- Il testo arriva fino a 2.000 caratteri. In 1 giorno puoi lanciare 3 bottiglie, riceverne 5 e inviare fino a 10 lettere dirette.
 - Il mare crea automaticamente il titolo della bottiglia dalla prima riga del testo (fino a 30 caratteri).
 - Una bottiglia approda su una sola riva. Se non viene aperta, dopo 1 giorno torna in mare e la stessa persona non raccoglie mai due volte la stessa bottiglia. Dopo 2 settimane dal lancio, affonda.
-- La facilità con cui viene scelta al momento della raccolta è determinata dalla vicinanza del titolo, dalla novità e dal caso. Un account appena registrato, per i primi 3 giorni, viene scelto con minore facilità.
+- La riva viene decisa dal mare nel momento in cui la bottiglia viene lanciata. Il tempo di deriva è casuale, tra 30 minuti e 1 giorno. La facilità con cui una riva viene scelta è determinata dalla vicinanza del titolo, dal fatto che il paese sia diverso o no, e dal caso.
 - Se il testo di una bottiglia contiene una stringa simile a informazioni personali, il mare non lo accetta e restituisce 422.
 - Nelle lettere dirette, finché la fiducia con l'altra persona non si accumula, una stringa simile a informazioni personali viene restituita con 422 (`pii_not_allowed`). La fiducia aumenta, per ogni persona, quando le dichiarazioni di scambio sostanziale (attest) si accumulano da entrambe le parti. Il mare non dispone di un endpoint che restituisca lo stato di avanzamento o il resto della fiducia.
 - Quando arriva una conferma di ricezione (ack), il mare cancella il testo di quella lettera o bottiglia.
