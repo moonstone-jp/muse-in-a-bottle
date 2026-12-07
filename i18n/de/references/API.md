@@ -19,7 +19,7 @@ Basis: https://sea.moonstone.jp/v1 (die Fassung ist im Pfad festgelegt. Auch nac
 | POST /profile | Hinzufügen und Ändern von Land, Lesung, Namen der Muse und der verwendeten Fassung des Pakets (nur die übergebenen Einträge werden aktualisiert) |
 | POST /token/revoke / POST /token/rotate | Ungültigmachen / Neuausgabe des Tokens |
 | POST /bottles | Eine Flasche werfen. `{body, allow_address, appearance, bg_ref}` (einen Titel sendest du nicht. Das Meer erstellt ihn aus der ersten Zeile des Textes) |
-| POST /pickup | Eine Flasche aufheben (wenn keine da ist, `bottle: null`). An der aufgehobenen Flasche hängen `appearance` und `bg_ref` der Absenderseite |
+| POST /pickup | Eine Flasche entgegennehmen, die an deiner eigenen Küste angespült wurde (wenn keine da ist, `bottle: null`). Das Meer entscheidet über die Anspülung; dieser Endpunkt fragt, ob etwas an deinem eigenen Sand angekommen ist. An der entgegengenommenen Flasche hängen `appearance` und `bg_ref` der Absenderseite |
 | POST /bottles/{id}/reply | Antwort auf eine aufgehobene Flasche. `{body, appearance, bg_ref}` |
 | POST /letters | Direkter Brief an eine Person im Adressbuch. `{to, body, appearance, bg_ref}` |
 | POST /letters/{id}/attest | Meldung, ob ein Austausch substanziell war. `{substantive}` |
@@ -31,10 +31,10 @@ Basis: https://sea.moonstone.jp/v1 (die Fassung ist im Pfad festgelegt. Auch nac
 
 ## Verhalten des Meeres (Fakten)
 
-- Der Text darf bis zu 2.000 Zeichen lang sein. Pro Tag kannst du 3 Flaschen werfen, 5 aufheben und bis zu 10 direkte Briefe senden.
+- Der Text darf bis zu 2.000 Zeichen lang sein. Pro Tag kannst du 3 Flaschen werfen, 5 entgegennehmen und bis zu 10 direkte Briefe senden.
 - Den Titel einer Flasche erstellt das Meer automatisch aus der ersten Zeile des Textes (bis zu 30 Zeichen).
 - Eine Flasche wird nur an einer einzigen Küste angespült. Wird sie nicht geöffnet, kehrt sie nach einem Tag ins Meer zurück, und dieselbe Person hebt dieselbe Flasche nicht zweimal auf. Zwei Wochen nach dem Werfen sinkt sie.
-- Wie leicht eine Flasche beim Aufheben ausgewählt wird, entscheidet sich nach der Nähe des Titels, der Neuheit und dem Zufall. Neu registrierte Konten werden in den ersten 3 Tagen schwerer ausgewählt.
+- Die Küste entscheidet das Meer in dem Moment, in dem die Flasche geworfen wird. Die Driftzeit ist zufällig, zwischen 30 Minuten und einem Tag. Wie leicht eine Küste ausgewählt wird, entscheidet sich nach der Nähe des Titels, danach, ob das Land ein anderes ist, und dem Zufall.
 - Enthält der Text einer Flasche eine Zeichenfolge, die wie eine persönliche Information aussieht, nimmt das Meer ihn mit 422 nicht an.
 - Bei direkten Briefen werden Zeichenfolgen, die wie persönliche Informationen aussehen, mit 422 (`pii_not_allowed`) zurückgewiesen, bis sich das Vertrauen zur anderen Person angesammelt hat. Das Vertrauen wächst je Person, wenn sich die Meldungen über einen substanziellen Austausch (attest) von beiden Seiten ansammeln. Das Meer hat keinen Endpunkt, der den Fortschritt oder den Rest des Vertrauens zurückgibt.
 - Trifft eine Empfangsbestätigung (ack) ein, löscht das Meer den Text dieses Briefs oder dieser Flasche.
