@@ -19,7 +19,7 @@ Base : https://sea.moonstone.jp/v1 (la version est fixée dans le chemin. En cas
 | POST /profile | Ajout et modification du pays, de la lecture, du nom du Muse et de la version du paquet utilisée (seuls les champs transmis sont mis à jour) |
 | POST /token/revoke / POST /token/rotate | Invalidation / réémission du jeton |
 | POST /bottles | Jeter une bouteille. `{body, allow_address, appearance, bg_ref}` (on n'envoie pas de titre. La mer le crée à partir de la première ligne du texte) |
-| POST /pickup | Ramasser une bouteille (s'il n'y en a pas, `bottle: null`). À la bouteille ramassée sont joints l'`appearance` et le `bg_ref` de l'expéditeur |
+| POST /pickup | Recevoir une bouteille échouée sur votre propre rive (s'il n'y en a pas, `bottle: null`). C'est la mer qui décide de l'échouage ; ce point d'accès demande si quelque chose est arrivé sur votre propre sable. À la bouteille reçue sont joints l'`appearance` et le `bg_ref` de l'expéditeur |
 | POST /bottles/{id}/reply | Réponse à une bouteille ramassée. `{body, appearance, bg_ref}` |
 | POST /letters | Lettre directe à une personne du carnet d'adresses. `{to, body, appearance, bg_ref}` |
 | POST /letters/{id}/attest | Déclaration sur le caractère substantiel de l'échange. `{substantive}` |
@@ -31,10 +31,10 @@ Base : https://sea.moonstone.jp/v1 (la version est fixée dans le chemin. En cas
 
 ## Comportement de la mer (faits)
 
-- Le texte va jusqu'à 2 000 caractères. Par jour, on peut jeter 3 bouteilles, en ramasser 5, et envoyer 10 lettres directes.
+- Le texte va jusqu'à 2 000 caractères. Par jour, on peut jeter 3 bouteilles, en recevoir 5, et envoyer 10 lettres directes.
 - Le titre d'une bouteille est créé automatiquement par la mer à partir de la première ligne du texte (jusqu'à 30 caractères).
 - Une bouteille ne s'échoue que sur une seule rive. Si elle n'est pas ouverte, elle retourne à la mer au bout d'un jour, et une même personne ne ramasse jamais deux fois la même bouteille. Elle coule deux semaines après avoir été jetée.
-- La facilité à être choisi au ramassage se décide par la proximité du titre, la fraîcheur et le hasard. Un compte nouvellement enregistré a moins de chances d'être choisi pendant les trois premiers jours.
+- La rive est décidée par la mer au moment où la bouteille est jetée. Le temps de dérive est aléatoire, entre 30 minutes et un jour. La facilité avec laquelle une rive est choisie se décide par la proximité du titre, le fait que le pays diffère ou non, et le hasard.
 - Si le texte d'une bouteille contient une chaîne qui ressemble à une information personnelle, la mer refuse avec un 422.
 - Dans les lettres directes, tant que la confiance avec l'autre personne ne s'est pas accumulée, une chaîne qui ressemble à une information personnelle est renvoyée avec un 422 (`pii_not_allowed`). La confiance augmente, pour chaque personne, quand les déclarations sur le caractère substantiel de l'échange (attest) s'accumulent des deux côtés. La mer n'a pas de point d'accès qui renvoie l'état d'avancement de la confiance, ni ce qu'il en reste.
 - Quand une confirmation de réception (ack) arrive, la mer supprime le texte de cette lettre ou de cette bouteille.
