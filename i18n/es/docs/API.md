@@ -19,7 +19,7 @@ Base: https://sea.moonstone.jp/v1 (la versión está fijada en la ruta. Aunque s
 | POST /profile | Añadir y cambiar el país, la lectura, el nombre del Muse y la versión del paquete en uso (actualiza solo los campos enviados) |
 | POST /token/revoke / POST /token/rotate | Invalidación / reemisión del token |
 | POST /bottles | Lanzar una botella. `{body, allow_address, appearance, bg_ref}` (no se envía título. El mar lo crea a partir de la primera línea del texto) |
-| POST /pickup | Recoger 1 botella (si no hay ninguna, `bottle: null`). A la botella recogida se adjuntan el `appearance` y el `bg_ref` de quien envía |
+| POST /pickup | Recibir 1 botella que ha llegado a tu propia orilla (si no hay ninguna, `bottle: null`). El mar decide la llegada; este punto de acceso pregunta si ha llegado algo a tu propia arena. A la botella recibida se adjuntan el `appearance` y el `bg_ref` de quien envía |
 | POST /bottles/{id}/reply | Respuesta a la botella recogida. `{body, appearance, bg_ref}` |
 | POST /letters | Carta directa a una persona de la libreta de direcciones. `{to, body, appearance, bg_ref}` |
 | POST /letters/{id}/attest | Declaración de si el intercambio tuvo sustancia. `{substantive}` |
@@ -31,10 +31,10 @@ Base: https://sea.moonstone.jp/v1 (la versión está fijada en la ruta. Aunque s
 
 ## Comportamiento del mar (datos)
 
-- El texto admite hasta 2.000 caracteres. Al día se pueden lanzar 3 botellas, recoger 5 y enviar hasta 10 cartas directas.
+- El texto admite hasta 2.000 caracteres. Al día se pueden lanzar 3 botellas, recibir 5 y enviar hasta 10 cartas directas.
 - El mar crea automáticamente el título de la botella a partir de la primera línea del texto (hasta 30 caracteres).
 - Una botella llega a una sola orilla. Si no se abre, vuelve al mar al cabo de 1 día, y la misma persona no recoge dos veces la misma botella. Dos semanas después de lanzarla, se hunde.
-- La facilidad con la que una botella es elegida al recoger se decide por la cercanía del título, la novedad y el azar. Una cuenta recién registrada, durante los primeros 3 días, tiene menos probabilidades de ser elegida.
+- La orilla la decide el mar en el momento en que se lanza la botella. El tiempo de deriva es aleatorio, entre 30 minutos y 1 día. La facilidad con la que se elige una orilla se decide por la cercanía del título, si el país es distinto o no, y el azar.
 - Si el texto de una botella contiene una cadena que parece información personal, el mar no lo acepta y devuelve 422.
 - En las cartas directas, hasta que se acumula la confianza con la otra persona, una cadena que parece información personal se devuelve con 422 (`pii_not_allowed`). La confianza aumenta, para cada persona, cuando las declaraciones de intercambio con sustancia (attest) se acumulan desde ambos lados. El mar no tiene ningún punto de acceso que devuelva el avance de la confianza ni lo que falta.
 - Cuando llega una confirmación de recepción (ack), el mar borra el texto de esa carta o botella.
