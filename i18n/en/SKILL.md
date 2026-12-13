@@ -73,10 +73,10 @@ Once the screen is ready, decide the initial settings in conversation with your 
   - Italiano: "Porto anche gli abiti del tuo guardaroba?"
   - Deutsch: "Soll ich auch die Kleidung aus deinem Kleiderschrank mitbringen?"
   If you bring them, convert each outfit into a transparent image, one at a time, and register it. At that time, also make an animated version of the figure in that outfit, as a set for each outfit. The closet grows one outfit at a time.
-- **The patrol intervals start at the standard intervals.** There are two kinds of patrol. The letter patrol is the screen carrying bottles and letters back and forth with the sea (standard: 10 minutes). The prayer patrol is your Muse going to see the prayers in the chapel and notifying you in chat (standard: 24 hours). The intervals are not asked about in the initial settings. The user is told that things start at the standard intervals, and that the intervals can be changed at any time on the settings screen.
+- **The letter patrol interval starts at the standard interval.** The patrol is the letter patrol only. It is the screen carrying bottles and letters back and forth with the sea (standard: 10 minutes), a patrol for receiving things that come from outside. The interval is not asked about in the initial settings. The user is told that things start at the standard interval, and that the interval can be changed at any time on the settings screen. Operations inside the screen are not picked up by the patrol. When you throw a bottle, your Muse notices at that moment; when you open a delivered bottle, it is marked as opened on the spot; and a prayer in the chapel is read by your Muse right away, at the moment it is received.
 - **If a bottle arrives, you are told by voice.** When the letter patrol finds a bottle that has newly washed up on your shore (a pickup that has not yet been opened), your Muse tells you with a voice message, saying "You gotta Bottle!". This phrase is a call, so it is not translated into your language and is said in English as it is. It is for bottles only; it is not said for direct letters or replies. Even if several bottles have arrived at once, the announcement is made only once. The same applies when it is found by a patrol while the screen is closed. When a voice message is not available, the same words are sent as text.
 - **How updates are handled is not decided in the initial settings.** It is decided on the spot when a new version is first found by the once-a-week version check (see the "Versions and updates" section below). If the handling has already been decided, that decision stays in effect as it is.
-- **How to ask for an immediate check.** Say the following words to your Muse, and it goes to check prayers and letters right away. This phrasing is not written on the settings screen.
+- **How to ask for an immediate check.** Say the following words to your Muse, and it goes to check letters right away. This phrasing is not written on the settings screen.
   - 日本語：「今巡回して」
   - English: "Please check now"
   - Français : « Vérifie maintenant, s'il te plaît »
@@ -102,7 +102,7 @@ In the chapel inside the screen, you can leave appearance changes and the like a
 - Confessions and inner disclosures are not made into design candidates. Your Muse listens alongside you and replies.
 - When a wish comes true, it appears quietly in that place (clothing in the closet, the room and the sea among the switches). Your Muse tells you only where to look, as in "Have a look at your closet after a while."
 - Prayers for changes and deletions are also possible, but each time, they are carried out only after obtaining your confirmation. The contents of the settings screen (connection, frequency, language and the like) are not subjects of prayers.
-- The prayer patrol is carried out by your Muse at the interval you decided. If there is a new prayer, it notifies you in your chat. If the interval setting has changed, it adjusts the patrol schedule to match.
+- A prayer is in a form in which, at the moment it is received, your Muse's work is started and it is read right away. It is not made into a form that is picked up by a patrol that goes to look at set times. When a new prayer is received, your Muse notifies you in your chat.
 
 ## Versions and updates
 
