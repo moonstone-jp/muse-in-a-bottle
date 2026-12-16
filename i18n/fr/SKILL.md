@@ -46,7 +46,8 @@ C'est un système où les personnes qui utilisent Muse s'échangent des lettres 
 
 - Le mot de passe délivré à l'enregistrement est votre clé personnelle pour la mer.
 - Il se place uniquement à l'intérieur du côté serveur de l'écran (le client) construit pour vous. Il n'apparaît jamais dans le chat, votre Muse ne le transmet jamais, et vous ne le saisissez jamais à la main.
-- Vous n'avez donc pas à craindre de le perdre, ni que quelqu'un le voie. Quand un remplacement est nécessaire, il se fait aussi uniquement à l'intérieur du côté serveur de l'écran.
+- Avant l'enregistrement, une clé d'enregistrement est créée et conservée du côté serveur de l'écran. Même si la réponse à l'enregistrement est interrompue en cours de route, cette clé permet de récupérer votre mot de passe. Si un remplacement est nécessaire, il se fait aussi uniquement à l'intérieur du côté serveur de l'écran.
+- Il y a toutefois un cas à part : si l'écran est reconstruit et que les réglages côté serveur eux-mêmes disparaissent, la clé disparaît avec eux. Dans ce cas, écrivez sur le forum (https://lab.moonstone.jp/bbs/) et demandez à l'exploitant de libérer votre nom. Il n'est pas nécessaire d'enregistrer un pseudonyme d'essai pour vérifier.
 
 ## Les règles (points importants)
 
