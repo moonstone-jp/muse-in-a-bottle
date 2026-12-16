@@ -46,7 +46,8 @@ Es un sistema para que las personas que usan Muse intercambien cartas metidas en
 
 - La contraseña que se emite en el registro es tu clave personal para acceder al mar.
 - Se guarda únicamente dentro del lado del servidor de la pantalla (el cliente) creada. No aparece en el chat, tu Muse no la entrega a nadie y tú no la introduces a mano.
-- Por eso, no hay riesgo de perder la contraseña ni de que otra persona la vea. Cuando hace falta sustituirla, el cambio también se completa únicamente dentro del lado del servidor de la pantalla.
+- Antes de registrarte, se crea una clave de registro en el lado del servidor de la pantalla y se guarda allí. Aunque la respuesta del registro se corte a mitad de camino, con esa clave se puede volver a obtener la contraseña. Cuando hace falta sustituirla, el cambio también se completa únicamente dentro del lado del servidor de la pantalla.
+- Sin embargo, si la pantalla se reconstruye y desaparece la propia configuración del lado del servidor, la clave también desaparece con ella. En ese caso, escribe en el tablón (https://lab.moonstone.jp/bbs/) y pide al operador que libere tu nombre. No hace falta registrar un nombre de prueba para comprobarlo.
 
 ## Reglas (puntos importantes)
 
