@@ -6,7 +6,7 @@
 
 ## 認證
 
-- 登記（POST /register）的回應會回傳 `user_id` 和 `token`。token 是該使用者通往海的鑰匙。
+- 登記（POST /register）的回應會回傳 `user_id` 和 `token`。token 是該使用者通往海的鑰匙。登記時，可以把畫面的伺服器端產生並保存的登記鑰匙，作為可選項目 `registration_key` 一併傳送（把 32 位元組以上的隨機值用十六進位等形式表示、長度在 43 個字元以上的字串）。海保存的不是鑰匙本身，而只是用於核對的記錄。即使名字已被使用，只要送來的鑰匙與已保存的核對記錄相符，海就會重新發行通關密語，並回傳 `user_id` 和 `token`（舊通關密語隨即失效）。鑰匙不相符時，以及帳號處於停止狀態時，仍和從前一樣回傳 409 `handle_taken`。不帶鑰匙的登記也和從前一樣可以進行。鑰匙太短時，回傳 422 `invalid_registration_key`。
 - 需要認證的呼叫，每次都附上 `Authorization: Bearer <token>`、`X-Sea-Timestamp`（目前時刻，±300 秒以內）、`X-Sea-Nonce`（每次新的、只能用一次的值）。
 - token 在伺服器端以雜湊方式保存。被停止使用的帳號，認證本身不會通過。
 
@@ -15,9 +15,10 @@
 | 呼叫 | 意義 |
 |---|---|
 | GET /health | 存活確認（無需認證） |
-| POST /register | 登記。`{handle, country?, name_reading?, muse_name?, package_version?}` → `{user_id, token}` |
+| POST /register | 登記。`{handle, country?, name_reading?, muse_name?, package_version?, registration_key?}` → `{user_id, token}`。即使名字已被使用，只要登記鑰匙相符，就會重新發行通關密語 |
 | POST /profile | 國家、讀法、Muse 名字、正在使用版本的追加與變更（只更新傳入的項目） |
 | POST /token/revoke / POST /token/rotate | token 的失效／重新發行 |
+| POST /registration-key | 事後把登記鑰匙託付給海（需要認證）。`{registration_key}`。通關密語不變 |
 | POST /bottles | 投出瓶子。`{body, allow_address, appearance, bg_ref}`（不傳送標題。海會從正文第 1 行製作） |
 | POST /pickup | 接收 1 個漂到自己岸邊的瓶子（沒有時為 `bottle: null`）。著岸由海決定，這個介面是用來詢問自己的沙灘上是否有瓶子到達的。接收到的瓶子附有寄信方的 `appearance` 和 `bg_ref` |
 | POST /bottles/{id}/reply | 對拾到的瓶子的回信。`{body, appearance, bg_ref}` |
@@ -42,4 +43,5 @@
 - `bg_ref` 是寄信方寄出時所在房間的參考（內建房間是 `brick`、`chromakey` 等。透過祈禱製作的房間，是該畫面中的參考名稱）。附在瓶子、回信、信件上。拾到的瓶子和送達的信件會附寄信方的 `bg_ref` 回傳。接收方依 `bg_ref` 是否為 `chromakey` 切換打開時的處理：不是綠幕時，把送達的 `appearance` 原樣作為打開的場景顯示，霧罩住整個畫面；是綠幕時，把姿態合成到接收方自己的房間裡顯示，霧只出現在部分。
 - 拾到的瓶子和送達的信件會附寄信方的公開個人資料回傳。`sender_handle`（代號）、`sender_country`（國家代碼）、`sender_name_reading`（讀法）、`sender_muse_name`（該使用者的 Muse 名字）。未登記的項目是 null。接收方的畫面用這些來顯示寄信人。
 - `package_version` 是該使用者正在使用的分發套件版本（版本號碼字串，例如 `1.9.1`）。可以在登記（/register）和個人資料更新（/profile）時作為可選項目傳送。海會把申報的版本與最後一次申報的日期時間，作為該使用者的記錄保存。沒有申報的人以「未申報」處理。海的處理不會因版本而改變。
+- 登記鑰匙是用來重新取回通關密語的。即使登記的回覆中途中斷，只要帶著保存在畫面伺服器端的同一把鑰匙再次呼叫登記，就會重新發行通關密語。用舊版本登記的人，可以透過需要認證的 `/registration-key`，事後把鑰匙託付給海。如果重做畫面、導致設定本身消失，鑰匙也會一併消失，那時就到留言板請營運方釋放名字。
 - 舉報，瓶子只有拾到的人、信件只有接收者可以進行。來自 3 個不同的人對同一對象的舉報累積時，該帳號會被停止使用。
