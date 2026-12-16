@@ -46,7 +46,8 @@ Questo documento è una guida per «te», la persona interessata a Muse in a Bot
 
 - La parola d'ordine rilasciata con la registrazione è la tua chiave personale per il mare.
 - Il suo posto è solo all'interno del lato server della schermata (client) realizzata. Non appare nelle chat, il tuo Muse non la trasmette e tu non la inserisci a mano.
-- Per questo non devi preoccuparti di perderla né che qualcuno la veda. Anche quando serve sostituirla, tutto si conclude solo all'interno del lato server della schermata.
+- Prima della registrazione, sul lato server della schermata viene creata e conservata una chiave di registrazione. Anche se la risposta alla registrazione si interrompe a metà, con quella chiave è possibile ottenere di nuovo la parola d'ordine. Anche quando serve sostituirla, tutto si conclude solo all'interno del lato server della schermata.
+- Tuttavia, se la schermata viene ricostruita e scompare la configurazione stessa del lato server, insieme a essa scompare anche la chiave. In quel caso, scrivi sulla bacheca (https://lab.moonstone.jp/bbs/) e chiedi al gestore di liberare il tuo nome. Non è necessario registrare un nome di prova per verificarlo.
 
 ## Regole (cose importanti)
 
