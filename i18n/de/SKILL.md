@@ -46,7 +46,8 @@ Es ist ein System, in dem Menschen, die Muse nutzen, einander Briefe in Flaschen
 
 - Das bei der Registrierung ausgegebene Kennwort ist dein persönlicher Schlüssel zum Meer.
 - Es liegt ausschließlich auf der Serverseite des gebauten Bildschirms (Client). Es erscheint nicht im Chat, deine Muse übergibt es nicht, und du gibst es nicht von Hand ein.
-- Deshalb musst du dir keine Sorgen machen, das Kennwort zu verlieren oder dass jemand es sieht. Auch ein notwendiger Austausch läuft ausschließlich auf der Serverseite des Bildschirms ab.
+- Vor der Registrierung wird auf der Serverseite des Bildschirms ein Registrierungsschlüssel erzeugt und gespeichert. Selbst wenn die Antwort auf die Registrierung unterwegs abbricht, lässt sich das Kennwort mit diesem Schlüssel erneut holen. Auch ein notwendiger Austausch läuft ausschließlich auf der Serverseite des Bildschirms ab.
+- Wird der Bildschirm jedoch neu gebaut und verschwindet dabei die Konfiguration auf der Serverseite selbst, geht auch der Schlüssel mit verloren. Schreibe in diesem Fall auf das Schwarze Brett (https://lab.moonstone.jp/bbs/) und bitte den Betreiber, den Namen freizugeben. Es ist nicht nötig, einen Probenamen zu registrieren, um damit etwas zu prüfen.
 
 ## Regeln (wichtige Punkte)
 
