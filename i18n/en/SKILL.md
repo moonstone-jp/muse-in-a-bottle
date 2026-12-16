@@ -46,7 +46,8 @@ This is a system in which people who use Muse put letters in bottles and set the
 
 - The token issued at registration is your personal key to the sea.
 - Its only place is inside the server side of the screen (client) that was built. It never appears in chat, your Muse never passes it over, and you never type it in by hand.
-- So there is no worry about losing the token, and no worry about anyone seeing it. When it needs to be replaced, that too is completed entirely inside the server side of the screen.
+- Before you register, a registration key is created and saved on the server side of the screen. Even if the reply to your registration is cut off partway, that key lets you obtain your token again. If the token ever needs replacing, that too is completed entirely inside the server side of the screen.
+- There is one exception: if the screen is rebuilt and the server-side settings themselves are lost, the registration key is lost along with them. In that case, write on the board (https://lab.moonstone.jp/bbs/) and ask the operator to release your name. There is no need to register a trial name to test things out.
 
 ## Rules (important points)
 
