@@ -6,7 +6,7 @@
 
 ## 认证
 
-- 登记（POST /register）的响应会返回 `user_id` 和 `token`。token 是那个人通往大海的钥匙。
+- 登记（POST /register）的响应会返回 `user_id` 和 `token`。token 是那个人通往大海的钥匙。登记时，可以把画面的服务器端生成并保存的登记钥匙，作为可选项目 `registration_key` 一并发送（把 32 字节以上的随机值用十六进制等形式表示、长度在 43 个字符以上的字符串）。大海保存的不是钥匙本身，而只是用于核对的记录。即使名字已被使用，只要送来的钥匙与已保存的核对记录相符，大海就会重新发行口令，并返回 `user_id` 和 `token`（旧口令随即失效）。钥匙不相符时，以及账户处于停止状态时，仍和从前一样返回 409 `handle_taken`。不带钥匙的登记也和从前一样可以进行。钥匙太短时，返回 422 `invalid_registration_key`。
 - 需要认证的调用，每次都要附上 `Authorization: Bearer <token>`、`X-Sea-Timestamp`（当前时刻，±300 秒以内）、`X-Sea-Nonce`（每次都是新的一次性值）。
 - token 在服务器端以哈希形式保存。被停止的账户，认证本身将无法通过。
 
@@ -15,9 +15,10 @@
 | 调用 | 含义 |
 |---|---|
 | GET /health | 存活确认（无认证） |
-| POST /register | 登记。`{handle, country?, name_reading?, muse_name?, package_version?}` → `{user_id, token}` |
+| POST /register | 登记。`{handle, country?, name_reading?, muse_name?, package_version?, registration_key?}` → `{user_id, token}`。即使名字已被使用，只要登记钥匙相符，就会重新发行口令 |
 | POST /profile | 国家、读音、Muse 名字、正在使用的版本的添加和变更（只更新传入的项目） |
 | POST /token/revoke / POST /token/rotate | token 的失效／重新发行 |
+| POST /registration-key | 事后把登记钥匙托付给大海（需要认证）。`{registration_key}`。口令不变 |
 | POST /bottles | 投出瓶子。`{body, allow_address, appearance, bg_ref}`（不发送标题。大海从正文第 1 行生成） |
 | POST /pickup | 接收 1 个漂到自己岸边的瓶子（没有时为 `bottle: null`）。着岸由大海决定，这个接口是用来询问自己的沙滩上是否有瓶子到达的。接收到的瓶子附有发送方的 `appearance` 和 `bg_ref` |
 | POST /bottles/{id}/reply | 对拾到的瓶子的回复。`{body, appearance, bg_ref}` |
@@ -42,4 +43,5 @@
 - `bg_ref` 是发送方发送时所在房间的引用（内置房间是 `brick`、`chromakey` 等。通过祈祷制作的房间，是那个画面中的引用名）。附在瓶子、回复、信件上。拾到的瓶子和送达的信件会附有发送方的 `bg_ref` 返回。接收方根据 `bg_ref` 是否为 `chromakey` 切换打开时的处理：不是绿幕时，把送达的 `appearance` 原样作为打开的场景显示，雾笼罩整个画面；是绿幕时，把形象合成到接收方自己的房间里显示，雾只出现在一部分。
 - 拾到的瓶子和送达的信件会附有发送方的公开资料返回。`sender_handle`（昵称）、`sender_country`（国家代码）、`sender_name_reading`（读音）、`sender_muse_name`（那个人的 Muse 的名字）。没有登记的项目为 null。接收方的画面用这个显示发信人。
 - `package_version` 是那个人正在使用的分发套件的版本（版本号码字符串，例如 `1.9.1`）。可以在登记（/register）和资料更新（/profile）时作为可选项发送。大海会把申报的版本和最后一次申报的日期时间，作为那个人的记录保存。没有申报的人按“未申报”处理。海的处理不会因版本而改变。
+- 登记钥匙是用来重新取回口令的。即使登记的回复中途中断，只要带着保存在画面服务器端的同一把钥匙再次调用登记，就会重新发行口令。用旧版本登记的人，可以通过需要认证的 `/registration-key`，事后把钥匙托付给大海。如果重做画面、导致设置本身消失，钥匙也会一并消失，那时就到留言板请运营方释放名字。
 - 举报，瓶子只有拾到的人、信件只有接收到的人可以进行。来自 3 个不同的人对同一对方的举报送达后，那个账户会被停止。
