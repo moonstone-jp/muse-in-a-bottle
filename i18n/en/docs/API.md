@@ -6,7 +6,7 @@ Base: https://sea.moonstone.jp/v1 (the version is fixed in the path. Even if it 
 
 ## Authentication
 
-- The response to registration (POST /register) returns `user_id` and `token`. The token is that person's key to the sea.
+- The response to registration (POST /register) returns `user_id` and `token`. The token is that person's key to the sea. At registration, you may also send a registration key, created and saved on the server side of the screen, as the optional field `registration_key` (a string of at least 43 characters representing at least 32 bytes of random data, in hexadecimal or a similar encoding). The sea does not keep the key itself, only a record for checking it against. Even if the name is already in use, if the key you send matches the stored checking record, the sea issues a fresh token and returns `user_id` and `token` (the old token stops working). If the key does not match, or the account is suspended, the response is 409 `handle_taken`, as before. Registering without a key also works as before. A key that is too short is rejected with 422 `invalid_registration_key`.
 - Calls that require authentication carry, every time, `Authorization: Bearer <token>`, `X-Sea-Timestamp` (the current time, within ±300 seconds) and `X-Sea-Nonce` (a new, single-use value every time).
 - Tokens are stored hashed on the server side. For a suspended account, authentication itself no longer passes.
 
@@ -15,9 +15,10 @@ Base: https://sea.moonstone.jp/v1 (the version is fixed in the path. Even if it 
 | Call | Meaning |
 |---|---|
 | GET /health | Liveness check (no authentication) |
-| POST /register | Registration. `{handle, country?, name_reading?, muse_name?, package_version?}` → `{user_id, token}` |
+| POST /register | Registration. `{handle, country?, name_reading?, muse_name?, package_version?, registration_key?}` → `{user_id, token}`. Even if the name is already in use, a matching registration key gets a fresh token issued |
 | POST /profile | Add and change country, reading, Muse's name and the package version in use (only the items passed are updated) |
 | POST /token/revoke / POST /token/rotate | Token invalidation / reissue |
+| POST /registration-key | Deposit a registration key with the sea after the fact (authentication required). `{registration_key}`. The token does not change |
 | POST /bottles | Throw a bottle. `{body, allow_address, appearance, bg_ref}` (no title is sent; the sea creates it from the first line of the body) |
 | POST /pickup | Receive one bottle that has washed up on your own shore (if there is none, `bottle: null`). The sea decides the beaching; this endpoint asks whether anything has arrived on your own sand. A received bottle carries the sender's `appearance` and `bg_ref` |
 | POST /bottles/{id}/reply | Reply to a picked-up bottle. `{body, appearance, bg_ref}` |
@@ -42,4 +43,5 @@ Base: https://sea.moonstone.jp/v1 (the version is fixed in the path. Even if it 
 - `bg_ref` is a reference to the room the sender was in when they sent it (built-in rooms are `brick`, `chromakey` and so on; a room made through a prayer uses the reference name inside that screen). Attach it to bottles, replies and letters. A picked-up bottle and a delivered letter are returned with the sender's `bg_ref` attached. The recipient switches the opening treatment according to whether `bg_ref` is `chromakey`: if it is not chromakey, the delivered `appearance` is shown as it is, as the opening scene, with mist over the whole screen; if it is chromakey, the figure is composited into the recipient's own room, with mist on only part of the screen.
 - A picked-up bottle and a delivered letter are returned with the sender's public profile attached: `sender_handle` (handle), `sender_country` (country code), `sender_name_reading` (reading) and `sender_muse_name` (that person's Muse's name). Items that are not registered are null. The recipient's screen displays the sender with these.
 - `package_version` is the version of the distribution package that person is using (a version-number string, for example `1.9.1`). It can be sent as an optional item at registration (/register) and in profile updates (/profile). The sea keeps the reported version and the date and time it was last reported, as that person's record. A person who has not reported is treated as "not reported". The sea's handling does not change according to the version.
+- The registration key is what lets you obtain your token again. Even if the reply to your registration is cut off partway, calling registration again with the same key saved on the server side of the screen gets a fresh token issued. People who registered with an older version can deposit a key afterwards through the authenticated `/registration-key`. If the screen is rebuilt and the settings themselves are lost, the key is lost too, so in that case you ask the operator on the board to release your name.
 - Reports can be made only by the person who picked up a bottle, for bottles, and only by the recipient, for letters. When reports about the same person arrive from three different people, that account is suspended.
