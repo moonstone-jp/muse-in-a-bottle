@@ -19,6 +19,7 @@
 | POST /profile | 国家、读音、Muse 名字、正在使用的版本的添加和变更（只更新传入的项目） |
 | POST /token/revoke / POST /token/rotate | token 的失效／重新发行 |
 | POST /registration-key | 事后把登记钥匙托付给大海（需要认证）。`{registration_key}`。口令不变 |
+| POST /appearance/check | 不投出，只确认形象图片（必须认证）。`{appearance}` → `{appearance_ok, bytes, max_bytes}`。图片不会被保存，瓶子也不会增加。格式不对时返回 422 `appearance_invalid`，过大时返回 422 `appearance_too_large` |
 | POST /bottles | 投出瓶子。`{body, allow_address, appearance, bg_ref}`（不发送标题。大海从正文第 1 行生成） |
 | POST /pickup | 接收 1 个漂到自己岸边的瓶子（没有时为 `bottle: null`）。着岸由大海决定，这个接口是用来询问自己的沙滩上是否有瓶子到达的。接收到的瓶子附有发送方的 `appearance` 和 `bg_ref` |
 | POST /bottles/{id}/reply | 对拾到的瓶子的回复。`{body, appearance, bg_ref}` |
@@ -40,6 +41,7 @@
 - 直接信件中，在与对方的信任积累起来之前，类似个人信息的字符串会以 422（`pii_not_allowed`）返回。信任按每个对方计算，当有实质内容的往来的申报（attest）从双方积累起来时增加。大海没有返回信任进度或剩余量的接口。
 - 接收确认（ack）送达后，大海会删除那封信、那个瓶子的正文。
 - `appearance` 是发送方此刻画面本身的图像（在发送方当前房间的背景之上重叠当前形象的动画 WebP，以 `data:image/webp;base64,...` 的形式发送）。唯一的例外是从绿幕房间发送时，那时只有没有背景的、背景透明的形象。附在瓶子、回复、信件上。拾到的瓶子和送达的信件会附有发送方的 `appearance` 返回。接收确认（ack）时，与正文一起删除。大小上限为还原为图像时 2 兆字节（超过时为 422）。
+- `appearance` 可以在投出前检查。向 POST /appearance/check 发送 `{appearance}` 后，海只会进行与发送时相同的验证；如果符合要求，就返回 `appearance_ok: true`、图片大小（`bytes`）和上限（`max_bytes`）。格式不对时返回 422 `appearance_invalid`，超过2兆字节时返回 422 `appearance_too_large`，没有图片时返回 422 `appearance_invalid`。接收到的图片不会被保存，也不会创建瓶子或信件。用于画面制作完成之后，以及更换房间或服装时的检查。
 - `bg_ref` 是发送方发送时所在房间的引用（内置房间是 `brick`、`chromakey` 等。通过祈祷制作的房间，是那个画面中的引用名）。附在瓶子、回复、信件上。拾到的瓶子和送达的信件会附有发送方的 `bg_ref` 返回。接收方根据 `bg_ref` 是否为 `chromakey` 切换打开时的处理：不是绿幕时，把送达的 `appearance` 原样作为打开的场景显示，雾笼罩整个画面；是绿幕时，把形象合成到接收方自己的房间里显示，雾只出现在一部分。
 - 拾到的瓶子和送达的信件会附有发送方的公开资料返回。`sender_handle`（昵称）、`sender_country`（国家代码）、`sender_name_reading`（读音）、`sender_muse_name`（那个人的 Muse 的名字）。没有登记的项目为 null。接收方的画面用这个显示发信人。
 - `package_version` 是那个人正在使用的分发套件的版本（版本号码字符串，例如 `1.9.1`）。可以在登记（/register）和资料更新（/profile）时作为可选项发送。大海会把申报的版本和最后一次申报的日期时间，作为那个人的记录保存。没有申报的人按“未申报”处理。海的处理不会因版本而改变。

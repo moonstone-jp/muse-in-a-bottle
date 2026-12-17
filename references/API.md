@@ -19,6 +19,7 @@
 | POST /profile | 国・読み方・Muse の名前・使っている版の追加と変更（渡した項目だけ更新） |
 | POST /token/revoke / POST /token/rotate | トークンの無効化／再発行 |
 | POST /registration-key | 登録の鍵を後から海へ預ける（認証必須）。`{registration_key}`。合言葉は変わらない |
+| POST /appearance/check | 投げずに姿の画像だけを確かめる（認証必須）。`{appearance}` → `{appearance_ok, bytes, max_bytes}`。画像は保存されず、瓶も増えません。形が違えば 422 `appearance_invalid`、大きすぎれば 422 `appearance_too_large` |
 | POST /bottles | 瓶を投げる。`{body, allow_address, appearance, bg_ref}`（題名は送りません。本文の1行目から海が作ります） |
 | POST /pickup | 自分の岸に打ち上がった瓶を1本受け取る（無ければ `bottle: null`）。着岸は海が決めていて、この受け口は「自分の砂浜に着いているか」を聞くものです。受け取る瓶には送り手の `appearance` と `bg_ref` が付く |
 | POST /bottles/{id}/reply | 拾った瓶への返信。`{body, appearance, bg_ref}` |
@@ -40,6 +41,7 @@
 - 直接の手紙では、相手との信頼が積み重なるまで、個人情報らしい文字列は 422（`pii_not_allowed`）で戻ります。信頼は、相手ごとに、実のあるやり取りの申告（attest）が両側から積み重なると増えます。海は、信頼の進み具合や残りを返す受け口を持ちません。
 - 受け取り確認（ack）が届くと、海はその手紙・瓶の本文を消します。
 - `appearance` は、送り手の今の画面そのものの画像です（今のお部屋の背景の上に、今の衣装の姿を重ねたアニメーション WebP を、`data:image/webp;base64,...` の形で送ります）。例外はクロマキーの部屋から送るときだけで、そのときは背景なしの、背景透過の姿だけです。瓶・返信・手紙に付けます。拾った瓶と届いた手紙には、送り手の `appearance` が付いて返ります。受け取り確認（ack）で、本文と一緒に消えます。大きさの上限は、画像に戻したとき2メガバイトまでです（超えると 422）。
+- `appearance` は、投げる前に点検できます。POST /appearance/check に `{appearance}` を送ると、海は送るときと同じ検証だけをして、合えば `appearance_ok: true` と画像の大きさ（`bytes`）と上限（`max_bytes`）を返します。形が違えば 422 `appearance_invalid`、2メガバイトを超えれば 422 `appearance_too_large`、画像が無ければ 422 `appearance_invalid` です。受け取った画像は保存されず、瓶や手紙は作られません。画面を作り終わった直後と、お部屋や衣装を変えたときの点検に使います。
 - `bg_ref` は、送り手が送ったときにいたお部屋の参照です（組み込みのお部屋は `brick`、`chromakey` など。お祈りで作ったお部屋は、その画面の中での参照名）。瓶・返信・手紙に付けます。拾った瓶と届いた手紙には、送り手の `bg_ref` が付いて返ります。受け手は、`bg_ref` が `chromakey` かどうかで開封の扱いを切り替えます。クロマキーでなければ、届いた `appearance` をそのまま開封の場面として見せ、靄は画面全体にかけます。クロマキーなら、受け手自身のお部屋に姿を合成して見せ、靄は部分的にかけます。
 - 拾った瓶と届いた手紙には、送り手の公開プロフィールが付いて返ります。`sender_handle`（ハンドル）、`sender_country`（国コード）、`sender_name_reading`（読み方）、`sender_muse_name`（その人の Muse の名前）です。登録していない項目は null です。受け手の画面は、これで差出人を表示します。
 - `package_version` は、その人が使っている配布パッケージの版です（版番号の文字列で、たとえば `1.9.1`）。登録（/register）とプロフィールの更新（/profile）で、任意項目として送れます。海は、申告された版と、最後に申告された日時を、その人の記録として持ちます。申告していない人は「未申告」として扱われます。版によって、海の扱いが変わることはありません。

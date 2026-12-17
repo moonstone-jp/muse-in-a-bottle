@@ -19,6 +19,7 @@
 | POST /profile | 國家、讀法、Muse 名字、正在使用版本的追加與變更（只更新傳入的項目） |
 | POST /token/revoke / POST /token/rotate | token 的失效／重新發行 |
 | POST /registration-key | 事後把登記鑰匙託付給海（需要認證）。`{registration_key}`。通關密語不變 |
+| POST /appearance/check | 不投出，只確認形象圖片（必須認證）。`{appearance}` → `{appearance_ok, bytes, max_bytes}`。圖片不會被保存，瓶子也不會增加。格式不對時回傳 422 `appearance_invalid`，過大時回傳 422 `appearance_too_large` |
 | POST /bottles | 投出瓶子。`{body, allow_address, appearance, bg_ref}`（不傳送標題。海會從正文第 1 行製作） |
 | POST /pickup | 接收 1 個漂到自己岸邊的瓶子（沒有時為 `bottle: null`）。著岸由海決定，這個介面是用來詢問自己的沙灘上是否有瓶子到達的。接收到的瓶子附有寄信方的 `appearance` 和 `bg_ref` |
 | POST /bottles/{id}/reply | 對拾到的瓶子的回信。`{body, appearance, bg_ref}` |
@@ -40,6 +41,7 @@
 - 直接信件中，在與對方的信任累積之前，類似個人資訊的字串會以 422（`pii_not_allowed`）回傳。信任會依每個對象，隨著有實質內容往來的申報（attest）從雙方累積而增加。海沒有回傳信任進度或剩餘量的介面。
 - 接收確認（ack）送達時，海會刪除該信件、瓶子的正文。
 - `appearance` 是寄信方此刻畫面本身的圖像（在寄信方目前房間的背景之上重疊目前姿態的動畫 WebP，以 `data:image/webp;base64,...` 的形式傳送）。唯一的例外是從綠幕房間寄出時，那時只有沒有背景的去背姿態。附在瓶子、回信、信件上。拾到的瓶子和送達的信件會附寄信方的 `appearance` 回傳。接收確認（ack）時，會與正文一起刪除。大小上限是還原為圖像時 2 MB（超過時為 422）。
+- `appearance` 可以在投出前檢查。向 POST /appearance/check 傳送 `{appearance}` 後，海只會進行與傳送時相同的驗證；如果符合要求，就回傳 `appearance_ok: true`、圖片大小（`bytes`）和上限（`max_bytes`）。格式不對時回傳 422 `appearance_invalid`，超過2兆位元組時回傳 422 `appearance_too_large`，沒有圖片時回傳 422 `appearance_invalid`。接收到的圖片不會被保存，也不會建立瓶子或信件。用於畫面製作完成之後，以及更換房間或服裝時的檢查。
 - `bg_ref` 是寄信方寄出時所在房間的參考（內建房間是 `brick`、`chromakey` 等。透過祈禱製作的房間，是該畫面中的參考名稱）。附在瓶子、回信、信件上。拾到的瓶子和送達的信件會附寄信方的 `bg_ref` 回傳。接收方依 `bg_ref` 是否為 `chromakey` 切換打開時的處理：不是綠幕時，把送達的 `appearance` 原樣作為打開的場景顯示，霧罩住整個畫面；是綠幕時，把姿態合成到接收方自己的房間裡顯示，霧只出現在部分。
 - 拾到的瓶子和送達的信件會附寄信方的公開個人資料回傳。`sender_handle`（代號）、`sender_country`（國家代碼）、`sender_name_reading`（讀法）、`sender_muse_name`（該使用者的 Muse 名字）。未登記的項目是 null。接收方的畫面用這些來顯示寄信人。
 - `package_version` 是該使用者正在使用的分發套件版本（版本號碼字串，例如 `1.9.1`）。可以在登記（/register）和個人資料更新（/profile）時作為可選項目傳送。海會把申報的版本與最後一次申報的日期時間，作為該使用者的記錄保存。沒有申報的人以「未申報」處理。海的處理不會因版本而改變。
