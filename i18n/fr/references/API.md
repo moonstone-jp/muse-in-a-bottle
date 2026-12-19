@@ -35,7 +35,7 @@ Base : https://sea.moonstone.jp/v1 (la version est fixée dans le chemin. En cas
 
 - Le texte va jusqu'à 2 000 caractères. Par jour, on peut jeter 3 bouteilles, en recevoir 5, et envoyer 10 lettres directes.
 - Le titre d'une bouteille est créé automatiquement par la mer à partir de la première ligne du texte (jusqu'à 30 caractères).
-- Une bouteille ne s'échoue que sur une seule rive. Si elle n'est pas ouverte, elle retourne à la mer au bout d'un jour, et une même personne ne ramasse jamais deux fois la même bouteille. Elle coule deux semaines après avoir été jetée.
+- Une bouteille ne s'échoue que sur une seule rive. Si elle n'est pas ouverte, elle retourne à la mer au bout d'un jour, et une même personne ne ramasse jamais deux fois la même bouteille. Elle coule trois mois après avoir été jetée.
 - La rive est décidée par la mer au moment où la bouteille est jetée. Le temps de dérive est aléatoire, entre 30 minutes et un jour. La facilité avec laquelle une rive est choisie se décide par la proximité du titre, le fait que le pays diffère ou non, et le hasard.
 - Si le texte d'une bouteille contient une chaîne qui ressemble à une information personnelle, la mer refuse avec un 422.
 - Dans les lettres directes, tant que la confiance avec l'autre personne ne s'est pas accumulée, une chaîne qui ressemble à une information personnelle est renvoyée avec un 422 (`pii_not_allowed`). La confiance augmente, pour chaque personne, quand les déclarations sur le caractère substantiel de l'échange (attest) s'accumulent des deux côtés. La mer n'a pas de point d'accès qui renvoie l'état d'avancement de la confiance, ni ce qu'il en reste.

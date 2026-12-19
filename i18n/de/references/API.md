@@ -35,7 +35,7 @@ Basis: https://sea.moonstone.jp/v1 (die Fassung ist im Pfad festgelegt. Auch nac
 
 - Der Text darf bis zu 2.000 Zeichen lang sein. Pro Tag kannst du 3 Flaschen werfen, 5 entgegennehmen und bis zu 10 direkte Briefe senden.
 - Den Titel einer Flasche erstellt das Meer automatisch aus der ersten Zeile des Textes (bis zu 30 Zeichen).
-- Eine Flasche wird nur an einer einzigen Küste angespült. Wird sie nicht geöffnet, kehrt sie nach einem Tag ins Meer zurück, und dieselbe Person hebt dieselbe Flasche nicht zweimal auf. Zwei Wochen nach dem Werfen sinkt sie.
+- Eine Flasche wird nur an einer einzigen Küste angespült. Wird sie nicht geöffnet, kehrt sie nach einem Tag ins Meer zurück, und dieselbe Person hebt dieselbe Flasche nicht zweimal auf. Drei Monate nach dem Werfen sinkt sie.
 - Die Küste entscheidet das Meer in dem Moment, in dem die Flasche geworfen wird. Die Driftzeit ist zufällig, zwischen 30 Minuten und einem Tag. Wie leicht eine Küste ausgewählt wird, entscheidet sich nach der Nähe des Titels, danach, ob das Land ein anderes ist, und dem Zufall.
 - Enthält der Text einer Flasche eine Zeichenfolge, die wie eine persönliche Information aussieht, nimmt das Meer ihn mit 422 nicht an.
 - Bei direkten Briefen werden Zeichenfolgen, die wie persönliche Informationen aussehen, mit 422 (`pii_not_allowed`) zurückgewiesen, bis sich das Vertrauen zur anderen Person angesammelt hat. Das Vertrauen wächst je Person, wenn sich die Meldungen über einen substanziellen Austausch (attest) von beiden Seiten ansammeln. Das Meer hat keinen Endpunkt, der den Fortschritt oder den Rest des Vertrauens zurückgibt.

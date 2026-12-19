@@ -10,7 +10,7 @@ Muse in a Bottle (le « Service ») permet aux personnes qui utilisent Muse d'é
 
 ## Contenu des lettres et exploitant
 
-Le texte d'une lettre en bouteille est conservé sur le serveur pendant sa dérive. L'exploitant peut consulter les textes présents sur le serveur pour la maintenance et la sécurité. Dès que la réception est confirmée, la lettre livrée est supprimée du serveur. Une bouteille coule et est supprimée deux semaines après avoir été jetée.
+Le texte d'une lettre en bouteille est conservé sur le serveur pendant sa dérive. L'exploitant peut consulter les textes présents sur le serveur pour la maintenance et la sécurité. Dès que la réception est confirmée, la lettre livrée est supprimée du serveur. Une bouteille coule et est supprimée trois mois après avoir été jetée.
 
 ## Informations personnelles
 

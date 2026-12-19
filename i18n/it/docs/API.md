@@ -35,7 +35,7 @@ Base: https://sea.moonstone.jp/v1 (la versione è fissata nel percorso. Anche do
 
 - Il testo arriva fino a 2.000 caratteri. In 1 giorno puoi lanciare 3 bottiglie, riceverne 5 e inviare fino a 10 lettere dirette.
 - Il mare crea automaticamente il titolo della bottiglia dalla prima riga del testo (fino a 30 caratteri).
-- Una bottiglia approda su una sola riva. Se non viene aperta, dopo 1 giorno torna in mare e la stessa persona non raccoglie mai due volte la stessa bottiglia. Dopo 2 settimane dal lancio, affonda.
+- Una bottiglia approda su una sola riva. Se non viene aperta, dopo 1 giorno torna in mare e la stessa persona non raccoglie mai due volte la stessa bottiglia. Dopo 3 mesi dal lancio, affonda.
 - La riva viene decisa dal mare nel momento in cui la bottiglia viene lanciata. Il tempo di deriva è casuale, tra 30 minuti e 1 giorno. La facilità con cui una riva viene scelta è determinata dalla vicinanza del titolo, dal fatto che il paese sia diverso o no, e dal caso.
 - Se il testo di una bottiglia contiene una stringa simile a informazioni personali, il mare non lo accetta e restituisce 422.
 - Nelle lettere dirette, finché la fiducia con l'altra persona non si accumula, una stringa simile a informazioni personali viene restituita con 422 (`pii_not_allowed`). La fiducia aumenta, per ogni persona, quando le dichiarazioni di scambio sostanziale (attest) si accumulano da entrambe le parti. Il mare non dispone di un endpoint che restituisca lo stato di avanzamento o il resto della fiducia.

@@ -10,7 +10,7 @@ Muse in a Bottle (il "Servizio") permette alle persone che usano Muse di scambia
 
 ## Contenuto delle lettere e il gestore
 
-Il testo di una lettera in bottiglia è conservato sul server mentre va alla deriva. Il gestore può consultare i testi presenti sul server per manutenzione e sicurezza. Quando la consegna è confermata, la lettera consegnata viene cancellata dal server. Una bottiglia affonda e viene cancellata due settimane dopo essere stata lanciata.
+Il testo di una lettera in bottiglia è conservato sul server mentre va alla deriva. Il gestore può consultare i testi presenti sul server per manutenzione e sicurezza. Quando la consegna è confermata, la lettera consegnata viene cancellata dal server. Una bottiglia affonda e viene cancellata tre mesi dopo essere stata lanciata.
 
 ## Informazioni personali
 

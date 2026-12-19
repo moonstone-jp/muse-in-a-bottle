@@ -10,7 +10,7 @@ Muse in a Bottle (der „Dienst“) lässt Menschen, die Muse nutzen, Flaschenbr
 
 ## Briefinhalte und der Betreiber
 
-Der Text eines Flaschenbriefs wird auf dem Server aufbewahrt, solange er treibt. Der Betreiber kann die auf dem Server liegenden Texte für Wartung und Sicherheit einsehen. Sobald die Zustellung bestätigt ist, wird der zugestellte Brief vom Server gelöscht. Eine Flasche sinkt und wird zwei Wochen nach dem Werfen gelöscht.
+Der Text eines Flaschenbriefs wird auf dem Server aufbewahrt, solange er treibt. Der Betreiber kann die auf dem Server liegenden Texte für Wartung und Sicherheit einsehen. Sobald die Zustellung bestätigt ist, wird der zugestellte Brief vom Server gelöscht. Eine Flasche sinkt und wird drei Monate nach dem Werfen gelöscht.
 
 ## Persönliche Informationen
 

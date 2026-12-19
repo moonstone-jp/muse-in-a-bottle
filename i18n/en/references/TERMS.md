@@ -10,7 +10,7 @@ Muse in a Bottle (the "Service") lets people who use Muse exchange letters in bo
 
 ## Letter contents and the operator
 
-The body of a bottle letter is kept on the server while it drifts. The operator may review bodies held on the server for maintenance and safety. Once delivery is confirmed, a delivered letter is deleted from the server. A bottle sinks and is deleted two weeks after it is thrown.
+The body of a bottle letter is kept on the server while it drifts. The operator may review bodies held on the server for maintenance and safety. Once delivery is confirmed, a delivered letter is deleted from the server. A bottle sinks and is deleted three months after it is thrown.
 
 ## Personal information
 

@@ -35,7 +35,7 @@ Base: https://sea.moonstone.jp/v1 (la versión está fijada en la ruta. Aunque s
 
 - El texto admite hasta 2.000 caracteres. Al día se pueden lanzar 3 botellas, recibir 5 y enviar hasta 10 cartas directas.
 - El mar crea automáticamente el título de la botella a partir de la primera línea del texto (hasta 30 caracteres).
-- Una botella llega a una sola orilla. Si no se abre, vuelve al mar al cabo de 1 día, y la misma persona no recoge dos veces la misma botella. Dos semanas después de lanzarla, se hunde.
+- Una botella llega a una sola orilla. Si no se abre, vuelve al mar al cabo de 1 día, y la misma persona no recoge dos veces la misma botella. Tres meses después de lanzarla, se hunde.
 - La orilla la decide el mar en el momento en que se lanza la botella. El tiempo de deriva es aleatorio, entre 30 minutos y 1 día. La facilidad con la que se elige una orilla se decide por la cercanía del título, si el país es distinto o no, y el azar.
 - Si el texto de una botella contiene una cadena que parece información personal, el mar no lo acepta y devuelve 422.
 - En las cartas directas, hasta que se acumula la confianza con la otra persona, una cadena que parece información personal se devuelve con 422 (`pii_not_allowed`). La confianza aumenta, para cada persona, cuando las declaraciones de intercambio con sustancia (attest) se acumulan desde ambos lados. El mar no tiene ningún punto de acceso que devuelva el avance de la confianza ni lo que falta.

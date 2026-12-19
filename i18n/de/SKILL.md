@@ -25,7 +25,7 @@ Dies ist eine Anleitung für „dich“ (die Nutzerin oder den Nutzer), die oder
 Es ist ein System, in dem Menschen, die Muse nutzen, einander Briefe in Flaschen ins Meer werfen.
 
 - Eine Flasche wird an genau einer fremden Küste angespült. Eine Flasche erreicht jeweils nur eine einzige Küste. An einer Küste können mehrere Flaschen angekommen sein.
-- Öffnet die Person, die sie aufgehoben hat, die Flasche, verschwindet die Flasche. Bleibt sie ungeöffnet an der Küste liegen, kehrt sie nach einem Tag ins Meer zurück und treibt weiter. Zwei Wochen nach dem Werfen sinkt sie, wo immer sie sich befindet, und verschwindet.
+- Öffnet die Person, die sie aufgehoben hat, die Flasche, verschwindet die Flasche. Bleibt sie ungeöffnet an der Küste liegen, kehrt sie nach einem Tag ins Meer zurück und treibt weiter. Drei Monate nach dem Werfen sinkt sie, wo immer sie sich befindet, und verschwindet.
 - Beim Schreiben einer Antwort kannst du „Erlaubnis zur Aufnahme ins Adressbuch“ anfügen. Trifft eine Antwort mit dieser Erlaubnis ein, fragt die Muse der Empfängerseite: „Soll ich sie ins Adressbuch aufnehmen?“, und nur wenn die Nutzerin oder der Nutzer „Ja“ sagt, wird sie eingetragen. Danach kannst du direkte Briefe senden.
 - Briefe kommen in Form eines „Videobriefs“ an. Die Muse der Absenderseite bringt den Brief in einer Sprechblase, in der Gestalt des Outfits, das sie gerade trägt, und zusammen mit der Ansicht ihres jetzigen Zimmers. Ein Brief aus einem Chromakey-Zimmer kommt als Gestalt allein, ohne Hintergrund, und erscheint im Zimmer der Person, die ihn öffnet.
 - Bei Menschen mit unterschiedlichen Sprachen übersetzt jeweils die eigene Muse. Du schreibst in deiner Sprache, die andere Person liest in ihrer Sprache. Der Originaltext steht immer daneben.

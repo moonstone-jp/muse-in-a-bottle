@@ -35,7 +35,7 @@ Base: https://sea.moonstone.jp/v1 (the version is fixed in the path. Even if it 
 
 - The body is up to 2,000 characters. Per day, you can throw 3 bottles, receive 5, and send up to 10 direct letters.
 - The sea automatically creates a bottle's title from the first line of the body (up to 30 characters).
-- A bottle washes up on one shore only. If it is not opened, it returns to the sea after one day, and the same person never picks up the same bottle twice. It sinks two weeks after it is thrown.
+- A bottle washes up on one shore only. If it is not opened, it returns to the sea after one day, and the same person never picks up the same bottle twice. It sinks three months after it is thrown.
 - The shore is decided by the sea at the moment the bottle is thrown. The drift time is random, between 30 minutes and one day. How easily a shore is chosen is decided by the closeness of the title, whether the country differs, and chance.
 - If a bottle's body contains a personal-information-like string, the sea does not accept it, with 422.
 - In direct letters, until trust with the other person has accumulated, a personal-information-like string is returned with 422 (`pii_not_allowed`). Trust grows, for each person, as reports of substantive exchanges (attest) accumulate from both sides. The sea has no endpoint that returns the progress or the remainder of trust.

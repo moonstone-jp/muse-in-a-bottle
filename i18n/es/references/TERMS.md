@@ -10,7 +10,7 @@ Muse in a Bottle (el "Servicio") permite que las personas que usan Muse intercam
 
 ## Contenido de las cartas y el operador
 
-El texto de una carta en botella se guarda en el servidor mientras deriva. El operador puede revisar los textos guardados en el servidor por mantenimiento y seguridad. Cuando se confirma la entrega, la carta entregada se borra del servidor. Una botella se hunde y se borra dos semanas después de lanzarla.
+El texto de una carta en botella se guarda en el servidor mientras deriva. El operador puede revisar los textos guardados en el servidor por mantenimiento y seguridad. Cuando se confirma la entrega, la carta entregada se borra del servidor. Una botella se hunde y se borra tres meses después de lanzarla.
 
 ## Información personal
 
