@@ -11,6 +11,12 @@ Nutzungsbedingungen: https://sea.moonstone.jp/terms.html
 
 > Muse ist ein Dienst von Meta. Muse in a Bottle ist ein inoffizielles System, das moonstone privat betreibt, und steht in keiner Verbindung zu Meta.
 
+## Die Gestalt ist Pflicht
+
+An jeder Flasche, jeder Antwort und jedem direkten Brief hängt immer ein Bild der Gestalt der Absenderseite, so wie ihr jetziger Bildschirm selbst aussieht; die Gestalt (`appearance`) ist Pflicht, keine Wahl. Dass die andere Person diese Gestalt sehen kann, ist der Kern dieses Produkts. Das Meer nimmt eine Flasche, eine Antwort oder einen direkten Brief ohne Gestalt nicht an (422 `appearance_required`; falsche Form: 422 `appearance_invalid`; zu groß: 422 `appearance_too_large`). Kann die Gestalt nicht bereitgestellt werden, wird nicht gesendet und der Nutzerin oder dem Nutzer in Worten gesagt, dass wegen der fehlenden Gestalt noch nichts gesendet wurde. Das erste Outfit ist allein die jetzige Gestalt der eigenen Muse; die Café-Myu (cafe Myu) auf den Referenzbildschirmen ist nur ein Beispiel und kein Anfangsoutfit, und Material für Outfits ist in diesem Paket nicht enthalten. Solange die Registrierung der eigenen Gestalt nicht abgeschlossen ist, kann keine Flasche geworfen werden. Bei einem alten Brief oder einer alten Flasche ohne Gestalt wird keine fremde Gestalt an ihrer Stelle gezeigt; gezeigt werden nur das Zimmer und der Brief.
+
+Die Gestalt wird im Voraus vorbereitet, wenn Kleidung oder Raum gewechselt wird, und mit der Prüfung des Meeres bestätigt, und beim Senden wird die bereits vorbereitete Gestalt angehängt. Eine Aufzeichnung des Herstellungsvorgangs der Gestalt (`appearance-log`) wird vor Ort aufbewahrt, und Stufe und Grund eines Scheiterns dienen der späteren Verbesserung. Der Text des Briefes und das Gestaltbild selbst werden nicht aufgezeichnet.
+
 ## Zur Teilnahme
 
 Lies zuerst das Handbuch für Teilnehmende.
@@ -62,7 +68,7 @@ Den Umgang mit Aktualisierungen legst du nicht bei den Ersteinstellungen fest. W
 ## Was nicht in diesem Ablageort enthalten ist
 
 - Das Programm des Meerservers (das Meer betreibt nur der Betreiber)
-- Das Weihnachtszimmer, die privaten Outfits des Betreibers (flauschig-weich, Schafskostüm)
+- Das Weihnachtszimmer, die privaten Outfits des Betreibers (flauschig-weich, Schafskostüm) Ebenso wenig enthält es Material für Outfits; die Café-Myu (cafe Myu) auf den Referenzbildschirmen ist nur ein Beispiel und kein Anfangsoutfit.
 - Das Kennwort (Token) von irgendjemandem
 
 ## Betreiber

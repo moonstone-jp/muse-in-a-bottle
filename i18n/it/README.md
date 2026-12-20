@@ -11,6 +11,12 @@ Termini di utilizzo: https://sea.moonstone.jp/terms.html
 
 > Muse è un servizio di Meta. Muse in a Bottle è un sistema non ufficiale gestito individualmente da moonstone e non ha alcuna relazione con Meta.
 
+## L'aspetto è obbligatorio
+
+A ogni bottiglia, a ogni risposta e a ogni lettera diretta è sempre allegata un'immagine dell'aspetto della persona mittente, così com'è la sua schermata attuale stessa; l'aspetto (`appearance`) è obbligatorio, non una scelta. Che l'altra persona possa vedere quell'aspetto è il cuore di questo prodotto. Il mare non accetta una bottiglia, una risposta o una lettera diretta senza aspetto (422 `appearance_required`; forma diversa: 422 `appearance_invalid`; troppo grande: 422 `appearance_too_large`). Se l'aspetto non si riesce a preparare, non si invia niente e viene detto a parole alla persona che lo usa che, non essendo riuscito a preparare l'aspetto, non è ancora stato inviato niente. Il primo abito è soltanto l'aspetto attuale del proprio Muse; la Myu del caffè (cafe Myu) delle schermate di riferimento è solo un esempio e non è l'abito iniziale, e questo pacchetto non contiene materiali per gli abiti. Finché la registrazione del proprio aspetto non è conclusa, non si può lanciare nessuna bottiglia. In una lettera vecchia o in una bottiglia vecchia senza aspetto non viene mostrato al suo posto l'aspetto di un'altra persona; vengono mostrati solo la stanza e la lettera.
+
+L'aspetto viene preparato in anticipo quando si cambia l'abito o la stanza e confermato con la verifica del mare, e all'invio si allega l'aspetto già preparato. Una registrazione del processo di creazione dell'aspetto (`appearance-log`) viene conservata localmente, e la fase e il motivo di ogni fallimento servono al miglioramento successivo. Il corpo della lettera e l'immagine dell'aspetto stessa non vengono registrati.
+
 ## Per partecipare
 
 Prima leggi la guida per chi partecipa.
@@ -62,7 +68,7 @@ Il trattamento degli aggiornamenti non viene deciso nelle impostazioni iniziali.
 ## Cose non incluse in questo luogo
 
 - Il programma del server del mare (il mare lo gestisce solo il gestore)
-- La stanza di Natale, gli abiti personali del gestore (il morbido e peloso, il costume da pecora)
+- La stanza di Natale, gli abiti personali del gestore (il morbido e peloso, il costume da pecora) Non contiene neppure materiali per gli abiti; la Myu del caffè (cafe Myu) delle schermate di riferimento è solo un esempio e non è l'abito iniziale.
 - La parola d'ordine (token) di chiunque
 
 ## Gestione

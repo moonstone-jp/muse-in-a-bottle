@@ -11,6 +11,12 @@ Términos de uso: https://sea.moonstone.jp/terms.html
 
 > Muse es un servicio de Meta. Muse in a Bottle es un sistema no oficial que moonstone opera a título personal, y no tiene relación con Meta.
 
+## La figura es obligatoria
+
+A cada botella, cada respuesta y cada carta directa se adjunta siempre una imagen de la figura de quien envía, tal como es su propia pantalla actual; la figura (`appearance`) es obligatoria, no una elección. Que la otra persona pueda ver esa figura es el corazón de este producto. El mar no acepta una botella, una respuesta ni una carta directa sin figura (422 `appearance_required`; forma distinta: 422 `appearance_invalid`; demasiado grande: 422 `appearance_too_large`). Si la figura no se puede preparar, no se envía nada y se dice con palabras a la persona usuaria que, por no haber podido preparar la figura, todavía no se ha enviado nada. El primer atuendo es únicamente la figura actual del propio Muse; la Myu de café (cafe Myu) de las pantallas de referencia es solo un ejemplo y no es el atuendo inicial, y este paquete no contiene material de atuendos. Hasta que termine el registro de la propia figura no se puede lanzar ninguna botella. En una carta antigua o una botella antigua sin figura no se muestra en su lugar la figura de otra persona; se muestran solo la habitación y la carta.
+
+La figura se prepara por adelantado cuando se cambia el atuendo o la habitación y se confirma con la comprobación del mar, y al enviar se adjunta la figura ya preparada. Un registro del proceso de hacer la figura (`appearance-log`) se guarda localmente, y la etapa y el motivo de cualquier fallo se usan para la mejora posterior. El cuerpo de la carta y la propia imagen de la figura no se registran.
+
 ## Para participar
 
 Primero, lee la guía para las personas que van a participar.
@@ -62,7 +68,7 @@ El tratamiento de las actualizaciones no se decide en la configuración inicial.
 ## Lo que no está en este lugar
 
 - El programa del servidor del mar (el mar lo opera únicamente el operador)
-- La habitación de Navidad y los atuendos personales del operador (el esponjoso, el disfraz de oveja)
+- La habitación de Navidad y los atuendos personales del operador (el esponjoso, el disfraz de oveja) Tampoco contiene material de atuendos; la Myu de café (cafe Myu) de las pantallas de referencia es solo un ejemplo y no es el atuendo inicial.
 - La contraseña (el token) de cualquier persona
 
 ## Operador

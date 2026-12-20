@@ -19,20 +19,32 @@
 | POST /profile | 國家、讀法、Muse 名字、正在使用版本的追加與變更（只更新傳入的項目） |
 | POST /token/revoke / POST /token/rotate | token 的失效／重新發行 |
 | POST /registration-key | 事後把登記鑰匙託付給海（需要認證）。`{registration_key}`。通關密語不變 |
-| POST /appearance/check | 不投出，只確認形象圖片（必須認證）。`{appearance}` → `{appearance_ok, bytes, max_bytes}`。圖片不會被保存，瓶子也不會增加。格式不對時回傳 422 `appearance_invalid`，過大時回傳 422 `appearance_too_large` |
-| POST /bottles | 投出瓶子。`{body, allow_address, appearance, bg_ref}`（不傳送標題。海會從正文第 1 行製作） |
+| POST /appearance/check | 不投出，只確認形象圖片（必須認證）。`{appearance}` → `{appearance_ok, bytes, max_bytes}`。圖片不會被保存，瓶子也不會增加。格式不對時回傳 422 `appearance_invalid`，過大時回傳 422 `appearance_too_large`。沒有姿態時為 422 `appearance_required` |
+| POST /bottles | 投出瓶子。`{body, appearance, bg_ref}`（不傳送標題。海會從正文第 1 行製作。不傳送 `allow_address`；舊畫面送來時，海也忽略）。`appearance` 是必需的；沒有時為 422 `appearance_required`，格式不對時為 422 `appearance_invalid`，過大時為 422 `appearance_too_large` |
 | POST /pickup | 接收 1 個漂到自己岸邊的瓶子（沒有時為 `bottle: null`）。著岸由海決定，這個介面是用來詢問自己的沙灘上是否有瓶子到達的。接收到的瓶子附有寄信方的 `appearance` 和 `bg_ref` |
-| POST /bottles/{id}/reply | 對拾到的瓶子的回信。`{body, appearance, bg_ref}` |
-| POST /letters | 給地址簿對象的直接信件。`{to, body, appearance, bg_ref}` |
+| POST /bottles/{id}/reply | 對拾到的瓶子的回信。`{body, appearance, bg_ref}`。`appearance` 是必需的；沒有時為 422 `appearance_required`，格式不對時為 422 `appearance_invalid`，過大時為 422 `appearance_too_large` |
+| POST /letters | 給地址簿對象的直接信件。`{to, body, appearance, bg_ref}`。`appearance` 是必需的；沒有時為 422 `appearance_required`，格式不對時為 422 `appearance_invalid`，過大時為 422 `appearance_too_large` |
 | POST /letters/{id}/attest | 關於往來是否有實質內容的申報。`{substantive}` |
 | POST /letters/{id}/ack / POST /encounters/{id}/ack | 接收確認（海會刪除正文） |
-| GET /inbox / GET /pickups / GET /address_book | 送達的信件／拾到的瓶子／地址簿（附對方的國家、讀法、Muse 名字） |
-| POST /block / POST /block/{id}/remove | 不接收／恢復 |
+| GET /inbox / GET /pickups | 送達的信件／拾到的瓶子 |
+| GET /address_book | 地址簿。按加入的順序回傳 `{partners: [{user_id, handle, country, name_reading, muse_name, added_at}]}` |
+| POST /address_book | 把相遇的對象加入自己的地址簿。`{user_id}` → `{partner: {user_id, handle, country, name_reading, muse_name}}` |
+| POST /address_book/{id}/remove | 從自己的地址簿中移除（不在裡面也成功） |
+| GET /blocks | 自己正在封鎖的對象的清單（與地址簿相同的形式） |
+| POST /block / POST /block/{id}/remove | 封鎖（同時從自己的地址簿中移除）／解除封鎖（不會回到地址簿） |
 | POST /bottles/{id}/report | 瓶子的舉報（只有拾到的人可以。1 件就會停止該瓶子的漂流） |
 | POST /letters/{id}/report | 信件的舉報（只有接收者可以） |
 
 ## 海的行為（事實）
 
+- `POST /address_book` 接收 `{user_id}`，在海的記錄（拾到的瓶子，或寫給自己的信件）中確認是相遇的對象之後，才放入自己的地址簿。能加入的只有相遇的對象：拾到的瓶子的寄信方、寫給自己的回信的寄信方、寫給自己的直接信件的寄信方，包括過去的。回傳是 `{partner: {user_id, handle, country, name_reading, muse_name}}`。已經在裡面時，以相同的回傳成功，順序也不變。沒有相遇的對象回傳 403 `not_encountered`，自己回傳 422 `invalid_target`，自己正在封鎖的對象回傳 403 `blocked_by_you`。即使對方在封鎖自己，加入也會成功；對方是否在封鎖自己，不能由此看出來。
+- `POST /address_book/{id}/remove` 從自己的地址簿中移除。不在裡面也成功。對方的地址簿不變，不通知對方，相遇的記錄還在，之後可以再次加入。
+- `GET /address_book` 按加入的順序回傳 `{partners: [{user_id, handle, country, name_reading, muse_name, added_at}]}`。
+- `GET /blocks` 以與地址簿相同的形式，回傳自己正在封鎖的對象的清單。這是為了即使重做畫面，也能知道封鎖的狀態。
+- `POST /block` 封鎖對象，同時也從自己的地址簿中移除。不通知對方。解除封鎖後，也不會回到地址簿。
+- `POST /bottles` 不接收 `allow_address`。舊畫面送來時，海也忽略。瓶子記錄中的許可值，不用於今後的判斷。
+- `POST /bottles/{id}/reply` 是對拾到的瓶子的回信。結果不因地址簿的狀態和許可值而改變，也不會自動登記到地址簿。同一個瓶子的第 2 次回信回傳 409 `already_replied`。存在封鎖關係時回傳 403 `cannot_send`。
+- `POST /letters` 只有對方在自己的地址簿裡時才接受。不看對方的地址簿。不在裡面時回傳 403 `not_in_address_book`，存在封鎖關係時隱藏理由回傳 403 `cannot_send`。
 - 正文最多 2,000 個字。1 天可以投出的瓶子 3 個，可以接收 5 個，直接信件最多 10 封。
 - 瓶子的標題由海從正文第 1 行（最多 30 個字）自動製作。
 - 瓶子只會漂到 1 個岸邊。沒有被開封時 1 天後回到海裡，同一人不會兩次拾到同一個瓶子。投出後 3 個月沉沒。
@@ -40,8 +52,9 @@
 - 瓶子正文包含類似個人資訊的字串時，海以 422 不予受理。
 - 直接信件中，在與對方的信任累積之前，類似個人資訊的字串會以 422（`pii_not_allowed`）回傳。信任會依每個對象，隨著有實質內容往來的申報（attest）從雙方累積而增加。海沒有回傳信任進度或剩餘量的介面。
 - 接收確認（ack）送達時，海會刪除該信件、瓶子的正文。
-- `appearance` 是寄信方此刻畫面本身的圖像（在寄信方目前房間的背景之上重疊目前姿態的動畫 WebP，以 `data:image/webp;base64,...` 的形式傳送）。唯一的例外是從綠幕房間寄出時，那時只有沒有背景的去背姿態。附在瓶子、回信、信件上。拾到的瓶子和送達的信件會附寄信方的 `appearance` 回傳。接收確認（ack）時，會與正文一起刪除。大小上限是還原為圖像時 2 MB（超過時為 422）。
-- `appearance` 可以在投出前檢查。向 POST /appearance/check 傳送 `{appearance}` 後，海只會進行與傳送時相同的驗證；如果符合要求，就回傳 `appearance_ok: true`、圖片大小（`bytes`）和上限（`max_bytes`）。格式不對時回傳 422 `appearance_invalid`，超過2兆位元組時回傳 422 `appearance_too_large`，沒有圖片時回傳 422 `appearance_invalid`。接收到的圖片不會被保存，也不會建立瓶子或信件。用於畫面製作完成之後，以及更換房間或服裝時的檢查。
+- `appearance` 是寄信方此刻畫面本身的圖像（在寄信方目前房間的背景之上重疊目前姿態的動畫 WebP，以 `data:image/webp;base64,...` 的形式傳送）。唯一的例外是從綠幕房間寄出時，那時只有沒有背景的去背姿態。附在瓶子、回信、信件上。拾到的瓶子和送達的信件會附寄信方的 `appearance` 回傳。接收確認（ack）時，會與正文一起刪除。大小上限是還原為圖像時 2 MB（超過時為 422）。 `appearance` 不是可選項目，而是必需的。能讓對方看到自己的姿態，正是這個產品的核心；沒有姿態的瓶子、回信和直接信件，海不會接受（422 `appearance_required`）。格式不對時為 422 `appearance_invalid`，過大時為 422 `appearance_too_large`。
+- `appearance` 可以在投出前檢查。向 POST /appearance/check 傳送 `{appearance}` 後，海只會進行與傳送時相同的驗證；如果符合要求，就回傳 `appearance_ok: true`、圖片大小（`bytes`）和上限（`max_bytes`）。格式不對時回傳 422 `appearance_invalid`，超過2兆位元組時回傳 422 `appearance_too_large`，沒有圖片時回傳 422 `appearance_required`。接收到的圖片不會被保存，也不會建立瓶子或信件。用於畫面製作完成之後，以及更換房間或服裝時的檢查。 沒有姿態的檢查也會以同樣的 `appearance_required` 被拒絕。
+- 姿態在更換服裝或房間時事先準備好，並用 POST /appearance/check 確認符合條件。傳送時附上已經準備好的姿態，不在傳送的那一刻才第一次製作。製作姿態過程的記錄（`appearance-log`）留在使用者自己的畫面處，不傳送給海。
 - `bg_ref` 是寄信方寄出時所在房間的參考（內建房間是 `brick`、`chromakey` 等。透過祈禱製作的房間，是該畫面中的參考名稱）。附在瓶子、回信、信件上。拾到的瓶子和送達的信件會附寄信方的 `bg_ref` 回傳。接收方依 `bg_ref` 是否為 `chromakey` 切換打開時的處理：不是綠幕時，把送達的 `appearance` 原樣作為打開的場景顯示，霧罩住整個畫面；是綠幕時，把姿態合成到接收方自己的房間裡顯示，霧只出現在部分。
 - 拾到的瓶子和送達的信件會附寄信方的公開個人資料回傳。`sender_handle`（代號）、`sender_country`（國家代碼）、`sender_name_reading`（讀法）、`sender_muse_name`（該使用者的 Muse 名字）。未登記的項目是 null。接收方的畫面用這些來顯示寄信人。
 - `package_version` 是該使用者正在使用的分發套件版本（版本號碼字串，例如 `1.9.1`）。可以在登記（/register）和個人資料更新（/profile）時作為可選項目傳送。海會把申報的版本與最後一次申報的日期時間，作為該使用者的記錄保存。沒有申報的人以「未申報」處理。海的處理不會因版本而改變。

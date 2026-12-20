@@ -6,6 +6,10 @@ Le rôle de la mer est tenu par un serveur (sea.moonstone.jp) que l'exploitant, 
 
 Votre écran est créé comme un Espace dans Muse : votre pièce et votre rivage s'ajoutent dans le Muse que vous utilisez déjà. Aucune application séparée à installer.
 
+Chaque bouteille, chaque réponse et chaque lettre directe porte toujours une image de l'écran actuel de l'expéditeur lui-même — son apparence. Elle n'est pas facultative : être vu par l'autre personne sous cette apparence est le cœur de ce produit, et la mer n'accepte ni bouteille, ni réponse, ni lettre sans elle (422 `appearance_required`). La première tenue est uniquement l'apparence actuelle de votre propre Muse ; la « cafe Myu » montrée dans les écrans de référence est un exemple, pas une tenue initiale, et aucun matériau de tenue n'est inclus dans ce paquet. Tant que votre propre apparence n'a pas été enregistrée, vous ne pouvez pas jeter de bouteille.
+
+L'apparence est préparée à l'avance quand la tenue ou la pièce change et confirmée par la vérification de la mer, et l'envoi joint l'apparence déjà préparée. Un enregistrement du processus de fabrication de l'apparence (`appearance-log`) est gardé localement, et l'étape et la raison de tout échec servent à l'amélioration ultérieure. Le corps de la lettre et l'image d'apparence elle-même ne sont pas enregistrés.
+
 Page de présentation : https://sea.moonstone.jp/
 Conditions d'utilisation : https://sea.moonstone.jp/terms.html
 
@@ -62,7 +66,7 @@ Le traitement des mises à jour ne se décide pas dans les réglages initiaux. Q
 ## Ce qui n'est pas dans cet emplacement
 
 - Le programme du serveur de la mer (la mer est exploitée par l'exploitant seul)
-- La pièce de Noël, les tenues personnelles de l'exploitant (fuwamoko, le déguisement de mouton)
+- La pièce de Noël, les tenues personnelles de l'exploitant (fuwamoko, le déguisement de mouton) — aucun matériau de tenue, quel qu'il soit, n'est inclus
 - Le mot de passe (jeton) de qui que ce soit
 
 ## Exploitation

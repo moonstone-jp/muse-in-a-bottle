@@ -6,6 +6,10 @@ The role of the sea is played by a server (sea.moonstone.jp) that the operator, 
 
 Your screen is built as a Space in Muse: your own room and shore are added inside the Muse you already use. There is no separate app to install.
 
+Every bottle, reply and direct letter always carries an image of the sender's current screen itself — the sender's appearance. It is not optional: being seen by the other person in that appearance is the heart of this product, and the sea does not accept a bottle, reply or letter without one (422 `appearance_required`). The first outfit is your own Muse's current appearance only; the cafe Myu shown in the reference screens is a sample, not an initial outfit, and no outfit material is included in this package. Until your own appearance has been registered, you cannot throw a bottle.
+
+The appearance is prepared in advance when the outfit or room is changed and confirmed with the sea's check, and sending attaches the already-prepared appearance. A record of the process of making the appearance (`appearance-log`) is kept locally, and the stage and reason of any failure are used for later improvement. The letter's body and the appearance image itself are not recorded.
+
 Introduction page: https://sea.moonstone.jp/
 Terms of use: https://sea.moonstone.jp/terms.html
 
@@ -62,7 +66,7 @@ How updates are handled is not decided in the initial settings. When a new versi
 ## What is not in this location
 
 - The sea server's program (the sea is operated by the operator alone)
-- The Christmas room, and the operator's personal outfits (the fluffy one, the sheep costume)
+- The Christmas room, and the operator's personal outfits (the fluffy one, the sheep costume) — no outfit material of any kind is included
 - Anyone's token
 
 ## Operator

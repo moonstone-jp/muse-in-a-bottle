@@ -19,20 +19,32 @@
 | POST /profile | 국가·읽는 법·Muse 이름·사용 중인 버전의 추가와 변경 (전한 항목만 업데이트) |
 | POST /token/revoke / POST /token/rotate | 토큰의 무효화 / 재발급 |
 | POST /registration-key | 등록 열쇠를 나중에 바다에 맡긴다 (인증 필수). `{registration_key}`. 비밀번호는 바뀌지 않는다 |
-| POST /appearance/check | 던지지 않고 모습 이미지만 확인합니다(인증 필수). `{appearance}` → `{appearance_ok, bytes, max_bytes}`. 이미지는 저장되지 않고, 병도 늘지 않습니다. 형태가 다르면 422 `appearance_invalid`, 너무 크면 422 `appearance_too_large` |
-| POST /bottles | 병을 던진다. `{body, allow_address, appearance, bg_ref}` (제목은 보내지 않습니다. 본문의 첫 줄에서 바다가 만듭니다) |
+| POST /appearance/check | 던지지 않고 모습 이미지만 확인합니다(인증 필수). `{appearance}` → `{appearance_ok, bytes, max_bytes}`. 이미지는 저장되지 않고, 병도 늘지 않습니다. 형태가 다르면 422 `appearance_invalid`, 너무 크면 422 `appearance_too_large`. 모습이 없으면 422 `appearance_required` |
+| POST /bottles | 병을 던진다. `{body, appearance, bg_ref}` (제목은 보내지 않습니다. 본문의 첫 줄에서 바다가 만듭니다. `allow_address`는 보내지 않습니다. 오래된 화면이 보내와도 바다는 무시합니다). `appearance`는 필수이며, 없으면 422 `appearance_required`, 형태가 다르면 422 `appearance_invalid`, 너무 크면 422 `appearance_too_large` |
 | POST /pickup | 자기 해안에 밀려온 병을 1개 받는다 (없으면 `bottle: null`). 착안은 바다가 정하고, 이 접수처는 자기 모래사장에 닿은 것이 있는지 묻는 것이다. 받은 병에는 보낸 사람의 `appearance`와 `bg_ref`가 붙는다 |
-| POST /bottles/{id}/reply | 주운 병에 대한 답신. `{body, appearance, bg_ref}` |
-| POST /letters | 주소록 상대에게 보내는 직접 편지. `{to, body, appearance, bg_ref}` |
+| POST /bottles/{id}/reply | 주운 병에 대한 답신. `{body, appearance, bg_ref}`. `appearance`는 필수이며, 없으면 422 `appearance_required`, 형태가 다르면 422 `appearance_invalid`, 너무 크면 422 `appearance_too_large` |
+| POST /letters | 주소록 상대에게 보내는 직접 편지. `{to, body, appearance, bg_ref}`. `appearance`는 필수이며, 없으면 422 `appearance_required`, 형태가 다르면 422 `appearance_invalid`, 너무 크면 422 `appearance_too_large` |
 | POST /letters/{id}/attest | 주고받음에 실질이 있었는지의 신고. `{substantive}` |
 | POST /letters/{id}/ack / POST /encounters/{id}/ack | 수령 확인 (바다는 본문을 지운다) |
-| GET /inbox / GET /pickups / GET /address_book | 도착한 편지 / 주운 병 / 주소록 (상대의 국가·읽는 법·Muse 이름 포함) |
-| POST /block / POST /block/{id}/remove | 받지 않기 / 되돌리기 |
+| GET /inbox / GET /pickups | 도착한 편지 / 주운 병 |
+| GET /address_book | 주소록. `{partners: [{user_id, handle, country, name_reading, muse_name, added_at}]}`를 추가한 순서로 |
+| POST /address_book | 만난 상대를 자기 주소록에 추가한다. `{user_id}` → `{partner: {user_id, handle, country, name_reading, muse_name}}` |
+| POST /address_book/{id}/remove | 자기 주소록에서 지운다(들어 있지 않아도 성공) |
+| GET /blocks | 자기가 차단하고 있는 상대의 목록(주소록과 같은 형태) |
+| POST /block / POST /block/{id}/remove | 차단(동시에 자기 주소록에서도 지운다) / 차단 해제(주소록으로 돌아오지 않는다) |
 | POST /bottles/{id}/report | 병의 신고 (주운 사람만. 1건으로 그 병의 표류가 멈춘다) |
 | POST /letters/{id}/report | 편지의 신고 (받은 사람만) |
 
 ## 바다의 거동(사실)
 
+- `POST /address_book`는 `{user_id}`를 받아, 만난 상대인 것을 바다의 기록(주운 병, 또는 자기 앞으로 온 편지)으로 확인한 뒤에야 자기 주소록에 넣습니다. 추가할 수 있는 것은 만난 상대뿐입니다. 주운 병의 보낸 사람, 자기 앞으로 온 답장의 보낸 사람, 자기 앞으로 온 직접 편지의 보낸 사람이며, 과거분도 포함합니다. 반환은 `{partner: {user_id, handle, country, name_reading, muse_name}}`입니다. 이미 들어 있으면 같은 반환으로 성공하고, 순서도 바뀌지 않습니다. 만나지 않은 상대는 403 `not_encountered`, 자기 자신은 422 `invalid_target`, 자기가 차단하고 있는 상대는 403 `blocked_by_you`입니다. 상대가 자기를 차단하고 있어도 추가는 성공합니다. 상대가 자기를 차단하고 있는지는 그것으로 알 수 없습니다.
+- `POST /address_book/{id}/remove`는 자기 주소록에서 지웁니다. 들어 있지 않아도 성공합니다. 상대의 주소록은 바뀌지 않고, 상대에게는 알리지 않으며, 만난 기록이 남아 있어 나중에 다시 추가할 수 있습니다.
+- `GET /address_book`는 `{partners: [{user_id, handle, country, name_reading, muse_name, added_at}]}`를 추가한 순서로 반환합니다.
+- `GET /blocks`는 자기가 차단하고 있는 상대의 목록을 주소록과 같은 형태로 반환합니다. 화면을 다시 만들어도 차단 상태를 알 수 있게 하기 위해서입니다.
+- `POST /block`은 차단하고, 동시에 자기 주소록에서도 지웁니다. 상대에게는 알리지 않습니다. 차단을 해제해도 주소록으로 돌아오지 않습니다.
+- `POST /bottles`는 `allow_address`를 받지 않습니다. 오래된 화면이 보내와도 바다는 무시합니다. 병 기록의 허용 값은 앞으로의 판단에 쓰지 않습니다.
+- `POST /bottles/{id}/reply`는 주운 병에 대한 답장입니다. 주소록 상태와 허용 값으로 결과가 바뀌지 않으며, 자동으로 주소록에 등록되지 않습니다. 같은 병에 대한 2번째 답장은 409 `already_replied`입니다. 차단 관계에서는 403 `cannot_send`입니다.
+- `POST /letters`는 자기 주소록에 상대가 들어 있을 때만 받습니다. 상대의 주소록은 보지 않습니다. 들어 있지 않으면 403 `not_in_address_book`, 차단 관계에서는 이유를 감추고 403 `cannot_send`입니다.
 - 본문은 2,000자까지. 하루에 던질 수 있는 병은 3개, 받을 수 있는 것은 5개, 직접 편지는 10통까지.
 - 병의 제목은 본문의 첫 줄(30자까지)에서 바다가 자동으로 만듭니다.
 - 병은 1곳의 해안에만 올라갑니다. 개봉되지 않으면 1일 뒤에 바다로 돌아가고, 같은 사람이 같은 병을 두 번 줍는 일은 없습니다. 던진 지 3개월이 지나면 가라앉습니다.
@@ -40,8 +52,9 @@
 - 병의 본문에 개인정보 같은 문자열이 포함되어 있으면, 바다는 422로 접수하지 않습니다.
 - 직접 편지에서는, 상대와의 신뢰가 쌓이기 전까지, 개인정보 같은 문자열은 422(`pii_not_allowed`)로 반환됩니다. 신뢰는 상대마다, 실질 있는 주고받음의 신고(attest)가 양쪽에서 쌓이면 늘어납니다. 바다는 신뢰의 진행 정도나 남은 양을 반환하는 접수처를 갖고 있지 않습니다.
 - 수령 확인(ack)이 도착하면, 바다는 그 편지·병의 본문을 지웁니다.
-- `appearance`는 보낸 사람의 지금 화면 자체의 이미지입니다 (지금 방의 배경 위에 지금 모습을 겹친 애니메이션 WebP를 `data:image/webp;base64,...` 형태로 보냅니다). 예외는 크로마키 방에서 보낼 때뿐으로, 그때는 배경 없는, 배경 투명한 모습만입니다. 병·답신·편지에 붙입니다. 주운 병과 도착한 편지에는 보낸 사람의 `appearance`가 붙어 반환됩니다. 수령 확인(ack)으로 본문과 함께 지워집니다. 크기의 상한은 이미지로 되돌렸을 때 2메가바이트까지입니다 (초과하면 422).
-- `appearance`는 던지기 전에 점검할 수 있습니다. POST /appearance/check에 `{appearance}`를 보내면, 바다는 보낼 때와 같은 검증만 하고, 맞으면 `appearance_ok: true`와 이미지의 크기(`bytes`)와 상한(`max_bytes`)을 돌려줍니다. 형태가 다르면 422 `appearance_invalid`, 2메가바이트를 넘으면 422 `appearance_too_large`, 이미지가 없으면 422 `appearance_invalid`입니다. 받은 이미지는 저장되지 않고, 병이나 편지는 만들어지지 않습니다. 화면을 다 만든 직후와, 방이나 의상을 바꿨을 때의 점검에 사용합니다.
+- `appearance`는 보낸 사람의 지금 화면 자체의 이미지입니다 (지금 방의 배경 위에 지금 모습을 겹친 애니메이션 WebP를 `data:image/webp;base64,...` 형태로 보냅니다). 예외는 크로마키 방에서 보낼 때뿐으로, 그때는 배경 없는, 배경 투명한 모습만입니다. 병·답신·편지에 붙입니다. 주운 병과 도착한 편지에는 보낸 사람의 `appearance`가 붙어 반환됩니다. 수령 확인(ack)으로 본문과 함께 지워집니다. 크기의 상한은 이미지로 되돌렸을 때 2메가바이트까지입니다 (초과하면 422). `appearance`는 선택이 아니라 필수입니다. 상대에게 보여 줄 수 있는 모습이 이 제품의 핵심이며, 모습이 없는 병·답신·직접 편지는 바다가 받아 주지 않습니다(422 `appearance_required`). 형태가 다르면 422 `appearance_invalid`, 너무 크면 422 `appearance_too_large`입니다.
+- `appearance`는 던지기 전에 점검할 수 있습니다. POST /appearance/check에 `{appearance}`를 보내면, 바다는 보낼 때와 같은 검증만 하고, 맞으면 `appearance_ok: true`와 이미지의 크기(`bytes`)와 상한(`max_bytes`)을 돌려줍니다. 형태가 다르면 422 `appearance_invalid`, 2메가바이트를 넘으면 422 `appearance_too_large`, 이미지가 없으면 422 `appearance_required`입니다. 받은 이미지는 저장되지 않고, 병이나 편지는 만들어지지 않습니다. 화면을 다 만든 직후와, 방이나 의상을 바꿨을 때의 점검에 사용합니다. 모습이 없는 확인도 같은 `appearance_required`로 거절됩니다.
+- 모습은 옷차림이나 방을 바꾼 시점에 미리 준비하고, POST /appearance/check으로 조건에 맞는 것을 확인해 둡니다. 보낼 때는 준비되어 있는 모습을 붙이며, 보내는 순간에 처음 만드는 형태로 하지 않습니다. 모습을 만드는 과정의 기록(`appearance-log`)은 이용자의 화면 곁에 남기고, 바다로는 보내지 않습니다.
 - `bg_ref`는 보낸 사람이 보냈을 때 있던 방의 참조입니다 (내장 방은 `brick`, `chromakey` 등. 기도로 만든 방은 그 화면 안에서의 참조명). 병·답신·편지에 붙입니다. 주운 병과 도착한 편지에는 보낸 사람의 `bg_ref`가 붙어 반환됩니다. 받는 사람은, `bg_ref`가 `chromakey`인지에 따라 열 때의 처리를 바꿉니다. 크로마키가 아니면, 도착한 `appearance`를 그대로 연 장면으로 보이고, 안개는 화면 전체에 낍니다. 크로마키이면, 받는 사람 자신의 방에 모습을 합성해 보이고, 안개는 일부에만 냅니다.
 - 주운 병과 도착한 편지에는 보낸 사람의 공개 프로필이 붙어 반환됩니다. `sender_handle`(핸들), `sender_country`(국가 코드), `sender_name_reading`(읽는 법), `sender_muse_name`(그 사람의 Muse 이름)입니다. 등록하지 않은 항목은 null입니다. 받는 사람의 화면은 이것으로 발신인을 표시합니다.
 - `package_version`은 그 사람이 사용 중인 배포 패키지의 버전입니다 (버전 번호 문자열로, 예를 들면 `1.9.1`). 등록(/register)과 프로필 업데이트(/profile)에서 선택 항목으로 보낼 수 있습니다. 바다는 신고된 버전과 마지막으로 신고된 일시를 그 사람의 기록으로 가집니다. 신고하지 않은 사람은 "미신고"로 취급합니다. 버전에 따라 바다의 취급이 달라지는 일은 없습니다.
