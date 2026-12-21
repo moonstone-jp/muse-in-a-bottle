@@ -26,6 +26,8 @@
 | POST /letters | 給地址簿對象的直接信件。`{to, body, appearance, bg_ref}`。`appearance` 是必需的；沒有時為 422 `appearance_required`，格式不對時為 422 `appearance_invalid`，過大時為 422 `appearance_too_large` |
 | POST /letters/{id}/attest | 關於往來是否有實質內容的申報。`{substantive}` |
 | POST /letters/{id}/ack / POST /encounters/{id}/ack | 接收確認（海會刪除正文） |
+
+- 接收確認無論瓶子、回覆還是直接信件，都在開啟閱讀畫面的時點自動送往大海。不放「確認接收」按鈕。也不放已確認的顯示。列表裡也不放「尚未確認接收」之類的話，只顯示未讀標記和數目。送不到大海時留在等待傳送中，由巡迴重送；不重複傳送。手邊的正文和樣子保留。
 | GET /inbox / GET /pickups | 送達的信件／拾到的瓶子 |
 | GET /address_book | 地址簿。按加入的順序回傳 `{partners: [{user_id, handle, country, name_reading, muse_name, added_at}]}` |
 | POST /address_book | 把相遇的對象加入自己的地址簿。`{user_id}` → `{partner: {user_id, handle, country, name_reading, muse_name}}` |
@@ -55,7 +57,7 @@
 - `appearance` 是寄信方此刻畫面本身的圖像（在寄信方目前房間的背景之上重疊目前姿態的動畫 WebP，以 `data:image/webp;base64,...` 的形式傳送）。唯一的例外是從綠幕房間寄出時，那時只有沒有背景的去背姿態。附在瓶子、回信、信件上。拾到的瓶子和送達的信件會附寄信方的 `appearance` 回傳。接收確認（ack）時，會與正文一起刪除。大小上限是還原為圖像時 2 MB（超過時為 422）。 `appearance` 不是可選項目，而是必需的。能讓對方看到自己的姿態，正是這個產品的核心；沒有姿態的瓶子、回信和直接信件，海不會接受（422 `appearance_required`）。格式不對時為 422 `appearance_invalid`，過大時為 422 `appearance_too_large`。
 - `appearance` 可以在投出前檢查。向 POST /appearance/check 傳送 `{appearance}` 後，海只會進行與傳送時相同的驗證；如果符合要求，就回傳 `appearance_ok: true`、圖片大小（`bytes`）和上限（`max_bytes`）。格式不對時回傳 422 `appearance_invalid`，超過2兆位元組時回傳 422 `appearance_too_large`，沒有圖片時回傳 422 `appearance_required`。接收到的圖片不會被保存，也不會建立瓶子或信件。用於畫面製作完成之後，以及更換房間或服裝時的檢查。 沒有姿態的檢查也會以同樣的 `appearance_required` 被拒絕。
 - 姿態在更換服裝或房間時事先準備好，並用 POST /appearance/check 確認符合條件。傳送時附上已經準備好的姿態，不在傳送的那一刻才第一次製作。製作姿態過程的記錄（`appearance-log`）留在使用者自己的畫面處，不傳送給海。
-- `bg_ref` 是寄信方寄出時所在房間的參考（內建房間是 `brick`、`chromakey` 等。透過祈禱製作的房間，是該畫面中的參考名稱）。附在瓶子、回信、信件上。拾到的瓶子和送達的信件會附寄信方的 `bg_ref` 回傳。接收方依 `bg_ref` 是否為 `chromakey` 切換打開時的處理：不是綠幕時，把送達的 `appearance` 原樣作為打開的場景顯示，霧罩住整個畫面；是綠幕時，把姿態合成到接收方自己的房間裡顯示，霧只出現在部分。
+- `bg_ref` 是寄信方寄出時所在房間的參考（內建房間是 `brick`、`chromakey` 等。透過祈禱製作的房間，是該畫面中的參考名稱）。附在瓶子、回信、信件上。拾到的瓶子和送達的信件會附寄信方的 `bg_ref` 回傳。打開時的處理不只憑 `bg_ref` 決定，要分辨送達的 `appearance` 本身是合成場景還是只有姿態、沒有背景，再決定。是合成場景時，原樣作為打開的場景顯示，霧罩住整個畫面。是只有姿態、沒有背景時（無論是從綠幕房間送來的，還是寄信方無法合成而只剩姿態，還是以舊形式送來的），即使 `bg_ref` 不是 `chromakey`，也不要裁剪成填滿整個畫面顯示；把姿態立在接收方自己的房間背景中，用平時的小尺寸——大約與姿態連同背景合成送達時相同的大小——讓全身都能看見，霧只出現在部分。只有姿態的圖像，要讀圖像本身來分辨：背景去背，或者是細長的人形等。
 - 拾到的瓶子和送達的信件會附寄信方的公開個人資料回傳。`sender_handle`（代號）、`sender_country`（國家代碼）、`sender_name_reading`（讀法）、`sender_muse_name`（該使用者的 Muse 名字）。未登記的項目是 null。接收方的畫面用這些來顯示寄信人。
 - `package_version` 是該使用者正在使用的分發套件版本（版本號碼字串，例如 `1.9.1`）。可以在登記（/register）和個人資料更新（/profile）時作為可選項目傳送。海會把申報的版本與最後一次申報的日期時間，作為該使用者的記錄保存。沒有申報的人以「未申報」處理。海的處理不會因版本而改變。
 - 登記鑰匙是用來重新取回通關密語的。即使登記的回覆中途中斷，只要帶著保存在畫面伺服器端的同一把鑰匙再次呼叫登記，就會重新發行通關密語。用舊版本登記的人，可以透過需要認證的 `/registration-key`，事後把鑰匙託付給海。如果重做畫面、導致設定本身消失，鑰匙也會一併消失，那時就到留言板請營運方釋放名字。

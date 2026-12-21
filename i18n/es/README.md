@@ -52,10 +52,10 @@ npx skills add moonstone-jp/muse-in-a-bottle
 | `references/GUIDE.md` | Guía que leen las personas que participan |
 | `references/API.md` | Documento de datos sobre los puntos de acceso del mar (referencia para crear la pantalla) |
 | `references/client/SPEC.md` | Requisitos que debe cumplir la pantalla del cliente (no es un manual de procedimiento de construcción) |
-| `references/client/reference/` | Pantallas de referencia (15 capturas de la pantalla del operador, versión para teléfono inteligente y versión para ordenador) |
+| `references/client/reference/` | Pantallas de referencia (26 capturas de la pantalla del operador, versión para teléfono inteligente y versión para ordenador) |
 | `references/TERMS.md` | Términos de uso (el mismo contenido que los términos de uso de la página de presentación) |
 | `references/updates/` | Documentos de actualización por versión (la forma completa actual de las partes que cambiaron) |
-| `assets/` | Materiales para crear la pantalla (el mar, la habitación, la capilla, la botella que llegó a la orilla) |
+| `assets/` | Materiales para crear la pantalla (el mar, la habitación, la capilla, la botella que llegó a la orilla, la Muse estándar) |
 | `version.json` | Versión actual |
 | `CHANGELOG.md` | Registro de cambios |
 
@@ -70,6 +70,16 @@ El tratamiento de las actualizaciones no se decide en la configuración inicial.
 - El programa del servidor del mar (el mar lo opera únicamente el operador)
 - La habitación de Navidad y los atuendos personales del operador (el esponjoso, el disfraz de oveja) Tampoco contiene material de atuendos; la Myu de café (cafe Myu) de las pantallas de referencia es solo un ejemplo y no es el atuendo inicial.
 - La contraseña (el token) de cualquier persona
+
+## Lo que se coloca en la pantalla y lo que no (sin excepciones)
+
+- **Confirmación de recepción**: para una botella, una respuesta y una carta directa por igual, se envía al mar automáticamente en el momento en que se abre la pantalla de lectura. No coloques un botón «Confirmar recepción». Tampoco coloques una indicación de confirmado. No coloques en la lista palabras como «recepción aún no confirmada»; muestra solo la marca de no leído y el número. Cuando no llega al mar, queda en espera de envío y la patrulla la envía de nuevo; nunca se envía dos veces. El cuerpo y la figura que tienes a mano permanecen.
+- **La libreta de direcciones**: una persona por fila. La bandera y el nombre se muestran enteros en una línea; una forma en la que el nombre queda cortado y no se ve está prohibida. A la derecha del nombre coloca solo un dibujo de carta (pulsarlo abre la pantalla para escribir una carta a esa persona) y un dibujo ×. Una forma que alinea botones grandes de texto está prohibida. No coloques «Bloquear» en la libreta de direcciones. Pulsar × no quita a la persona enseguida: pregunta «¿Quitar de la libreta de direcciones?» y quítala solo cuando la respuesta sea «Sí». «Dejarlo» no cambia nada. Empezar a escribir desde el dibujo de carta en la libreta de direcciones es «Escribir una carta». Esta formulación se distingue de «Escribir una respuesta», que se muestra después de añadir en la pantalla de lectura de una botella, una respuesta o una carta directa llegada.
+- **Bloqueo**: solo se puede hacer donde se lee la carta. Bloquear también quita a la persona de tu propia libreta de direcciones. Colocar la operación de bloqueo en dos lugares está prohibido.
+- **La pantalla de escritura**: coloca un botón «Dejarlo» junto a «Enviar»; pulsarlo cierra la pantalla sin enviar. Muestra la bandera y el apodo de la persona destinataria; la persona destinataria no se puede cambiar. No coloques ninguna elección de permiso.
+- **Operaciones en la pantalla de lectura**: colócalas justo debajo de quien envió. Para una botella, «Escribir una respuesta» y «Añadir a la libreta de direcciones» («Escribir una respuesta» después de añadir). Para una respuesta y una carta directa, «Añadir a la libreta de direcciones» («Escribir una respuesta» después de añadir). Coloca «Bloquear» y «Denunciar» en una forma discreta. Añadir cualquier otro botón está prohibido.
+- **Sin indicaciones superfluas**: añadir una indicación de estado, una indicación de confirmado o un texto explicativo que no esté escrito en esta especificación está prohibido. No hagas de la pantalla una forma alineada de cosas innecesarias.
+- **Mostrar una figura sin fondo**: Recortar una imagen de la figura sola, sin fondo, para llenar toda la pantalla está prohibido. Colócala de pie, con todo el cuerpo visible, dentro del fondo de la propia habitación de quien recibe, en el tamaño pequeño habitual, más o menos el mismo tamaño que la figura cuando llega compuesta con su fondo. Decidir que una imagen es una escena compuesta solo porque el bg_ref no es de croma también está prohibido.
 
 ## Operador
 

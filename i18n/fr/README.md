@@ -50,10 +50,10 @@ npx skills add moonstone-jp/muse-in-a-bottle
 | `references/GUIDE.md` | Guide lu par les personnes qui participent |
 | `references/API.md` | Document factuel sur l'interface de la mer (référence pour construire l'écran) |
 | `references/client/SPEC.md` | Exigences que l'écran du client doit remplir (ce n'est pas un mode d'emploi de construction) |
-| `references/client/reference/` | Écrans de référence (15 captures de l'écran de l'exploitant, versions smartphone et ordinateur) |
+| `references/client/reference/` | Écrans de référence (26 captures de l'écran de l'exploitant, versions smartphone et ordinateur) |
 | `references/TERMS.md` | Conditions d'utilisation (contenu identique aux conditions de la page de présentation) |
 | `references/updates/` | Documents de mise à jour par version (la forme complète actuelle des parties qui ont changé) |
-| `assets/` | Matériaux utilisés pour construire l'écran (mer, pièce, chapelle, bouteille échouée) |
+| `assets/` | Matériaux utilisés pour construire l'écran (mer, pièce, chapelle, bouteille échouée, la Muse standard) |
 | `version.json` | Version actuelle |
 | `CHANGELOG.md` | Journal des changements |
 
@@ -68,6 +68,16 @@ Le traitement des mises à jour ne se décide pas dans les réglages initiaux. Q
 - Le programme du serveur de la mer (la mer est exploitée par l'exploitant seul)
 - La pièce de Noël, les tenues personnelles de l'exploitant (fuwamoko, le déguisement de mouton) — aucun matériau de tenue, quel qu'il soit, n'est inclus
 - Le mot de passe (jeton) de qui que ce soit
+
+## Ce qui se place sur l'écran et ce qui ne s'y place pas (sans exception)
+
+- **Confirmation de réception** : pour une bouteille, une réponse et une lettre directe également, elle est envoyée à la mer automatiquement au moment où l'écran de lecture s'ouvre. Ne placez pas de bouton « Confirmer la réception ». Ne placez pas non plus d'affichage de confirmation. Ne placez pas dans la liste de mots comme « réception pas encore confirmée » ; montrez seulement la marque de non-lu et le nombre. Quand elle n'atteint pas la mer, elle reste en attente d'envoi et la patrouille la renvoie ; elle n'est jamais envoyée deux fois. Le corps et l'apparence à portée de main restent.
+- **Le carnet d'adresses** : une personne par rangée. Le drapeau et le nom se montrent en entier sur une ligne ; une forme où le nom est coupé et ne se voit pas est interdite. À droite du nom, placez seulement un dessin de lettre (l'appuyer ouvre l'écran pour écrire une lettre à cette personne) et un dessin ×. Une forme alignant de grands boutons de texte est interdite. Ne placez pas « Bloquer » dans le carnet d'adresses. Appuyer sur × ne retire pas la personne aussitôt : demandez « Retirer du carnet d'adresses ? » et ne retirez que si la réponse est « Oui ». « Abandonner » ne change rien. Commencer à écrire depuis le dessin de lettre du carnet d'adresses, c'est « Écrire une lettre ». Cette formulation est distincte de « Écrire une réponse », affichée après l'ajout sur l'écran de lecture d'une bouteille, d'une réponse ou d'une lettre directe arrivée.
+- **Blocage** : il ne se fait que là où la lettre se lit. Bloquer retire aussi la personne de votre propre carnet d'adresses. Placer l'opération de blocage en deux endroits est interdit.
+- **L'écran d'écriture** : placez un bouton « Abandonner » à côté de « Envoyer » ; l'appuyer ferme l'écran sans envoyer. Montrez le drapeau et le pseudonyme du destinataire ; le destinataire ne peut pas être changé. Ne placez aucun choix d'autorisation.
+- **Opérations sur l'écran de lecture** : placez-les juste sous l'expéditeur. Pour une bouteille, « Écrire une réponse » et « Ajouter au carnet d'adresses » (« Écrire une réponse » après l'ajout). Pour une réponse et une lettre directe, « Ajouter au carnet d'adresses » (« Écrire une réponse » après l'ajout). Placez « Bloquer » et « Signaler » sous une forme discrète. Ajouter tout autre bouton est interdit.
+- **Aucun affichage superflu** : ajouter un affichage d'état, un affichage de confirmation ou un texte explicatif qui n'est pas écrit dans cette spécification est interdit. Ne faites pas de l'écran une forme alignée de choses inutiles.
+- **Affichage d'une apparence sans fond** : Recadrer une image de l'apparence seule, sans fond, pour remplir tout l'écran est interdit. Placez-la debout, le corps entier visible, dans le fond de la pièce même du destinataire, à la petite taille habituelle, à peu près la même taille que l'apparence quand elle arrive composée avec son fond. Décider qu'une image est une scène composée pour la seule raison que le bg_ref n'est pas chromakey est également interdit.
 
 ## Exploitation
 

@@ -50,10 +50,10 @@ npx skills add moonstone-jp/muse-in-a-bottle
 | `references/GUIDE.md` | Guide read by people who are joining |
 | `references/API.md` | Factual reference for the sea's endpoints (reference for building the screen) |
 | `references/client/SPEC.md` | Requirements the client screen must meet (not a step-by-step building manual) |
-| `references/client/reference/` | Reference screens (15 screenshots of the operator's screen, smartphone and computer versions) |
+| `references/client/reference/` | Reference screens (26 screenshots of the operator's screen, smartphone and computer versions) |
 | `references/TERMS.md` | Terms of use (the same content as the terms of use on the introduction page) |
 | `references/updates/` | Update documents for each version (the current complete form of the changed parts) |
-| `assets/` | Materials used to build the screen (the sea, the room, the chapel, a washed-up bottle) |
+| `assets/` | Materials used to build the screen (the sea, the room, the chapel, a washed-up bottle, the standard Muse) |
 | `version.json` | The current version |
 | `CHANGELOG.md` | Record of changes |
 
@@ -68,6 +68,16 @@ How updates are handled is not decided in the initial settings. When a new versi
 - The sea server's program (the sea is operated by the operator alone)
 - The Christmas room, and the operator's personal outfits (the fluffy one, the sheep costume) — no outfit material of any kind is included
 - Anyone's token
+
+## What is placed on the screen and what is not (no exceptions)
+
+- **Receipt confirmation**: for a bottle, a reply and a direct letter alike, it is sent to the sea automatically at the moment the reading screen is opened. Do not place a "Confirm receipt" button. Do not place a confirmed display either. Do not place words such as "receipt not yet confirmed" in the list; show only the unread mark and the count. When it does not reach the sea, it stays waiting to be sent and the patrol sends it again; it is never sent twice. The body and the figure at hand remain.
+- **The address book**: one person per row. The flag and the name are shown in full on one line; a form in which the name is cut off and cannot be seen is forbidden. To the right of the name place only a letter picture (pressing it opens the screen for writing a letter to that person) and a × picture. A form lining up large text buttons is forbidden. Do not place "Block" in the address book. Pressing × does not remove the person at once: ask "Remove from address book?" and remove only when the answer is "Yes". "Cancel" changes nothing. Starting to write from the letter picture in the address book is "Write a letter". This wording is kept distinct from "Write a reply", shown after adding on the screen for reading an arrived bottle, reply, or direct letter.
+- **Blocking**: it can be done only where the letter is read. Blocking also removes the person from your own address book. Placing the blocking operation in two places is forbidden.
+- **The writing screen**: place a "Cancel" button beside "Send"; pressing it closes the screen without sending. Show the addressee's flag and handle; the addressee cannot be changed. Do not place a permission choice.
+- **Operations on the reading screen**: place them immediately below the sender. For a bottle, "Write a reply" and "Add to address book" ("Write a reply" after adding). For a reply and a direct letter, "Add to address book" ("Write a reply" after adding). Place "Block" and "Report" in an unobtrusive form. Adding any other button is forbidden.
+- **No extra displays**: adding a status display, a confirmed display or explanatory text that is not written in this specification is forbidden. Do not make the screen a form lined with unnecessary things.
+- **Showing a figure with no background**: Cropping an image of the figure alone, with no background, to fill the whole screen is prohibited. Stand it, with the whole body visible, inside the background of the recipient's own room, at the usual small size, about the same size as the figure when it arrives composited with its background. Deciding that an image is a composited scene merely because bg_ref is not chromakey is also prohibited.
 
 ## Operator
 

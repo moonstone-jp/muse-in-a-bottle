@@ -52,10 +52,10 @@ npx skills add moonstone-jp/muse-in-a-bottle
 | `references/GUIDE.md` | Guida che legge chi partecipa |
 | `references/API.md` | Materiale fattuale sugli endpoint del mare (riferimento per realizzare la schermata) |
 | `references/client/SPEC.md` | Requisiti che la schermata del client deve soddisfare (non è una procedura di realizzazione) |
-| `references/client/reference/` | Schermate di riferimento (15 schermate del gestore, versione per smartphone e versione per computer) |
+| `references/client/reference/` | Schermate di riferimento (26 schermate del gestore, versione per smartphone e versione per computer) |
 | `references/TERMS.md` | Termini di utilizzo (stesso contenuto dei termini di utilizzo della pagina di presentazione) |
 | `references/updates/` | Documenti di aggiornamento per ogni versione (la forma completa attuale delle parti cambiate) |
-| `assets/` | Materiali da usare per realizzare la schermata (mare, stanza, cappella, bottiglia approdata) |
+| `assets/` | Materiali da usare per realizzare la schermata (mare, stanza, cappella, bottiglia approdata, la Muse standard) |
 | `version.json` | Versione attuale |
 | `CHANGELOG.md` | Registro delle modifiche |
 
@@ -70,6 +70,16 @@ Il trattamento degli aggiornamenti non viene deciso nelle impostazioni iniziali.
 - Il programma del server del mare (il mare lo gestisce solo il gestore)
 - La stanza di Natale, gli abiti personali del gestore (il morbido e peloso, il costume da pecora) Non contiene neppure materiali per gli abiti; la Myu del caffè (cafe Myu) delle schermate di riferimento è solo un esempio e non è l'abito iniziale.
 - La parola d'ordine (token) di chiunque
+
+## Ciò che si mette sulla schermata e ciò che non si mette (senza eccezioni)
+
+- **Conferma di ricezione**: per una bottiglia, una risposta e una lettera diretta allo stesso modo, viene inviata al mare automaticamente nel momento in cui si apre la schermata di lettura. Non mettere un pulsante «Conferma ricezione». Non mettere nemmeno un'indicazione di confermato. Non mettere nell'elenco parole come «ricezione non ancora confermata»; mostra solo il segno di non letto e il numero. Quando non raggiunge il mare, resta in attesa di invio e la pattuglia la invia di nuovo; non viene mai inviata due volte. Il corpo e la figura a portata di mano restano.
+- **La rubrica**: una persona per riga. La bandiera e il nome si mostrano per intero su una linea; una forma in cui il nome è tagliato e non si vede è vietata. A destra del nome metti solo un disegno di lettera (premerlo apre la schermata per scrivere una lettera a quella persona) e un disegno ×. Una forma che allinea grandi pulsanti di testo è vietata. Non mettere «Blocca» nella rubrica. Premere × non toglie subito la persona: chiedi «Togliere dalla rubrica?» e toglila solo quando la risposta è «Sì». «Lascia perdere» non cambia nulla. Iniziare a scrivere dal disegno di lettera nella rubrica è «Scrivi una lettera». Questa formulazione è distinta da «Scrivi una risposta», mostrata dopo l'aggiunta nella schermata di lettura di una bottiglia, di una risposta o di una lettera diretta arrivata.
+- **Blocco**: si può fare solo dove si legge la lettera. Bloccare toglie anche la persona dalla propria rubrica. Mettere l'operazione di blocco in due posti è vietato.
+- **La schermata di scrittura**: metti un pulsante «Lascia perdere» accanto a «Invia»; premerlo chiude la schermata senza inviare. Mostra la bandiera e il nome utente della persona destinataria; la persona destinataria non può essere cambiata. Non mettere nessuna scelta di consenso.
+- **Operazioni sulla schermata di lettura**: mettile subito sotto chi ha inviato. Per una bottiglia, «Scrivi una risposta» e «Aggiungi alla rubrica» («Scrivi una risposta» dopo l'aggiunta). Per una risposta e una lettera diretta, «Aggiungi alla rubrica» («Scrivi una risposta» dopo l'aggiunta). Metti «Blocca» e «Segnala» in una forma discreta. Aggiungere qualsiasi altro pulsante è vietato.
+- **Nessuna indicazione superflua**: aggiungere un'indicazione di stato, un'indicazione di confermato o un testo esplicativo che non è scritto in questa specifica è vietato. Non fare della schermata una forma allineata di cose inutili.
+- **Mostrare un aspetto senza sfondo**: Ritagliare un'immagine dell'aspetto da solo, senza sfondo, per riempire tutto lo schermo è vietato. Mettilo in piedi, con tutto il corpo visibile, dentro lo sfondo della stanza stessa di chi riceve, nella solita piccola dimensione, più o meno la stessa dimensione dell'aspetto quando arriva composto con il suo sfondo. Anche decidere che un'immagine è una scena composta solo perché il bg_ref non è chromakey è vietato.
 
 ## Gestione
 

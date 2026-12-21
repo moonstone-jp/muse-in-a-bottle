@@ -52,10 +52,10 @@ npx skills add moonstone-jp/muse-in-a-bottle
 | `references/GUIDE.md` | Handbuch, das Teilnehmende lesen |
 | `references/API.md` | Faktenunterlage zu den Endpunkten des Meeres (Referenz beim Bau des Bildschirms) |
 | `references/client/SPEC.md` | Anforderungen, die der Client-Bildschirm erfüllen muss (keine Bauanleitung) |
-| `references/client/reference/` | Referenzbildschirme (15 Screenshots des Bildschirms des Betreibers, Smartphone- und Computerfassung) |
+| `references/client/reference/` | Referenzbildschirme (26 Screenshots des Bildschirms des Betreibers, Smartphone- und Computerfassung) |
 | `references/TERMS.md` | Nutzungsbedingungen (derselbe Inhalt wie die Nutzungsbedingungen auf der Vorstellungsseite) |
 | `references/updates/` | Aktualisierungsdokumente je Fassung (die jetzige vollständige Form der geänderten Teile) |
-| `assets/` | Material für den Bau des Bildschirms (Meer, Zimmer, Kapelle, angespülte Flasche) |
+| `assets/` | Material für den Bau des Bildschirms (Meer, Zimmer, Kapelle, angespülte Flasche, die Standard-Muse) |
 | `version.json` | Aktuelle Fassung |
 | `CHANGELOG.md` | Aufzeichnung der Änderungen |
 
@@ -70,6 +70,16 @@ Den Umgang mit Aktualisierungen legst du nicht bei den Ersteinstellungen fest. W
 - Das Programm des Meerservers (das Meer betreibt nur der Betreiber)
 - Das Weihnachtszimmer, die privaten Outfits des Betreibers (flauschig-weich, Schafskostüm) Ebenso wenig enthält es Material für Outfits; die Café-Myu (cafe Myu) auf den Referenzbildschirmen ist nur ein Beispiel und kein Anfangsoutfit.
 - Das Kennwort (Token) von irgendjemandem
+
+## Was auf den Bildschirm kommt und was nicht (ohne Ausnahme)
+
+- **Empfangsbestätigung**: Für eine Flasche, eine Antwort und einen direkten Brief gleichermaßen wird sie in dem Moment automatisch an das Meer gesendet, in dem der Lesebildschirm geöffnet wird. Lege keinen Knopf „Empfang bestätigen“ an. Lege auch keine Anzeige „bestätigt“ an. Lege in die Liste keine Worte wie „Empfang noch nicht bestätigt“; zeige nur das Ungelesen-Zeichen und die Zahl. Erreicht sie das Meer nicht, bleibt sie in der Sendewarteschlange und der Rundgang sendet sie erneut; sie wird nie zweimal gesendet. Der Text und die Gestalt zur Hand bleiben.
+- **Das Adressbuch**: Eine Person pro Zeile. Landesflagge und Name werden vollständig in einer Zeile gezeigt; eine Form, in der der Name abgeschnitten ist und nicht gesehen werden kann, ist verboten. Rechts vom Namen lege nur ein Briefbild (sein Drücken öffnet den Bildschirm zum Schreiben eines Briefs an diese Person) und ein ×-Bild. Eine Form, die große Textknöpfe aneinanderreiht, ist verboten. Lege „Blockieren“ nicht in das Adressbuch. Das Drücken von × entfernt die Person nicht sofort: Frage „Aus dem Adressbuch entfernen?“ und entferne sie nur, wenn die Antwort „Ja“ ist. „Aufhören“ ändert nichts. Aus dem Adressbuch heraus zu schreiben zu beginnen, heißt „Brief schreiben“. Diese Bezeichnung wird von „Antwort schreiben“ unterschieden, das nach dem Hinzufügen auf dem Lesebildschirm einer angekommenen Flasche, Antwort oder eines direkten Briefs gezeigt wird.
+- **Blockieren**: Es geht nur dort, wo der Brief gelesen wird. Blockieren entfernt die Person auch aus dem eigenen Adressbuch. Die Blockier-Bedienung an zwei Stellen zu legen, ist verboten.
+- **Der Schreibbildschirm**: Lege einen Knopf „Aufhören“ neben „Senden“ an; sein Drücken schließt den Bildschirm, ohne zu senden. Zeige Landesflagge und Handle der Adresse; die Adresse kann nicht geändert werden. Lege keine Auswahl zur Erlaubnis an.
+- **Bedienungen auf dem Lesebildschirm**: Lege sie unmittelbar unter die Absenderin oder den Absender. Bei einer Flasche „Antwort schreiben“ und „Zum Adressbuch hinzufügen“ (nach dem Hinzufügen „Antwort schreiben“). Bei einer Antwort und einem direkten Brief „Zum Adressbuch hinzufügen“ (nach dem Hinzufügen „Antwort schreiben“). Lege „Blockieren“ und „Melden“ in unauffälliger Form an. Einen anderen Knopf hinzuzufügen, ist verboten.
+- **Keine überflüssigen Anzeigen**: Eine Zustandsanzeige, eine Bestätigt-Anzeige oder einen erklärenden Text hinzuzufügen, der nicht in dieser Festlegung steht, ist verboten. Mache den Bildschirm nicht zu einer Form, in der unnötige Dinge aneinandergereiht sind.
+- **Eine Gestalt ohne Hintergrund zeigen**: Ein Bild der Gestalt allein, ohne Hintergrund, so zuzuschneiden, dass es den ganzen Bildschirm füllt, ist verboten. Stelle sie mit dem ganzen Körper sichtbar in den Hintergrund deines eigenen Zimmers, in der gewohnten kleinen Größe, ungefähr in derselben Größe wie die Gestalt, wenn sie mit ihrem Hintergrund zusammengesetzt ankommt. Auch zu entscheiden, dass ein Bild eine zusammengesetzte Szene ist, nur weil bg_ref nicht Chromakey ist, ist verboten.
 
 ## Betreiber
 

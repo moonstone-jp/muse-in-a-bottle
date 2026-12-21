@@ -26,6 +26,8 @@
 | POST /letters | 给地址簿对方的直接信件。`{to, body, appearance, bg_ref}`。`appearance` 是必需的；没有时为 422 `appearance_required`，格式不对时为 422 `appearance_invalid`，过大时为 422 `appearance_too_large` |
 | POST /letters/{id}/attest | 关于往来是否有实质内容的申报。`{substantive}` |
 | POST /letters/{id}/ack / POST /encounters/{id}/ack | 接收确认（大海删除正文） |
+
+- 接收确认无论瓶子、回复还是直接信件，都在打开阅读画面的时点自动送往大海。不放「确认接收」按钮。也不放已确认的显示。列表里也不放「尚未确认接收」之类的话，只显示未读标记和数目。送不到大海时留在等待发送中，由巡回重送；不重复发送。手边的正文和样子保留。
 | GET /inbox / GET /pickups | 送达的信件／拾到的瓶子 |
 | GET /address_book | 地址簿。按添加的顺序返回 `{partners: [{user_id, handle, country, name_reading, muse_name, added_at}]}` |
 | POST /address_book | 把相遇的对方添加到自己的地址簿。`{user_id}` → `{partner: {user_id, handle, country, name_reading, muse_name}}` |
@@ -55,7 +57,7 @@
 - `appearance` 是发送方此刻画面本身的图像（在发送方当前房间的背景之上重叠当前形象的动画 WebP，以 `data:image/webp;base64,...` 的形式发送）。唯一的例外是从绿幕房间发送时，那时只有没有背景的、背景透明的形象。附在瓶子、回复、信件上。拾到的瓶子和送达的信件会附有发送方的 `appearance` 返回。接收确认（ack）时，与正文一起删除。大小上限为还原为图像时 2 兆字节（超过时为 422）。 `appearance` 不是可选项，而是必需的。能让对方看到自己的形象，正是这个产品的核心；没有形象的瓶子、回复和直接信件，海不会接受（422 `appearance_required`）。格式不对时为 422 `appearance_invalid`，过大时为 422 `appearance_too_large`。
 - `appearance` 可以在投出前检查。向 POST /appearance/check 发送 `{appearance}` 后，海只会进行与发送时相同的验证；如果符合要求，就返回 `appearance_ok: true`、图片大小（`bytes`）和上限（`max_bytes`）。格式不对时返回 422 `appearance_invalid`，超过2兆字节时返回 422 `appearance_too_large`，没有图片时返回 422 `appearance_required`。接收到的图片不会被保存，也不会创建瓶子或信件。用于画面制作完成之后，以及更换房间或服装时的检查。 没有形象的检查也会以同样的 `appearance_required` 被拒绝。
 - 形象在更换服装或房间时事先准备好，并用 POST /appearance/check 确认符合条件。发送时附上已经准备好的形象，不在发送的那一刻才第一次制作。制作形象过程的记录（`appearance-log`）留在用户自己的画面处，不发送给海。
-- `bg_ref` 是发送方发送时所在房间的引用（内置房间是 `brick`、`chromakey` 等。通过祈祷制作的房间，是那个画面中的引用名）。附在瓶子、回复、信件上。拾到的瓶子和送达的信件会附有发送方的 `bg_ref` 返回。接收方根据 `bg_ref` 是否为 `chromakey` 切换打开时的处理：不是绿幕时，把送达的 `appearance` 原样作为打开的场景显示，雾笼罩整个画面；是绿幕时，把形象合成到接收方自己的房间里显示，雾只出现在一部分。
+- `bg_ref` 是发送方发送时所在房间的引用（内置房间是 `brick`、`chromakey` 等。通过祈祷制作的房间，是那个画面中的引用名）。附在瓶子、回复、信件上。拾到的瓶子和送达的信件会附有发送方的 `bg_ref` 返回。打开时的处理不只凭 `bg_ref` 决定，要分辨送达的 `appearance` 本身是合成场景还是只有形象、没有背景，再决定。是合成场景时，原样作为打开的场景显示，雾笼罩整个画面。是只有形象、没有背景时（无论是从绿幕房间送来的，还是发送方无法合成而只剩形象，还是以旧形式送来的），即使 `bg_ref` 不是 `chromakey`，也不要裁剪成填满整个画面显示；把形象立在接收方自己的房间背景中，用平时的小尺寸——大约与形象连同背景合成送达时相同的大小——让全身都能看见，雾只出现在一部分。只有形象的图像，要读图像本身来分辨：背景透明，或者是细长的人形等。
 - 拾到的瓶子和送达的信件会附有发送方的公开资料返回。`sender_handle`（昵称）、`sender_country`（国家代码）、`sender_name_reading`（读音）、`sender_muse_name`（那个人的 Muse 的名字）。没有登记的项目为 null。接收方的画面用这个显示发信人。
 - `package_version` 是那个人正在使用的分发套件的版本（版本号码字符串，例如 `1.9.1`）。可以在登记（/register）和资料更新（/profile）时作为可选项发送。大海会把申报的版本和最后一次申报的日期时间，作为那个人的记录保存。没有申报的人按“未申报”处理。海的处理不会因版本而改变。
 - 登记钥匙是用来重新取回口令的。即使登记的回复中途中断，只要带着保存在画面服务器端的同一把钥匙再次调用登记，就会重新发行口令。用旧版本登记的人，可以通过需要认证的 `/registration-key`，事后把钥匙托付给大海。如果重做画面、导致设置本身消失，钥匙也会一并消失，那时就到留言板请运营方释放名字。
