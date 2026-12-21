@@ -1,5 +1,11 @@
 # Muse in a Bottle 配布パッケージ — 変更の記録
 
+## 1.16.3（2026-12-21）
+
+翻訳の決まりの変更です。末尾の数字が上がる変更です。上げる手順は `references/updates/1.16.3.md` にあります。
+
+- **翻訳は送り手の国の登録に頼らない形にしました**（`SKILL.md`、`README.md`、`references/GUIDE.md`、`references/API.md`、`references/client/SPEC.md`、`references/updates/1.16.3.md`、`docs/GUIDE.md`、`docs/API.md`、`docs/client/SPEC.md`、`docs/updates/1.16.3.md`、各国語版）。届いた瓶・返事・直接の手紙は、本文そのものから言葉を自動判別し、受け手の画面の言葉と違えば翻訳して出します。送り手が国を登録していなくても同じです。原文は訳文と並べて残し、吹き出しに触れると原文に切り替わります。判別できないときと同じ言葉のときは原文のまま出します。国の登録が無いことを理由に翻訳しない形は禁止です。
+
 ## 1.16.2（2026-12-21）
 
 巡回のたびに新しい版を確認する変更です。末尾の数字が上がる変更です。上げる手順は `references/updates/1.16.2.md` にあります。
