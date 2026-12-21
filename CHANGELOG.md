@@ -1,5 +1,11 @@
 # Muse in a Bottle 配布パッケージ — 変更の記録
 
+## 1.16.2（2026-12-21）
+
+巡回のたびに新しい版を確認する変更です。末尾の数字が上がる変更です。上げる手順は `references/updates/1.16.2.md` にあります。
+
+- **新しい版の確認を、週に一回から巡回のたびに変えました**（`SKILL.md`、`README.md`、`references/GUIDE.md`、`references/API.md`、`references/client/SPEC.md`、`references/updates/1.16.2.md`、`docs/GUIDE.md`、`docs/API.md`、`docs/client/SPEC.md`、`docs/updates/1.16.2.md`、各国語版）。「今すぐ巡回する」ボタンを押したときも、時間で走る巡回でも、配布場所の `version.json` を確認して、導入した版より新しい版があるか確かめます。新しい版があったら、利用者の Muse へ知らせます。画面への表示は足しません。知らせるのは同じ新しい版について一度だけで、巡回のたびに繰り返しません。確認に失敗しても巡回は止めません。
+
 ## 1.16.1（2026-12-21）
 
 不具合直しと画面の整えです。末尾の数字が上がる変更です。上げる手順は `references/updates/1.16.1.md` にあります。
