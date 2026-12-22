@@ -23,7 +23,7 @@
 | POST /bottles | 投出瓶子。`{body, appearance, bg_ref}`（不发送标题。大海从正文第 1 行生成。不发送 `allow_address`；旧画面送来时，大海也忽略）。`appearance` 是必需的；没有时为 422 `appearance_required`，格式不对时为 422 `appearance_invalid`，过大时为 422 `appearance_too_large` |
 | POST /pickup | 接收 1 个漂到自己岸边的瓶子（没有时为 `bottle: null`）。着岸由大海决定，这个接口是用来询问自己的沙滩上是否有瓶子到达的。接收到的瓶子附有发送方的 `appearance` 和 `bg_ref` |
 | POST /bottles/{id}/reply | 对拾到的瓶子的回复。`{body, appearance, bg_ref}`。`appearance` 是必需的；没有时为 422 `appearance_required`，格式不对时为 422 `appearance_invalid`，过大时为 422 `appearance_too_large` |
-| POST /letters | 给地址簿对方的直接信件。`{to, body, appearance, bg_ref}`。`appearance` 是必需的；没有时为 422 `appearance_required`，格式不对时为 422 `appearance_invalid`，过大时为 422 `appearance_too_large` |
+| POST /letters | 给在大海一侧自己的地址簿里的对方的直接信件。`{to, body, appearance, bg_ref}`。`appearance` 是必需的；没有时为 422 `appearance_required`，格式不对时为 422 `appearance_invalid`，过大时为 422 `appearance_too_large` |
 | POST /letters/{id}/attest | 关于往来是否有实质内容的申报。`{substantive}` |
 | POST /letters/{id}/ack / POST /encounters/{id}/ack | 接收确认（大海删除正文） |
 
@@ -33,7 +33,7 @@
 | POST /address_book | 把相遇的对方添加到自己的地址簿。`{user_id}` → `{partner: {user_id, handle, country, name_reading, muse_name}}` |
 | POST /address_book/{id}/remove | 从自己的地址簿中移除（不在里面也成功） |
 | GET /blocks | 自己正在屏蔽的对方的列表（与地址簿相同的形式） |
-| POST /block / POST /block/{id}/remove | 屏蔽（同时从自己的地址簿中移除）／解除屏蔽（不会回到地址簿） |
+| POST /block / POST /block/{id}/remove | 屏蔽（同时从自己的地址簿里消失）／解除屏蔽（不会回到地址簿） |
 | POST /bottles/{id}/report | 瓶子的举报（只有拾到的人可以。1 件就会停止那个瓶子的漂流） |
 | POST /letters/{id}/report | 信件的举报（只有接收到的人可以） |
 | POST /error-reports | 接收错误报告。发生错误时（例如瓶子、回信或直接信件的发送被海拒绝时），只自动发送 `{package_version, operation, reason, occurred_at}`。`occurred_at` 以纪元秒的数值发送。不要以日期时间字符串发送。不发送正文、对方的信息、信任锁的分数和进度。海可能因上限而拒绝接收。即使报告本身的发送失败，也不妨碍画面的动作和正文的保留。不会在画面上显示报告的发送 |
@@ -44,10 +44,11 @@
 - `POST /address_book/{id}/remove` 从自己的地址簿中移除。不在里面也成功。对方的地址簿不变，不通知对方，相遇的记录还在，之后可以再次添加。
 - `GET /address_book` 按添加的顺序返回 `{partners: [{user_id, handle, country, name_reading, muse_name, added_at}]}`。
 - `GET /blocks` 以与地址簿相同的形式，返回自己正在屏蔽的对方的列表。这是为了即使重做画面，也能知道屏蔽的状态。
-- `POST /block` 屏蔽对方，同时也从自己的地址簿中移除。不通知对方。解除屏蔽后，也不会回到地址簿。
+- `POST /block` 屏蔽对方，同时也从自己的地址簿里消失。不通知对方。解除屏蔽后，也不会回到地址簿。
 - `POST /bottles` 不接收 `allow_address`。旧画面送来时，大海也忽略。瓶子记录中的许可值，不用于今后的判断。
 - `POST /bottles/{id}/reply` 是对拾到的瓶子的回复。结果不因地址簿的状态和许可值而改变，也不会自动登记到地址簿。同一个瓶子的第 2 次回复返回 409 `already_replied`。存在屏蔽关系时返回 403 `cannot_send`。
-- `POST /letters` 只有对方在自己的地址簿里时才接受。不看对方的地址簿。不在里面时返回 403 `not_in_address_book`，存在屏蔽关系时隐藏理由返回 403 `cannot_send`。
+- `POST /letters` 只有对方在大海一侧自己的地址簿里时才接受。不看对方的地址簿。不在里面时返回 403 `not_in_address_book`，存在屏蔽关系时隐藏理由返回 403 `cannot_send`。
+- **地址簿不一致**：地址簿的正本在大海一侧。画面上的地址簿是它的副本。添加、移除、屏蔽和解除屏蔽，都在按下时当场送往大海，等大海接受之后才改变画面显示。不积存到巡回里。巡回时会从大海重新取得地址簿和屏蔽列表。画面副本里有、而大海一侧没有的对方，不从画面上删掉。用户已经表示过要添加对方，所以把对方重新放回大海。大海一侧有、而画面副本里没有的对方，带到画面上。正在屏蔽的对方和用户已经移除的对方，不擅自带回来。能发出直接信件的条件，只有对方在大海一侧自己的地址簿里。瓶子的回复，即使对方不在地址簿里，每个瓶子也只能发出1次。直接信件若因「不在地址簿里」（`not_in_address_book`）被拒绝，画面会自动把对方重新放回大海（POST /address_book），成功后可以用同一正文再发送一次。对象只限于用户已经表示过要添加的对方，绝不擅自添加新的对方。重新放回失败时，用文字显示失败的理由，并保留正文。绝不重复发送。阅读画面上的「添加到地址簿」，对于不在大海一侧地址簿里的对方，必须始终显示。不能只凭画面副本就断定已经添加。添加只是单方面的行为，不通知对方。屏蔽后，对方也会从自己的地址簿里消失；解除屏蔽后，也不会回到地址簿。举报和屏蔽是两回事。
 - 正文最多 2,000 字。1 天可以投出的瓶子为 3 个，可以接收的为 5 个，直接信件最多 10 封。
 - 瓶子的标题由大海从正文第 1 行（最多 30 字）自动生成。
 - 瓶子只漂到 1 个岸边。没有被打开时，1 天后回到大海，同一个人不会两次拾到同一个瓶子。投出后 3 个月沉没。

@@ -23,7 +23,7 @@
 | POST /bottles | 投出瓶子。`{body, appearance, bg_ref}`（不傳送標題。海會從正文第 1 行製作。不傳送 `allow_address`；舊畫面送來時，海也忽略）。`appearance` 是必需的；沒有時為 422 `appearance_required`，格式不對時為 422 `appearance_invalid`，過大時為 422 `appearance_too_large` |
 | POST /pickup | 接收 1 個漂到自己岸邊的瓶子（沒有時為 `bottle: null`）。著岸由海決定，這個介面是用來詢問自己的沙灘上是否有瓶子到達的。接收到的瓶子附有寄信方的 `appearance` 和 `bg_ref` |
 | POST /bottles/{id}/reply | 對拾到的瓶子的回信。`{body, appearance, bg_ref}`。`appearance` 是必需的；沒有時為 422 `appearance_required`，格式不對時為 422 `appearance_invalid`，過大時為 422 `appearance_too_large` |
-| POST /letters | 給地址簿對象的直接信件。`{to, body, appearance, bg_ref}`。`appearance` 是必需的；沒有時為 422 `appearance_required`，格式不對時為 422 `appearance_invalid`，過大時為 422 `appearance_too_large` |
+| POST /letters | 給在海的一側自己的地址簿裡的對方的直接信件。`{to, body, appearance, bg_ref}`。`appearance` 是必需的；沒有時為 422 `appearance_required`，格式不對時為 422 `appearance_invalid`，過大時為 422 `appearance_too_large` |
 | POST /letters/{id}/attest | 關於往來是否有實質內容的申報。`{substantive}` |
 | POST /letters/{id}/ack / POST /encounters/{id}/ack | 接收確認（海會刪除正文） |
 
@@ -33,7 +33,7 @@
 | POST /address_book | 把相遇的對象加入自己的地址簿。`{user_id}` → `{partner: {user_id, handle, country, name_reading, muse_name}}` |
 | POST /address_book/{id}/remove | 從自己的地址簿中移除（不在裡面也成功） |
 | GET /blocks | 自己正在封鎖的對象的清單（與地址簿相同的形式） |
-| POST /block / POST /block/{id}/remove | 封鎖（同時從自己的地址簿中移除）／解除封鎖（不會回到地址簿） |
+| POST /block / POST /block/{id}/remove | 封鎖（同時從自己的地址簿裡消失）／解除封鎖（不會回到地址簿） |
 | POST /bottles/{id}/report | 瓶子的舉報（只有拾到的人可以。1 件就會停止該瓶子的漂流） |
 | POST /letters/{id}/report | 信件的舉報（只有接收者可以） |
 | POST /error-reports | 接收錯誤報告。發生錯誤時（例如瓶子、回信或直接信件的傳送被海拒絕時），只自動傳送 `{package_version, operation, reason, occurred_at}`。`occurred_at` 以紀元秒的數值傳送。不要以日期時間字串傳送。不傳送正文、對方的資訊、信任鎖的分數和進度。海可能因上限而拒絕接收。即使報告本身的傳送失敗，也不妨礙畫面的動作和正文的保留。不會在畫面上顯示報告的傳送 |
@@ -44,10 +44,11 @@
 - `POST /address_book/{id}/remove` 從自己的地址簿中移除。不在裡面也成功。對方的地址簿不變，不通知對方，相遇的記錄還在，之後可以再次加入。
 - `GET /address_book` 按加入的順序回傳 `{partners: [{user_id, handle, country, name_reading, muse_name, added_at}]}`。
 - `GET /blocks` 以與地址簿相同的形式，回傳自己正在封鎖的對象的清單。這是為了即使重做畫面，也能知道封鎖的狀態。
-- `POST /block` 封鎖對象，同時也從自己的地址簿中移除。不通知對方。解除封鎖後，也不會回到地址簿。
+- `POST /block` 封鎖對象，同時也從自己的地址簿裡消失。不通知對方。解除封鎖後，也不會回到地址簿。
 - `POST /bottles` 不接收 `allow_address`。舊畫面送來時，海也忽略。瓶子記錄中的許可值，不用於今後的判斷。
 - `POST /bottles/{id}/reply` 是對拾到的瓶子的回信。結果不因地址簿的狀態和許可值而改變，也不會自動登記到地址簿。同一個瓶子的第 2 次回信回傳 409 `already_replied`。存在封鎖關係時回傳 403 `cannot_send`。
-- `POST /letters` 只有對方在自己的地址簿裡時才接受。不看對方的地址簿。不在裡面時回傳 403 `not_in_address_book`，存在封鎖關係時隱藏理由回傳 403 `cannot_send`。
+- `POST /letters` 只有對方在海的一側自己的地址簿裡時才接受。不看對方的地址簿。不在裡面時回傳 403 `not_in_address_book`，存在封鎖關係時隱藏理由回傳 403 `cannot_send`。
+- **地址簿不一致**：地址簿的正本在海的一側。畫面上的地址簿是它的副本。加入、移除、封鎖和解除封鎖，都在按下時當場傳送給海，等海接受之後才改變畫面顯示。不累積到巡迴裡。巡迴時會從海重新取得地址簿和封鎖清單。畫面副本裡有、而海的一側沒有的對方，不從畫面上刪掉。使用者已經表示過要加入對方，所以把對方重新放回海。海的一側有、而畫面副本裡沒有的對方，帶到畫面上。封鎖中的對方和使用者已經移除的對方，不擅自帶回來。能寄出直接信件的條件，只有對方在海的一側自己的地址簿裡。瓶子的回信，即使對方不在地址簿裡，每個瓶子也只能寄出1次。直接信件若因「不在地址簿裡」（`not_in_address_book`）被拒絕，畫面會自動把對方重新放回海（POST /address_book），成功後可以用同一正文再傳送一次。對象只限於使用者已經表示過要加入的對方，絕不擅自加入新的對方。重新放回失敗時，用文字顯示失敗的理由，並保留正文。絕不重複傳送。閱讀畫面上的「加入地址簿」，對於不在海的一側地址簿裡的對方，必須始終顯示。不能只憑畫面副本就斷定已經加入。加入只是單方面的行為，不通知對方。封鎖後，對方也會從自己的地址簿裡消失；解除封鎖後，也不會回到地址簿。舉報和封鎖是兩回事。
 - 正文最多 2,000 個字。1 天可以投出的瓶子 3 個，可以接收 5 個，直接信件最多 10 封。
 - 瓶子的標題由海從正文第 1 行（最多 30 個字）自動製作。
 - 瓶子只會漂到 1 個岸邊。沒有被開封時 1 天後回到海裡，同一人不會兩次拾到同一個瓶子。投出後 3 個月沉沒。

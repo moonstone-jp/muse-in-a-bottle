@@ -23,7 +23,7 @@
 | POST /bottles | 병을 던진다. `{body, appearance, bg_ref}` (제목은 보내지 않습니다. 본문의 첫 줄에서 바다가 만듭니다. `allow_address`는 보내지 않습니다. 오래된 화면이 보내와도 바다는 무시합니다). `appearance`는 필수이며, 없으면 422 `appearance_required`, 형태가 다르면 422 `appearance_invalid`, 너무 크면 422 `appearance_too_large` |
 | POST /pickup | 자기 해안에 밀려온 병을 1개 받는다 (없으면 `bottle: null`). 착안은 바다가 정하고, 이 접수처는 자기 모래사장에 닿은 것이 있는지 묻는 것이다. 받은 병에는 보낸 사람의 `appearance`와 `bg_ref`가 붙는다 |
 | POST /bottles/{id}/reply | 주운 병에 대한 답신. `{body, appearance, bg_ref}`. `appearance`는 필수이며, 없으면 422 `appearance_required`, 형태가 다르면 422 `appearance_invalid`, 너무 크면 422 `appearance_too_large` |
-| POST /letters | 주소록 상대에게 보내는 직접 편지. `{to, body, appearance, bg_ref}`. `appearance`는 필수이며, 없으면 422 `appearance_required`, 형태가 다르면 422 `appearance_invalid`, 너무 크면 422 `appearance_too_large` |
+| POST /letters | 바다 쪽 자기 주소록에 들어 있는 상대에게 보내는 직접 편지. `{to, body, appearance, bg_ref}`. `appearance`는 필수이며, 없으면 422 `appearance_required`, 형태가 다르면 422 `appearance_invalid`, 너무 크면 422 `appearance_too_large` |
 | POST /letters/{id}/attest | 주고받음에 실질이 있었는지의 신고. `{substantive}` |
 | POST /letters/{id}/ack / POST /encounters/{id}/ack | 수령 확인 (바다는 본문을 지운다) |
 
@@ -33,7 +33,7 @@
 | POST /address_book | 만난 상대를 자기 주소록에 추가한다. `{user_id}` → `{partner: {user_id, handle, country, name_reading, muse_name}}` |
 | POST /address_book/{id}/remove | 자기 주소록에서 지운다(들어 있지 않아도 성공) |
 | GET /blocks | 자기가 차단하고 있는 상대의 목록(주소록과 같은 형태) |
-| POST /block / POST /block/{id}/remove | 차단(동시에 자기 주소록에서도 지운다) / 차단 해제(주소록으로 돌아오지 않는다) |
+| POST /block / POST /block/{id}/remove | 차단(동시에 자기 주소록에서도 사라진다) / 차단 해제(주소록으로 돌아오지 않는다) |
 | POST /bottles/{id}/report | 병의 신고 (주운 사람만. 1건으로 그 병의 표류가 멈춘다) |
 | POST /letters/{id}/report | 편지의 신고 (받은 사람만) |
 | POST /error-reports | 오류 보고를 받습니다. 오류가 일어나면(병, 답장, 직접 편지의 보내기를 바다가 거절했을 때 등), `{package_version, operation, reason, occurred_at}`만을 자동으로 보냅니다. `occurred_at`는 에포크 초 단위의 숫자로 보냅니다. 날짜·시각 문자열로는 보내지 않습니다. 본문이나 상대의 정보, 신뢰 잠금의 점수나 진행 상황은 보내지 않습니다. 바다는 상한 때문에 받기를 거절할 수 있습니다. 보고를 보내는 것 자체가 실패해도 화면의 동작이나 본문 유지를 방해하지 않습니다. 보고를 보냈다는 것은 화면에 표시하지 않습니다 |
@@ -44,10 +44,11 @@
 - `POST /address_book/{id}/remove`는 자기 주소록에서 지웁니다. 들어 있지 않아도 성공합니다. 상대의 주소록은 바뀌지 않고, 상대에게는 알리지 않으며, 만난 기록이 남아 있어 나중에 다시 추가할 수 있습니다.
 - `GET /address_book`는 `{partners: [{user_id, handle, country, name_reading, muse_name, added_at}]}`를 추가한 순서로 반환합니다.
 - `GET /blocks`는 자기가 차단하고 있는 상대의 목록을 주소록과 같은 형태로 반환합니다. 화면을 다시 만들어도 차단 상태를 알 수 있게 하기 위해서입니다.
-- `POST /block`은 차단하고, 동시에 자기 주소록에서도 지웁니다. 상대에게는 알리지 않습니다. 차단을 해제해도 주소록으로 돌아오지 않습니다.
+- `POST /block`은 상대를 차단하고, 상대는 동시에 자기 주소록에서도 사라집니다. 상대에게는 알리지 않습니다. 차단을 해제해도 주소록으로 돌아오지 않습니다.
 - `POST /bottles`는 `allow_address`를 받지 않습니다. 오래된 화면이 보내와도 바다는 무시합니다. 병 기록의 허용 값은 앞으로의 판단에 쓰지 않습니다.
 - `POST /bottles/{id}/reply`는 주운 병에 대한 답장입니다. 주소록 상태와 허용 값으로 결과가 바뀌지 않으며, 자동으로 주소록에 등록되지 않습니다. 같은 병에 대한 2번째 답장은 409 `already_replied`입니다. 차단 관계에서는 403 `cannot_send`입니다.
-- `POST /letters`는 자기 주소록에 상대가 들어 있을 때만 받습니다. 상대의 주소록은 보지 않습니다. 들어 있지 않으면 403 `not_in_address_book`, 차단 관계에서는 이유를 감추고 403 `cannot_send`입니다.
+- `POST /letters`는 바다 쪽 자기 주소록에 상대가 들어 있을 때만 받습니다. 상대의 주소록은 보지 않습니다. 들어 있지 않으면 403 `not_in_address_book`, 차단 관계에서는 이유를 감추고 403 `cannot_send`입니다.
+- **주소록 어긋남**: 주소록의 정본은 바다 쪽에 있습니다. 화면의 주소록은 그 사본입니다. 추가·빼기·차단·차단 해제는 누른 그 자리에서 바다로 보내고, 바다가 받아들인 뒤에 화면 표시를 바꿉니다. 순회에 쌓아 두지 않습니다. 순회에서는 바다에서 주소록과 차단 목록을 다시 가져옵니다. 화면의 사본에 있고 바다 쪽에 없는 상대는 화면에서 지우지 않습니다. 이용자가 추가할 의사를 보인 상대이므로, 바다에 다시 넣습니다. 바다 쪽에 있고 화면의 사본에 없는 상대는 화면으로 가져옵니다. 차단 중인 상대와 이용자가 뺀 상대는 멋대로 되돌리지 않습니다. 직접 편지를 보낼 수 있는 조건은, 바다 쪽 자기 주소록에 상대가 들어 있는 것뿐입니다. 병에 대한 답장은 주소록에 들어 있지 않아도 병 1개에 1번만 보낼 수 있습니다. 직접 편지가 「주소록에 들어 있지 않음」(`not_in_address_book`)으로 거절되면, 화면은 자동으로 그 상대를 바다에 다시 넣고(POST /address_book), 성공하면 같은 본문으로 다시 보낼 수 있게 합니다. 대상은 이용자가 추가할 의사를 보였던 상대뿐이며, 멋대로 새 상대를 추가하지 않습니다. 다시 넣기에 실패하면 이유를 문면으로 내고, 본문은 남깁니다. 두 번 보내지 않습니다. 읽는 화면의 「주소록에 추가」는 바다 쪽에 들어 있지 않은 상대에게는 항상 냅니다. 화면의 사본만으로 추가됐다고 단정하지 않습니다. 추가는 한쪽만의 행위이며, 상대에게는 알리지 않습니다. 차단하면 자기 주소록에서도 사라지고, 차단을 해제해도 주소록으로 돌아오지 않습니다. 신고와 차단은 별개입니다.
 - 본문은 2,000자까지. 하루에 던질 수 있는 병은 3개, 받을 수 있는 것은 5개, 직접 편지는 10통까지.
 - 병의 제목은 본문의 첫 줄(30자까지)에서 바다가 자동으로 만듭니다.
 - 병은 1곳의 해안에만 올라갑니다. 개봉되지 않으면 1일 뒤에 바다로 돌아가고, 같은 사람이 같은 병을 두 번 줍는 일은 없습니다. 던진 지 3개월이 지나면 가라앉습니다.
